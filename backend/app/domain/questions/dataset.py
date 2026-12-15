@@ -71,6 +71,17 @@ class ProfileDataset:
             if field.field_key == field_key
         )
 
+    def restricted_to(self, field_keys: Iterable[str]) -> "ProfileDataset":
+        """A copy that only exposes the given fields (same players, same order)."""
+        allowed = frozenset(field_keys)
+        result = copy(self)
+        result._fields_by_player = {
+            player_id: tuple(f for f in fields if f.field_key in allowed)
+            for player_id, fields in self._fields_by_player.items()
+        }
+        result.__dict__.pop("index", None)
+        return result
+
     def with_language(self, language: str) -> "ProfileDataset":
         if language not in ("en", "he"):
             raise ValueError("unsupported question language")

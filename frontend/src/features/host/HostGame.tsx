@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { useStageFocus } from '../../hooks/useStageFocus'
 import { useI18n, direction } from '../../i18n/I18n'
+import { getPublicWebOrigin } from '../../config'
 import { AiLoadingScreen } from './AiLoadingScreen'
 import {
   AnswerBars,
@@ -11,6 +12,7 @@ import {
   optionLetter,
   PlayerRoster,
   Timer,
+  GroupSummary,
   Winners,
 } from '../../components/GameParts'
 import { type SendFn, useGameConnection } from '../../hooks/useGameConnection'
@@ -141,7 +143,8 @@ function HostLobby({ room, send, starting, onAiStart }: {
   const players = room.players
   const readyCount = players.filter((player) => player.is_ready).length
   const canStart = room.state === 'READY'
-  const joinUrl = `${window.location.origin}/?room=${encodeURIComponent(room.room_code)}`
+  const webOrigin = getPublicWebOrigin()
+  const joinUrl = `${webOrigin}/?room=${encodeURIComponent(room.room_code)}`
 
   let startLabel = t('Start game')
   if (!canStart) {
@@ -167,7 +170,7 @@ function HostLobby({ room, send, starting, onAiStart }: {
           <h2>{t("Join on your phone")}</h2>
           <p className="join-scan">{t("Scan the code with your phone camera to open the room.")}</p>
           <p className="join-fallback">
-            {t('No camera? Open {host} and enter the code', { host: window.location.host })}{' '}
+            {t('No camera? Open {host} and enter the code', { host: webOrigin.replace(/^[a-z]+:\/\//i, '') })}{' '}
             <bdi className="join-code" dir="ltr">{room.room_code}</bdi>
           </p>
         </div>
@@ -294,6 +297,7 @@ function HostFinal({ view, onLeave }: { view: GameView; onLeave: () => void }) {
     <div className="stage final-stage">
       <h2>{t("Final leaderboard")}</h2>
       <Winners winners={finished.winners} applause />
+      <GroupSummary summary={finished.summary} />
       <LeaderboardList entries={finished.leaderboard.entries} />
       <button type="button" className="primary-button" onClick={onLeave}>{t("Host a new game")}</button>
     </div>

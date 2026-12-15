@@ -72,7 +72,8 @@ test('default count and Hebrew UI default reach API unchanged', async () => {
   vi.mocked(createRoom).mockReturnValue(new Promise(() => {}))
   render(<App />)
   await userEvent.click(screen.getByRole('button',{name:'יצירת חדר'}))
-  expect(createRoom).toHaveBeenCalledWith({question_count:5,language:'he',question_source:'algorithmic'})
+  // A Hebrew room opts into the question bank: an audience, no topic by default.
+  expect(createRoom).toHaveBeenCalledWith({question_count:5,language:'he',question_source:'algorithmic',audience:'friends',topic_id:null})
 })
 
 test.each(['0','-1','51','2.5',''])('invalid question count %s never calls create', async (value) => {

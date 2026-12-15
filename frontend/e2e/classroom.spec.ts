@@ -44,7 +44,7 @@ test(`${prefix}: host and ${playerCount} mobile players complete a ${count}-ques
   )).toBe(true)
 
   try {
-    await host.goto(baseURL!)
+    await host.goto(`${baseURL!}?classic=1`)
     await host.locator('#ui-language').selectOption(language)
     await expect(host.locator('html')).toHaveAttribute('dir', language === 'he' ? 'rtl' : 'ltr')
     await expect(host.getByRole('img', { name: 'MiZeMi' })).toBeVisible()

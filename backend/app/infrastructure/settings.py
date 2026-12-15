@@ -20,6 +20,8 @@ from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 _DEFAULT_CORS_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
+# Capacitor serves the bundled iOS app from this origin.
+NATIVE_APP_ORIGINS = ("capacitor://localhost",)
 
 
 class Environment(str, Enum):
@@ -64,6 +66,9 @@ class Settings(BaseSettings):
     # NoDecode: the raw env value is a §16 comma-separated string, not JSON —
     # let _parse_cors_origins own the parsing instead of the settings source.
     cors_origins: Annotated[tuple[str, ...], NoDecode] = Field(default=_DEFAULT_CORS_ORIGINS, validation_alias=AliasChoices("MIZEMI_CORS_ORIGINS", "FRONTEND_ORIGIN"))
+    # The iOS app is a bundled copy of the frontend served from this fixed
+    # origin (not a website anyone can host). Set to an empty value to refuse it.
+    native_app_origins: Annotated[tuple[str, ...], NoDecode] = Field(default=NATIVE_APP_ORIGINS)
     log_level: str = "INFO"
 
     # Gameplay (§9.3, §12): the approved MVP defaults.
@@ -88,7 +93,12 @@ class Settings(BaseSettings):
     ai_max_games_per_hour: int = Field(default=20, ge=1, le=1000)
     ai_request_timeout_seconds: int = Field(default=90, ge=5, le=120)
 
-    @field_validator("cors_origins", mode="before")
+    @property
+    def allowed_origins(self) -> tuple[str, ...]:
+        """Every origin a browser or the native app may call from."""
+        return tuple(dict.fromkeys((*self.cors_origins, *self.native_app_origins)))
+
+    @field_validator("cors_origins", "native_app_origins", mode="before")
     @classmethod
     def _parse_cors_origins(cls, value: object) -> object:
         """Accept the §16 comma-separated string form as well as a sequence."""

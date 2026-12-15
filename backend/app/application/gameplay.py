@@ -30,7 +30,12 @@ from app.domain.game import (
     InvalidStateTransitionError,
     RoundResult,
 )
-from app.domain.questions import ProfileDataset, Question, QuestionGenerator
+from dataclasses import replace
+from random import Random
+
+from app.domain.questions import ProfileDataset, Question, QuestionGenerator, QuestionType
+from app.domain.questions.bank import BASE_FIELD_KEYS, FREE_TEXT_BASE_KEY, QuestionBank, Questionnaire
+from app.domain.questions.moments import CLASSROOM, UNANIMITY, build_bank_game, options_for
 from app.domain.questions.ai_generator import AIQuestionGenerator
 from app.domain.scoring import (
     LeaderboardEntry,
@@ -98,6 +103,15 @@ class AnswerOutcome:
     all_answered: bool
 
 
+CLASSROOM_SPARE = 8
+# Classic rules whose answer is "the one who is not like the rest".
+ISOLATING_CLASSIC_RULES = frozenset({
+    "group_exception", "group_unique", "group_minority", "group_genre_outlier", "group_different_pair",
+    "odd_one_out", "geographic_outlier", "region_unique", "intersection_person",
+    "unique_value", "unique_connection", "unique_full_name", "unique_token_partial",
+})
+
+
 class GameplayService:
     """READY → questions → results → leaderboard → … → FINISHED."""
 
@@ -109,6 +123,7 @@ class GameplayService:
         generator: QuestionGenerator | None = None,
         scoring: ScoringPolicy | None = None,
         ai_generator: AIQuestionGenerator | None = None,
+        bank: QuestionBank | None = None,
     ) -> None:
         self._config = config
         self._clock = clock if clock is not None else utc_now
@@ -119,6 +134,9 @@ class GameplayService:
         # None → AI mode is disabled for this deployment; a request for
         # question_source="ai" is answered with the standard algorithmic path.
         self._ai_generator = ai_generator
+        self._generator = generator if generator is not None else QuestionGenerator()
+        # None → audience/topic rooms are not offered by this deployment.
+        self._bank = bank
 
     @property
     def config(self) -> GameplayConfig:
@@ -127,6 +145,65 @@ class GameplayService:
     @property
     def ai_available(self) -> bool:
         return self._ai_generator is not None
+
+    @property
+    def bank(self) -> QuestionBank | None:
+        return self._bank
+
+    def questionnaire(self, game: Game) -> Questionnaire | None:
+        """The card questionnaire of an audience/topic room, else ``None``."""
+        if self._bank is None or game.config.audience is None:
+            return None
+        return self._bank.questionnaire(game.config.audience, game.config.topic_id, seed_for_game(game.game_id))
+
+    def _start_bank_game(self, game: Game, questionnaire: Questionnaire) -> tuple[Question, ...]:
+        """Start an audience/topic game: classic warm-up, then bank questions."""
+        if game.state is not GameState.READY:
+            raise GameNotStartableError(game.state)
+        config = self._generation_config(game)
+        dataset = ProfileDataset(game.players, language="he")
+        count = config.question_count
+        warmup_count = 0 if count < 5 else 1 if count < 8 else 2
+        built = build_bank_game(dataset, questionnaire, count=count, seed=config.seed)
+        # The warm-up — and a top-up when the group's answers support fewer
+        # bank questions — comes from the classic engine over the base fields.
+        wanted = warmup_count + max(0, count - len(built.moments))
+        # A class never gets a classic question that points at the odd one out
+        # either, so a few spare questions are generated to choose from.
+        classroom = questionnaire.audience in CLASSROOM
+        classic = self._generator.generate(
+            dataset.restricted_to((*BASE_FIELD_KEYS, FREE_TEXT_BASE_KEY)),
+            question_count=wanted + (CLASSROOM_SPARE if classroom else 0),
+            time_limit_seconds=config.time_limit_seconds,
+            seed=config.seed,
+            language="he",
+        ) if wanted else ()
+        if classroom:
+            classic = tuple(q for q in classic if q.source_rule_id not in ISOLATING_CLASSIC_RULES)
+        classic = classic[:wanted]
+        # Make room for the warm-up by dropping the least surprising moments.
+        moments = list(built.moments)
+        while len(moments) + min(warmup_count, len(classic)) > count:
+            moments.remove(min([m for m in moments if m.kind != UNANIMITY] or moments, key=lambda m: m.score))
+        rng = Random(config.seed)
+        questions: list[Question] = list(classic[:warmup_count])
+        for moment in moments:
+            options, correct = options_for(moment)
+            questions.append(Question(
+                question_id=f"{rng.getrandbits(128):032x}", index=0, total_questions=0,
+                question_type=QuestionType.MULTIPLE_CHOICE, text=moment.text, options=options,
+                correct_option_id=correct, time_limit_seconds=config.time_limit_seconds,
+                difficulty=moment.difficulty, language="he", source_rule_id=moment.kind,
+                explanation=moment.explanation,
+            ))
+        questions.extend(classic[warmup_count:warmup_count + max(0, count - len(questions))])
+        if not questions:
+            raise NoQuestionsGeneratedError("the group's answers support no questions")
+        final = tuple(replace(q, index=i, total_questions=len(questions)) for i, q in enumerate(questions))
+        game.start(final, opened_at=self._clock())
+        game.summary_title, game.summary_lines = built.summary_title, built.summary_lines
+        game.summary_closing = built.summary_closing
+        return final
 
     def now(self) -> datetime:
         return self._clock()
@@ -152,6 +229,9 @@ class GameplayService:
         Raises ``GameNotStartableError`` or ``NoQuestionsGeneratedError``
         exactly as before; both leave the game in its previous state.
         """
+        questionnaire = self.questionnaire(game)
+        if questionnaire is not None:
+            return self._start_bank_game(game, questionnaire)
         if not self.wants_ai_start(game):
             return self._start.start(game, self._generation_config(game), opened_at=self._clock())
         ticket = self.begin_ai_start(game)
@@ -161,7 +241,8 @@ class GameplayService:
 
     def wants_ai_start(self, game: Game) -> bool:
         """True when this game asked for AI questions and the server can make them."""
-        return game.config.question_source == "ai" and self._ai_generator is not None
+        return (game.config.question_source == "ai" and self._ai_generator is not None
+                and self.questionnaire(game) is None)
 
     def begin_ai_start(self, game: Game) -> AiStartTicket:
         """Phase 1 — snapshot the room. Cheap; call it on the event loop.

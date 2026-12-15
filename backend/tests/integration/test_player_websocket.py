@@ -196,3 +196,20 @@ class TestConnectionRejection:
 
         with player_ws(client, room_code, dana, headers={"origin": "https://mizemi.example"}) as ws:
             assert ws.receive_json()["event"] == "room.updated"
+
+    def test_the_native_app_origin_is_accepted_unless_switched_off(self) -> None:
+        app = create_app(Settings(_env_file=None, cors_origins=["https://mizemi.example"]))
+        client = TestClient(app)
+        room_code, dana = _setup(client)
+        preflight = client.options(
+            "/api/v1/rooms", headers={"origin": "capacitor://localhost", "access-control-request-method": "POST"})
+        assert preflight.headers["access-control-allow-origin"] == "capacitor://localhost"
+        with player_ws(client, room_code, dana, headers={"origin": "capacitor://localhost"}) as ws:
+            assert ws.receive_json()["event"] == "room.updated"
+
+        closed = create_app(Settings(_env_file=None, cors_origins=["https://mizemi.example"], native_app_origins=[]))
+        client = TestClient(closed)
+        room_code, dana = _setup(client)
+        with pytest.raises(WebSocketDisconnect):
+            with player_ws(client, room_code, dana, headers={"origin": "capacitor://localhost"}):
+                pytest.fail("session must not be established")  # pragma: no cover

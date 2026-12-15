@@ -44,7 +44,11 @@ from app.application.gameplay import (
     RoomChangedDuringGenerationError,
 )
 from app.application.join_player import JoinPlayerResult, JoinPlayerService
-from app.application.profile_rules import ProfileValidationError, build_validated_profile
+from app.application.profile_rules import (
+    ProfileValidationError,
+    build_questionnaire_profile,
+    build_validated_profile,
+)
 from app.application.start_game import GameNotStartableError, NoQuestionsGeneratedError
 from app.domain.game import (
     AnswerRejectedError,
@@ -156,6 +160,10 @@ class GameHub:
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mizemi-persist")
         self._pending: set[Future[None]] = set()
         self._pending_lock = threading.Lock()
+
+    @property
+    def gameplay(self) -> GameplayService:
+        return self._gameplay
 
     @property
     def ai_available(self) -> bool:
@@ -340,9 +348,11 @@ class GameHub:
             )
             return
         try:
-            profile = build_validated_profile(
-                player_id,
-                [(f.field_key, f.value, f.allow_question_usage) for f in schema.fields],
+            submitted = [(f.field_key, f.value, f.allow_question_usage) for f in schema.fields]
+            questionnaire = self._gameplay.questionnaire(game)
+            profile = (
+                build_validated_profile(player_id, submitted) if questionnaire is None
+                else build_questionnaire_profile(player_id, submitted, questionnaire)
             )
         except ProfileValidationError as exc:
             self._reply_error(handle, game, ErrorCode.VALIDATION_ERROR, exc.message)
@@ -558,7 +568,7 @@ class GameHub:
         else:
             self._connections.enqueue_all(
                 room.room_code,
-                events.build_game_finished(game.game_id, self._gameplay.leaderboard(game)),
+                events.build_game_finished(game.game_id, self._gameplay.leaderboard(game), game=game),
             )
             self._persist_finished(game)
 
@@ -759,7 +769,7 @@ class GameHub:
             )
         elif state is GameState.FINISHED:
             handle.enqueue(
-                events.build_game_finished(game.game_id, self._gameplay.leaderboard(game))
+                events.build_game_finished(game.game_id, self._gameplay.leaderboard(game), game=game)
             )
 
     def _broadcast_room(self, room: Room, *, exclude: ConnectionHandle | None = None) -> None:

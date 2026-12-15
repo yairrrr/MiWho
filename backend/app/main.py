@@ -30,6 +30,7 @@ from app.domain.game import Game
 from app.domain.questions.ai_generator import AIQuestionGenerator
 from app.domain.questions.generator import QuestionGenerator
 from app.infrastructure.ai_client import AIClientUnavailable, AnthropicClient
+from app.infrastructure.bank import get_bank
 from app.infrastructure.knowledge import get_knowledge, get_suggestion_index
 from app.infrastructure.credentials import CredentialStore
 from app.infrastructure.database import (
@@ -40,7 +41,7 @@ from app.infrastructure.database import (
 from app.infrastructure.database import models  # noqa: F401 - registers ORM tables
 from app.infrastructure.repositories import SqlAlchemyGameRepository
 from app.infrastructure.rooms import RoomRegistry
-from app.infrastructure.settings import Environment, Settings, get_settings
+from app.infrastructure.settings import NATIVE_APP_ORIGINS, Environment, Settings, get_settings
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
 from urllib.parse import urlsplit
@@ -118,6 +119,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
         if not settings.cors_origins or not all(valid_origin(origin) for origin in settings.cors_origins):
             raise ValueError("Production requires explicit HTTPS frontend origins without a trailing slash.")
+        if not set(settings.native_app_origins) <= set(NATIVE_APP_ORIGINS):
+            raise ValueError("Production accepts only the known native app origins.")
     logging.getLogger("mizemi").setLevel(settings.log_level)
     database = _Database(settings.database_url)
 
@@ -160,6 +163,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ),
             generator=QuestionGenerator(knowledge=get_knowledge()),
             ai_generator=ai_generator,
+            bank=get_bank(),
         ),
         max_players=settings.max_players_per_room,
         persist=database.save_finished_game,
@@ -217,7 +221,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # off; origins come from MIZEMI_CORS_ORIGINS (§16).
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=list(settings.cors_origins),
+        allow_origins=list(settings.allowed_origins),
         allow_credentials=False,
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],

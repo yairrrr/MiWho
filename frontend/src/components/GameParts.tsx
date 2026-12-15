@@ -7,6 +7,7 @@ import type { MessageKey } from '../i18n/messages'
 import type { SocketStatus } from '../realtime/gameSocket'
 import { remainingMs } from '../state/gameReducer'
 import type {
+  GameSummary,
   ErrorResponse,
   LeaderboardEntry,
   Player,
@@ -232,5 +233,25 @@ export function ErrorToast({
         ×
       </button>
     </div>
+  )
+}
+
+/** The closing screen's anonymous group numbers (audience/topic games). */
+export function GroupSummary({ summary }: { summary?: GameSummary | null }) {
+  const { t } = useI18n()
+  if (!summary || (summary.lines.length === 0 && !summary.closing)) {
+    return null
+  }
+  return (
+    <section className="group-summary" aria-labelledby="group-summary-title" lang="he" dir="rtl">
+      <p className="eyebrow">{summary.title || t('This group')}</p>
+      <h3 id="group-summary-title">{t('What we learned about ourselves')}</h3>
+      {summary.lines.length > 0 && (
+        <ul>
+          {summary.lines.map((line) => <li key={line}>{line}</li>)}
+        </ul>
+      )}
+      {summary.closing && <p className="group-summary-closing">{summary.closing}</p>}
+    </section>
   )
 }

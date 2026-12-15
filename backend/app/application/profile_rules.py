@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from app.domain.game import PlayerProfile, ProfileField
+from app.domain.questions.bank import Questionnaire, SCALE_MAX
 
 MUSIC_STYLES: tuple[str, ...] = (
     "Pop",
@@ -165,3 +166,40 @@ def build_validated_profile(
 
     fields.sort(key=lambda field: _ORDER[field.field_key])
     return PlayerProfile(player_id=player_id, fields=tuple(fields))
+
+
+def build_questionnaire_profile(
+    player_id: str,
+    submitted: Sequence[tuple[str, object, bool]],
+    questionnaire: Questionnaire,
+) -> PlayerProfile:
+    """Validate a card-questionnaire submission (audience/topic rooms).
+
+    Every card is optional — skipping one simply leaves it out — but a
+    player must answer at least ``questionnaire.min_answers`` cards. An
+    answered card is always usable in questions: skipping is the opt-out.
+    """
+    cards = {card.field_key: card for card in questionnaire.cards}
+    order = {card.field_key: position for position, card in enumerate(questionnaire.cards)}
+    fields: dict[str, ProfileField] = {}
+    for field_key, value, _ in submitted:
+        card = cards.get(field_key)
+        if card is None:
+            raise ProfileValidationError("The profile contains an unknown field.")
+        if field_key in fields:
+            raise ProfileValidationError("An answer was submitted more than once.")
+        if card.kind == "base":
+            clean = _validated_value(_SPECS_BY_KEY[field_key], value)
+        elif card.kind == "text":
+            clean = _validated_value(
+                ProfileFieldSpec(field_key, "Your answer", "text", required=False, max_length=card.max_length), value
+            )
+        else:
+            low, high = (1, SCALE_MAX) if card.kind == "scale" else (0, len(card.options) - 1)
+            if isinstance(value, bool) or not isinstance(value, int) or not low <= value <= high:
+                raise ProfileValidationError("Choose one of the listed options.")
+            clean = value
+        fields[field_key] = ProfileField(field_key=field_key, value=clean, allow_question_usage=True)
+    if len(fields) < questionnaire.min_answers:
+        raise ProfileValidationError(f"Answer at least {questionnaire.min_answers} cards to join the game.")
+    return PlayerProfile(player_id=player_id, fields=tuple(sorted(fields.values(), key=lambda f: order[f.field_key])))

@@ -67,6 +67,11 @@ class Game:
         # player_id -> cumulative score, in join order.
         self._scores: dict[str, int] = {}
         self._last_round: RoundResult | None = None
+        # Anonymous group numbers for the closing screen (title, lines); set
+        # at start because raw profile values are released at FINISHED.
+        self.summary_title: str = ""
+        self.summary_lines: tuple[str, ...] = ()
+        self.summary_closing: str = ""
 
     # --- read model -------------------------------------------------------
 
