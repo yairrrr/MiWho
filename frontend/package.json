@@ -9,9 +9,13 @@
     "type-check": "tsc -b --pretty false",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "build:ios": "VITE_API_BASE_URL=https://mizemi.onrender.com VITE_WS_BASE_URL=wss://mizemi.onrender.com VITE_PUBLIC_WEB_ORIGIN=https://mizemi-frontend.onrender.com npm run build && cap sync ios",
+    "open:ios": "cap open ios"
   },
   "dependencies": {
+    "@capacitor/core": "9.2.0",
+    "@capacitor/ios": "9.2.0",
     "@fontsource-variable/fredoka": "^5.3.0",
     "@fontsource-variable/rubik": "^5.3.0",
     "qrcode.react": "^4.2.0",
@@ -19,6 +23,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@capacitor/cli": "9.2.0",
     "@playwright/test": "1.63.0",
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "7.0.1",
@@ -31,7 +36,7 @@
     "axe-core": "4.13.0",
     "jsdom": "29.1.1",
     "typescript": "7.0.2",
-    "vite": "8.2.2",
-    "vitest": "4.1.11"
+    "vite": "8.4.4",
+    "vitest": "4.1.12"
   }
 }

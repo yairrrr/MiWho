@@ -35,7 +35,7 @@ for (const language of ['en', 'he'] as const) {
       expect(contact).toHaveTextContent(language === 'en' ? 'access to the repository' : 'הרשאת גישה למאגר')
       expect(document.querySelector('a[href^="mailto:"], a[href^="tel:"]')).toBeNull()
       expect(contact.textContent).not.toMatch(/has not yet been published|טרם פורסם|@[a-z0-9.-]+\.[a-z]{2,}/i)
-      expect(document.querySelector('time')).toHaveAttribute('datetime', '2026-09-19')
+      expect(document.querySelector('time')).toHaveAttribute('datetime', '2026-12-15')
     })
   }
   test(`${language}: collection notice identifies the operator and warns against personal data in Issues`, () => {

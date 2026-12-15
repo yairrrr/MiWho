@@ -91,10 +91,55 @@ export type Leaderboard = {
 
 export type QuestionSource = 'algorithmic' | 'ai'
 
+export const AUDIENCES = ['kids', 'teens', 'friends', 'work'] as const
+
+export type Audience = (typeof AUDIENCES)[number]
+
 export type GameConfig = {
   question_count: number
   language: 'en' | 'he'
   question_source: QuestionSource
+  /** Choosing an audience opts the room into the card questionnaire. */
+  audience?: Audience | null
+  topic_id?: string | null
+}
+
+export type Topic = {
+  topic_id: string
+  title: string
+  category: string
+  kind: 'social' | 'content'
+  tone: 'serious' | 'light'
+  blurb: string
+  audiences: string[]
+}
+
+export type TopicCatalog = {
+  categories: { category_id: string; title: string }[]
+  topics: Topic[]
+}
+
+export type QuestionnaireCard = {
+  field_key: string
+  kind: 'base' | 'choice' | 'scale' | 'text'
+  prompt: string
+  options: string[]
+  low: string
+  high: string
+  max_length: number
+}
+
+export type Questionnaire = {
+  cards: QuestionnaireCard[]
+  min_answers: number
+  topic_title: string
+}
+
+export type GameSummary = {
+  title: string
+  lines: string[]
+  /** The hand-written message the game ends on. */
+  closing?: string
 }
 
 export type FeaturesResponse = {
@@ -166,6 +211,8 @@ export type QuestionEnded = {
 export type GameFinished = {
   leaderboard: Leaderboard
   winners: LeaderboardEntry[]
+  /** Anonymous group numbers for the closing screen. */
+  summary?: GameSummary | null
 }
 
 export type RemovePlayerPayload = {

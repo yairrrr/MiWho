@@ -38,7 +38,7 @@ def origin_allowed(websocket: WebSocket) -> bool:
     origin = websocket.headers.get("origin")
     if origin is None:
         return True
-    allowed = websocket.app.state.settings.cors_origins
+    allowed = websocket.app.state.settings.allowed_origins
     return "*" in allowed or origin in allowed
 
 

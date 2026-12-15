@@ -14,6 +14,7 @@ from app.api.schemas import (
     AnswerAcceptedSchema,
     AnswerProgressSchema,
     GameFinishedSchema,
+    GameSummarySchema,
     GameStartedSchema,
     LeaderboardEntrySchema,
     LeaderboardSchema,
@@ -73,11 +74,7 @@ def build_room_updated(room_code: str, game: Game) -> dict[str, Any]:
         ],
         current_question_index=game.current_question_index,
         total_questions=len(game.questions) or game.config.question_count,
-        config=GameConfigSchema(
-            question_count=game.config.question_count,
-            language=game.config.language,
-            question_source=game.config.question_source,
-        ),
+        config=GameConfigSchema.from_domain(game.config),
     )
     return build_envelope(
         ServerToClientEvent.ROOM_UPDATED, snapshot.model_dump(mode="json"), game.game_id
@@ -193,11 +190,16 @@ def build_leaderboard_updated(
 
 
 def build_game_finished(
-    game_id: str, entries: tuple[LeaderboardEntry, ...]
+    game_id: str, entries: tuple[LeaderboardEntry, ...], *, game: Game | None = None
 ) -> dict[str, Any]:
+    summary = None
+    if game is not None and (game.summary_lines or game.summary_closing):
+        summary = GameSummarySchema(
+            title=game.summary_title, lines=list(game.summary_lines), closing=game.summary_closing)
     payload = GameFinishedSchema(
         leaderboard=_leaderboard(entries),
         winners=[LeaderboardEntrySchema.from_domain(e) for e in winners(entries)],
+        summary=summary,
     )
     return build_envelope(
         ServerToClientEvent.GAME_FINISHED, payload.model_dump(mode="json"), game_id

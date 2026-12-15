@@ -6,6 +6,8 @@ import type {
   ErrorResponse,
   JoinRoomRequest,
   JoinRoomResponse,
+  Questionnaire,
+  TopicCatalog,
 } from '../types'
 
 const API_PREFIX = '/api/v1'
@@ -119,4 +121,28 @@ export async function fetchSuggestions(field: string, query: string, signal?: Ab
   } catch {
     return []
   }
+}
+
+const EMPTY_CATALOG: TopicCatalog = { categories: [], topics: [] }
+
+/** Every topic a host can pick. Best effort: a failure yields no topics. */
+export async function fetchTopics(signal?: AbortSignal): Promise<TopicCatalog> {
+  try {
+    const response = await fetch(buildApiUrl('/topics'), { signal, credentials: 'omit' })
+    if (!response.ok) return EMPTY_CATALOG
+    const body = (await response.json()) as Partial<TopicCatalog> | null
+    if (!Array.isArray(body?.topics) || !Array.isArray(body?.categories)) return EMPTY_CATALOG
+    return { categories: body.categories, topics: body.topics }
+  } catch {
+    return EMPTY_CATALOG
+  }
+}
+
+/** The cards this room asks its players. Throws when the server is unreachable. */
+export async function fetchQuestionnaire(roomCode: string, signal?: AbortSignal): Promise<Questionnaire> {
+  const response = await fetch(buildApiUrl(`/rooms/${encodeURIComponent(roomCode)}/questionnaire`), {
+    signal,
+    credentials: 'omit',
+  })
+  return readResponse<Questionnaire>(response)
 }

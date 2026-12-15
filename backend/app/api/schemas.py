@@ -11,6 +11,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_serializer, field_validator
 
 from app.domain.game import Player, PlayerProfile
+from app.domain.game.config import GameConfig
 from app.domain.questions.question import Question
 from app.domain.scoring import LeaderboardEntry
 from app.domain.statistics import QuestionStatistics
@@ -65,7 +66,7 @@ class PlayerProfileSchema(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     player_id: str
-    fields: list[ProfileFieldSchema] = Field(max_length=9)
+    fields: list[ProfileFieldSchema] = Field(max_length=40)
 
     @classmethod
     def from_domain(cls, profile: PlayerProfile) -> "PlayerProfileSchema":
@@ -91,6 +92,19 @@ class GameConfigSchema(BaseModel):
     # requires the deployment to have ``MIZEMI_AI_ENABLED=true``; otherwise
     # the API rejects it with VALIDATION_ERROR.
     question_source: Literal["algorithmic", "ai"] = "algorithmic"
+    # Audience opts the room into the question bank; a topic is optional.
+    audience: Literal["kids", "teens", "friends", "work"] | None = None
+    topic_id: str | None = Field(default=None, min_length=1, max_length=40)
+
+    @classmethod
+    def from_domain(cls, config: "GameConfig") -> "GameConfigSchema":
+        return cls(
+            question_count=config.question_count,
+            language=config.language,
+            question_source=config.question_source,
+            audience=config.audience,
+            topic_id=config.topic_id,
+        )
 
 
 class CreateRoomRequest(GameConfigSchema):
@@ -386,6 +400,16 @@ class LeaderboardSchema(BaseModel):
     entries: list[LeaderboardEntrySchema]
 
 
+class GameSummarySchema(BaseModel):
+    """The closing screen: anonymous group insights and a closing message — never a name."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    lines: list[str]
+    closing: str = ""
+
+
 class GameFinishedSchema(BaseModel):
     """The ``game.finished`` payload: final leaderboard plus every rank-1 winner."""
 
@@ -393,3 +417,57 @@ class GameFinishedSchema(BaseModel):
 
     leaderboard: LeaderboardSchema
     winners: list[LeaderboardEntrySchema]
+    summary: GameSummarySchema | None = None
+
+
+class TopicSchema(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    topic_id: str
+    title: str
+    category: str
+    kind: Literal["social", "content"]
+    tone: Literal["serious", "light"]
+    blurb: str
+    audiences: list[str]
+
+
+class TopicCategorySchema(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    category_id: str
+    title: str
+
+
+class TopicCatalogSchema(BaseModel):
+    """Every selectable topic; the client filters by the chosen audience."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    categories: list[TopicCategorySchema]
+    topics: list[TopicSchema]
+
+
+class QuestionnaireCardSchema(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    field_key: str
+    kind: Literal["base", "choice", "scale", "text"]
+    prompt: str = ""
+    options: list[str] = Field(default_factory=list)
+    low: str = ""
+    high: str = ""
+    max_length: int = 0
+
+
+class QuestionnaireSchema(BaseModel):
+    """The cards a player answers in an audience/topic room.
+
+    ``cards`` is empty for a classic room, which uses the fixed profile form.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    cards: list[QuestionnaireCardSchema]
+    min_answers: int
+    topic_title: str = ""

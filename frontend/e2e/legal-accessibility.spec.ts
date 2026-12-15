@@ -92,7 +92,7 @@ for (const language of ['en', 'he'] as Language[]) {
     const contexts = await Promise.all(Array.from({ length: 4 }, () => browser.newContext({ viewport: { width: 320, height: 800 } })))
     const [host, ...players] = await Promise.all(contexts.map(c => c.newPage()))
     try {
-      await host.goto(`/?lang=${language}`)
+      await host.goto(`/?lang=${language}&classic=1`)
       await type(host, host.locator('#question-count'), '1')
       await activate(host, host.getByRole('button', { name: t('Create Room'), exact: true }))
       const code = (await host.locator('.room-code').textContent())!.trim()

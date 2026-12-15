@@ -18,6 +18,11 @@ from app.api.schemas import (
     JoinRoomRequest,
     JoinRoomResponse,
     PlayerSchema,
+    QuestionnaireCardSchema,
+    QuestionnaireSchema,
+    TopicCatalogSchema,
+    TopicCategorySchema,
+    TopicSchema,
 )
 from app.application.join_player import (
     InvalidDisplayNameError,
@@ -53,6 +58,17 @@ async def create_room(
             400, ErrorCode.VALIDATION_ERROR,
             "AI question mode is not available on this server.",
         )
+    if body is not None and body.audience is not None:
+        bank = hub.gameplay.bank
+        topic = bank.topic(body.topic_id) if bank is not None else None
+        if bank is None or body.language != "he":
+            return error_response(
+                400, ErrorCode.VALIDATION_ERROR, "Audience and topic games are available in Hebrew only."
+            )
+        if body.topic_id is not None and (topic is None or body.audience not in topic.audiences):
+            return error_response(400, ErrorCode.VALIDATION_ERROR, "That topic is not available for this audience.")
+    elif body is not None and body.topic_id is not None:
+        return error_response(400, ErrorCode.VALIDATION_ERROR, "Choose an audience before choosing a topic.")
     try:
         hosted = hub.create_room(GameConfig(**body.model_dump()) if body is not None else None)
     except RoomLimitError:
@@ -61,11 +77,7 @@ async def create_room(
         room_code=hosted.room.room_code,
         game_id=hosted.room.game.game_id,
         host_token=hosted.host_token,
-        config=GameConfigSchema(
-            question_count=hosted.room.game.config.question_count,
-            language=hosted.room.game.config.language,
-            question_source=hosted.room.game.config.question_source,
-        ),
+        config=GameConfigSchema.from_domain(hosted.room.game.config),
     )
 
 
@@ -103,4 +115,49 @@ async def join_room(
         game_id=result.game_id,
         player=PlayerSchema.from_domain(result.player, score=0),
         player_token=result.player_token,
+    )
+
+
+@router.get("/topics", response_model=TopicCatalogSchema)
+async def list_topics(hub: Annotated[GameHub, Depends(get_game_hub)]):
+    """Every topic a host can pick; static content, no room or player data."""
+    bank = hub.gameplay.bank
+    if bank is None:
+        return TopicCatalogSchema(categories=[], topics=[])
+    return TopicCatalogSchema(
+        categories=[TopicCategorySchema(category_id=c, title=t) for c, t in bank.categories],
+        topics=[
+            TopicSchema(
+                topic_id=t.topic_id, title=t.title, category=t.category, kind=t.kind, tone=t.tone,
+                blurb=t.blurb, audiences=sorted(t.audiences),
+            )
+            for t in bank.topics.values()
+        ],
+    )
+
+
+@router.get("/rooms/{room_code}/questionnaire", response_model=QuestionnaireSchema)
+async def get_questionnaire(
+    room_code: str,
+    registry: Annotated[RoomRegistry, Depends(get_room_registry)],
+    hub: Annotated[GameHub, Depends(get_game_hub)],
+):
+    """The cards this room asks its players; holds no player data."""
+    try:
+        room = registry.get(room_code)
+    except RoomNotFoundError:
+        return error_response(404, ErrorCode.ROOM_NOT_FOUND, "No room exists with that code.")
+    questionnaire = hub.gameplay.questionnaire(room.game)
+    if questionnaire is None:
+        return QuestionnaireSchema(cards=[], min_answers=0)
+    return QuestionnaireSchema(
+        cards=[
+            QuestionnaireCardSchema(
+                field_key=c.field_key, kind=c.kind, prompt=c.prompt, options=list(c.options),
+                low=c.low, high=c.high, max_length=c.max_length,
+            )
+            for c in questionnaire.cards
+        ],
+        min_answers=questionnaire.min_answers,
+        topic_title=questionnaire.topic.title if questionnaire.topic is not None else "",
     )

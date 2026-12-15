@@ -75,6 +75,15 @@ Render Free services can sleep after 15 minutes without inbound traffic and may 
 Provider references checked 2026-09-11: [Render Free](https://render.com/docs/free), [WebSockets](https://render.com/docs/websocket), [Blueprint fields](https://render.com/docs/blueprint-spec), [Python versions](https://render.com/docs/python-version), [Neon Python connection guide](https://neon.com/docs/guides/python).
 
 
+## iOS app (App Store)
+
+The iOS app in `frontend/ios` is the same frontend, bundled with Capacitor; it is not a separate codebase and adds no service. `npm run build:ios` (in `frontend`) builds against the production backend and copies the result into the Xcode project. The step-by-step store submission guide is in `APP_STORE.md`.
+
+- The bundled app calls the backend from the fixed origin `capacitor://localhost`. The backend accepts it by default (`MIZEMI_NATIVE_APP_ORIGINS`, CORS and the WebSocket origin check); production startup refuses any other value there. Set `MIZEMI_NATIVE_APP_ORIGINS=` (empty) to refuse the app. `FRONTEND_ORIGIN` stays the website's HTTPS origin only.
+- **Deploy the backend before submitting the app for review.** A backend without this change rejects every request from the app.
+- The production URLs live in the `build:ios` script in `frontend/package.json`: `VITE_API_BASE_URL`, `VITE_WS_BASE_URL`, and `VITE_PUBLIC_WEB_ORIGIN`, the public website that the host's QR code and join link point to (players join from a browser; they do not need the app). Update them there if a hostname changes, then rebuild and upload a new build.
+- The Free backend sleeps when idle and takes up to a minute to wake. App Review opens the app cold; wake the service (open `/api/v1/health`) before and during review, or move the backend to a plan that does not sleep.
+
 ## Coordinating legal/privacy frontend and backend releases
 
 The new profile form requires a compatible `/api/v1/privacy-info` response before submission. In a separately authorized release, deploy and verify the backend first, then the matching frontend and Pages links. Serve `/privacy`, `/terms` and `/accessibility` through the existing SPA fallback; preserve HTTPS/WSS/CSP settings. Do not bypass the collection-notice availability check if the backend is old or sleeping. The endpoint reports public retention facts only.

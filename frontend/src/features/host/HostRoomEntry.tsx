@@ -1,26 +1,47 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { createRoom, fetchFeatures, RestApiError } from '../../api/roomApi'
+import { createRoom, fetchTopics, RestApiError } from '../../api/roomApi'
 import { publicError, useI18n } from '../../i18n/I18n'
 import type { Language, MessageKey } from '../../i18n/messages'
-import type { CreateRoomResponse, ErrorResponse, QuestionSource } from '../../types'
+import { AUDIENCES, type Audience, type CreateRoomResponse, type ErrorResponse, type Topic, type TopicCatalog } from '../../types'
+import { TopicPicker } from './TopicPicker'
+
+const AUDIENCE_LABELS: Record<Audience, MessageKey> = {
+  kids: 'Kids',
+  teens: 'Teens',
+  friends: 'Friends & family',
+  work: 'Work team',
+}
+
+/** The question bank is written in Hebrew; other setups keep the classic game. */
+function isClassic(language: Language): boolean {
+  return language !== 'he' || new URLSearchParams(window.location.search).has('classic')
+}
 
 export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomResponse) => void }) {
   const { t, language } = useI18n()
+  const classic = isClassic(language)
   const [error, setError] = useState<MessageKey | ErrorResponse['error'] | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [count, setCount] = useState('5')
   const [gameLanguage, setGameLanguage] = useState<Language | null>(null)
-  const [questionSource, setQuestionSource] = useState<QuestionSource>('algorithmic')
-  const [aiAvailable, setAiAvailable] = useState(false)
+  const [audience, setAudience] = useState<Audience>('friends')
+  const [catalog, setCatalog] = useState<TopicCatalog | null>(null)
+  const [topic, setTopic] = useState<Topic | null>(null)
+  const [pickerOpen, setPickerOpen] = useState(false)
   const isPending = useRef(false)
 
-  // Learn whether this deployment supports AI mode. The toggle stays hidden
-  // when the backend answers false (default) or is unreachable.
   useEffect(() => {
+    if (classic) return
     const abort = new AbortController()
-    fetchFeatures(abort.signal).then((f) => setAiAvailable(f.ai_mode_available))
+    fetchTopics(abort.signal).then(setCatalog)
     return () => abort.abort()
-  }, [])
+  }, [classic])
+
+  function chooseAudience(next: Audience) {
+    setAudience(next)
+    // A topic written for another audience cannot stay selected.
+    if (topic !== null && !topic.audiences.includes(next)) setTopic(null)
+  }
 
   async function handleCreateRoom(event: FormEvent) {
     event.preventDefault()
@@ -35,11 +56,9 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
     setIsLoading(true)
     setError(null)
     try {
-      onCreated(await createRoom({
-        question_count: questionCount,
-        language: gameLanguage ?? language,
-        question_source: aiAvailable ? questionSource : 'algorithmic',
-      }))
+      onCreated(await createRoom(classic
+        ? { question_count: questionCount, language: gameLanguage ?? language, question_source: 'algorithmic' }
+        : { question_count: questionCount, language: 'he', question_source: 'algorithmic', audience, topic_id: topic?.topic_id ?? null }))
     } catch (error) {
       setError(error instanceof RestApiError ? error.response.error : 'We could not create a room. Please try again.')
     } finally {
@@ -47,6 +66,8 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
       setIsLoading(false)
     }
   }
+
+  const topicsForAudience = catalog?.topics.filter((item) => item.audiences.includes(audience)) ?? []
 
   return (
     <section className="entry-card host-card" aria-labelledby="host-title">
@@ -68,39 +89,47 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
               onClick={() => setCount(String(Math.min(50, (Number(count) || 5) + 1)))}>+</button>
           </div>
           <small id="count-help">{t('Choose 1–50 questions.')}</small>
-          <label htmlFor="game-language">{t('Game language')}</label>
-          <select id="game-language" value={gameLanguage ?? language}
-            onChange={(e) => setGameLanguage(e.target.value === 'he' ? 'he' : 'en')}>
-            <option value="en">{t('English')}</option><option value="he">{t('Hebrew')}</option>
-          </select>
-          <small>{t('Everyone receives the same questions in this language.')}</small>
 
-          {aiAvailable && (
-            <div className="question-source-toggle" style={{ marginTop: '0.75rem' }}>
-              <label>{t('Question style')}</label>
-              <div role="radiogroup" aria-label={t('Question style')}
-                   style={{ display: 'flex', gap: '0.5rem', marginTop: '0.3rem' }}>
-                <button type="button"
-                        role="radio"
-                        aria-checked={questionSource === 'algorithmic'}
-                        className={questionSource === 'algorithmic' ? 'toggle-pill is-active' : 'toggle-pill'}
-                        onClick={() => setQuestionSource('algorithmic')}>
-                  {t('Classic')}
-                </button>
-                <button type="button"
-                        role="radio"
-                        aria-checked={questionSource === 'ai'}
-                        className={questionSource === 'ai' ? 'toggle-pill is-active' : 'toggle-pill'}
-                        onClick={() => setQuestionSource('ai')}>
-                  ⚡ {t('AI mode')}
-                </button>
+          {classic ? (
+            <>
+              <label htmlFor="game-language">{t('Game language')}</label>
+              <select id="game-language" value={gameLanguage ?? language}
+                onChange={(e) => setGameLanguage(e.target.value === 'he' ? 'he' : 'en')}>
+                <option value="en">{t('English')}</option><option value="he">{t('Hebrew')}</option>
+              </select>
+              <small>{t('Everyone receives the same questions in this language.')}</small>
+            </>
+          ) : (
+            <>
+              <span className="settings-label" id="audience-label">{t('Who is playing?')}</span>
+              <div className="pill-row" role="radiogroup" aria-labelledby="audience-label">
+                {AUDIENCES.map((option) => (
+                  <button key={option} type="button" role="radio" aria-checked={audience === option}
+                    className={audience === option ? 'toggle-pill is-active' : 'toggle-pill'}
+                    onClick={() => chooseAudience(option)}>
+                    {t(AUDIENCE_LABELS[option])}
+                  </button>
+                ))}
               </div>
-              <small>
-                {questionSource === 'ai'
-                  ? t('AI reads your consented profiles and crafts group-specific questions.')
-                  : t('Deterministic engine: questions come from the offline knowledge base.')}
-              </small>
-            </div>
+              <small>{t('The questions and their tone are matched to this audience.')}</small>
+
+              <span className="settings-label" id="topic-label">{t('Topic (optional)')}</span>
+              {topic === null ? (
+                <button type="button" className="topic-button" aria-labelledby="topic-label topic-choose"
+                  disabled={topicsForAudience.length === 0} onClick={() => setPickerOpen(true)}>
+                  <span id="topic-choose">{t('Choose a topic')}</span><span aria-hidden="true">＋</span>
+                </button>
+              ) : (
+                <div className="topic-chosen">
+                  <button type="button" className="topic-button is-chosen" onClick={() => setPickerOpen(true)}
+                    aria-label={t('Change topic: {title}', { title: topic.title })}>
+                    <strong>{topic.title}</strong><span>{topic.blurb}</span>
+                  </button>
+                  <button type="button" className="topic-clear" aria-label={t('Remove topic')} onClick={() => setTopic(null)}>✕</button>
+                </div>
+              )}
+              <small>{t('Without a topic, the game is a mix of getting-to-know-you questions.')}</small>
+            </>
           )}
 
           <button className="primary-button host-button" type="submit">
@@ -111,6 +140,15 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
       {error !== null && <p id="host-entry-error" className="status-message error-message" role="alert">
         {typeof error === 'string' ? t(error) : publicError(language, error)}
       </p>}
+      {pickerOpen && catalog !== null && (
+        <TopicPicker
+          categories={catalog.categories}
+          topics={topicsForAudience}
+          selectedId={topic?.topic_id ?? null}
+          onPick={(picked) => { setTopic(picked); setPickerOpen(false) }}
+          onClose={() => setPickerOpen(false)}
+        />
+      )}
     </section>
   )
 }

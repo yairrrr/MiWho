@@ -12,6 +12,30 @@ export function getApiBaseUrl(): string {
 }
 
 /**
+ * Where players open the game in a browser. The web build is its own origin;
+ * the native app is served from ``capacitor://localhost``, so its build names
+ * the public site in ``VITE_PUBLIC_WEB_ORIGIN`` for the QR code and join link.
+ */
+export function getPublicWebOrigin(): string {
+  const explicit = import.meta.env.VITE_PUBLIC_WEB_ORIGIN
+  return explicit ? stripTrailingSlash(explicit) : window.location.origin
+}
+
+/** True in the native app build, whose pages are not reachable from a browser tab. */
+export function isNativeAppBuild(): boolean {
+  return Boolean(import.meta.env.VITE_PUBLIC_WEB_ORIGIN)
+}
+
+/**
+ * Link to a legal page. The native app opens the public website's copy (in
+ * Safari), because a new tab cannot load the app's own bundled pages.
+ */
+export function legalHref(page: string, language: string): string {
+  const path = `/${page}?lang=${language}`
+  return isNativeAppBuild() ? `${getPublicWebOrigin()}${path}` : path
+}
+
+/**
  * WebSocket base URL. Explicit ``VITE_MIZEMI_WS_BASE_URL`` wins; otherwise it
  * is derived from the API base (http→ws, https→wss), and finally from the
  * page's own origin so the dev proxy works from phones on the same network.

@@ -26,6 +26,8 @@ def test_old_create_clients_get_the_default_question_count(body):
             'question_count': 5,
             'language': 'en',
             'question_source': 'algorithmic',
+            'audience': None,
+            'topic_id': None,
         }
 
 
@@ -69,7 +71,7 @@ def test_ai_question_source_reaches_the_room_snapshot():
         room = CreatedRoom(body['room_code'], body['game_id'], body['host_token'])
         with host_ws(client, room) as host:
             snapshot = receive_until(host, 'room.updated')['payload']
-            assert snapshot['config'] == {'question_count': 3, 'language': 'en', 'question_source': 'ai'}
+            assert snapshot['config'] == {'question_count': 3, 'language': 'en', 'question_source': 'ai', 'audience': None, 'topic_id': None}
 
 
 @pytest.mark.parametrize('language,count', [('en',20),('he',5)])

@@ -8,6 +8,7 @@ import {
   ErrorToast,
   LeaderboardList,
   optionLetter,
+  GroupSummary,
   Timer,
   Winners,
 } from '../../components/GameParts'
@@ -16,6 +17,7 @@ import type { SocketStatus } from '../../realtime/gameSocket'
 import type { GameView } from '../../state/gameReducer'
 import type { PlayerSession } from '../../state/session'
 import type { Player, Question, RoomSnapshot } from '../../types'
+import { CardQuestionnaire } from './CardQuestionnaire'
 import { ProfileForm } from './ProfileForm'
 
 type PlayerGameViewProps = {
@@ -107,6 +109,18 @@ function PlayerStage({
     case 'LOBBY':
     case 'PROFILE_COLLECTION':
     case 'READY':
+      if (!me.has_profile && room.config.audience) {
+        return (
+          <CardQuestionnaire
+            roomCode={session.room_code}
+            playerId={session.player_id}
+            displayName={session.display_name}
+            send={send}
+            serverError={view.error}
+            connected={connected}
+          />
+        )
+      }
       if (!me.has_profile) {
         return (
           <ProfileForm
@@ -275,6 +289,7 @@ function PlayerFinal({ view, me, onLeave }: { view: GameView; me: Player; onLeav
           {t('You finished #{rank} with {score} points', { rank: mine.rank, score: mine.total_score.toLocaleString('en-US') })}
         </p>
       )}
+      <GroupSummary summary={finished.summary} />
       <LeaderboardList entries={finished.leaderboard.entries} highlightPlayerId={me.player_id} />
       <button type="button" className="primary-button" onClick={onLeave}>{t("Play again")}</button>
     </div>

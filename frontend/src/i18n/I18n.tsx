@@ -8,8 +8,12 @@ export const direction = (language: Language) => language === 'he' ? 'rtl' : 'lt
 export function loadLanguage(): Language {
   const requested = new URLSearchParams(window.location.search).get('lang')
   if (requested === 'en' || requested === 'he') return requested
-  try { return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'he' ? 'he' : 'en' }
-  catch { return 'en' }
+  try {
+    const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    if (stored === 'en' || stored === 'he') return stored
+  } catch { /* fall through to the device language */ }
+  // Nothing chosen yet: a Hebrew device starts in Hebrew ("iw" is the legacy code).
+  return /^(he|iw)\b/i.test(window.navigator.language ?? '') ? 'he' : 'en'
 }
 
 const errors: Record<ErrorResponse['error']['code'], string> = {
