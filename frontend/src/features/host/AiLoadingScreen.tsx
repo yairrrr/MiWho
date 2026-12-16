@@ -103,7 +103,6 @@ export function AiLoadingScreen({ questionCount, done, onExited }: Props) {
         <div className="ai-loader-face">
           <PeopleMark />
           <strong className="ai-loader-wordmark" dir="ltr">MiWho</strong>
-          <span className="ai-loader-tagline" dir="ltr">WHO’S WHO · MADE FOR YOUR GROUP</span>
           <span className="ai-loader-percent" dir="ltr">{value}<small>%</small></span>
         </div>
       </div>
