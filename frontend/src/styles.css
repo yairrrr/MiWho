@@ -112,7 +112,7 @@ a { color: var(--green-bright); text-underline-offset: .2em; }
 /* Eyes with a catch-light; they blink and glance around. */
 .blob i {
   position: absolute;
-  top: 36%;
+  top: 40%;
   left: 29%;
   width: 13%;
   aspect-ratio: 1;
@@ -122,18 +122,6 @@ a { color: var(--green-bright); text-underline-offset: .2em; }
   animation-delay: var(--wink, 0s);
 }
 .blob i + i { left: 58%; }
-/* A small smile. */
-.blob::before {
-  content: "";
-  position: absolute;
-  top: 55%;
-  left: 41%;
-  width: 18%;
-  height: 9%;
-  border: solid #1d2b33;
-  border-width: 0 0 .16em;
-  border-radius: 0 0 999px 999px;
-}
 .blob-mint { --light: #e8ffee; --tone: #a9ecbd; --deep: #7fd99b; --shade: rgb(60 180 100 / 45%); --pace: 9s; --dx: 16px; --dy: 18px; top: 5.5rem; left: 20px; }
 .blob-sun { --light: #fffbe0; --tone: #ffe48a; --deep: #ffcf52; --shade: rgb(230 170 30 / 45%); --pace: 11s; --dx: -16px; --dy: 14px; --wink: -1.7s; --size: clamp(3rem, 7vw, 6rem); top: 7.5rem; right: 20px; }
 .blob-sky { --light: #f0f9ff; --tone: #bfe3ff; --deep: #93cdfb; --shade: rgb(70 150 220 / 40%); --pace: 13s; --dx: -14px; --dy: -18px; --wink: -3.1s; --size: clamp(3.25rem, 8vw, 6.75rem); top: 46%; right: 20px; }
