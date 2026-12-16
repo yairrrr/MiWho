@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appId: 'com.mizemi.app',
   appName: 'MiZeMi',
   webDir: 'dist',
-  backgroundColor: '#04150e',
+  backgroundColor: '#f7faf8',
   ios: {
     contentInset: 'never',
     // Only the game's own pages load inside the app; other links open in Safari.

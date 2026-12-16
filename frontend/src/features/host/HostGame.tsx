@@ -161,7 +161,7 @@ function HostLobby({ room, send, starting, onAiStart }: {
             size={176}
             level="M"
             marginSize={0}
-            fgColor="#04150e"
+            fgColor="#152018"
             bgColor="#ffffff"
             role="img"
             aria-label={t('QR code to join room {code}', { code: room.room_code })}

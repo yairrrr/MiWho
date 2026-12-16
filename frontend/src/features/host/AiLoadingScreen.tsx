@@ -153,7 +153,7 @@ function PeopleMark() {
         <circle cx="137" cy="56" r="15" fill="url(#ai-p-lavender)" />
         <path d="M113 100 C113 83 123 75 137 75 C151 75 161 83 161 100 Q161 104 157 104 H117 Q113 104 113 100 Z" fill="url(#ai-p-lavender)" />
       </g>
-      <g className="ai-loader-person person-center" stroke="#0a2a1c" strokeWidth="5" paintOrder="stroke">
+      <g className="ai-loader-person person-center" stroke="#ffffff" strokeWidth="5" paintOrder="stroke">
         <circle cx="100" cy="41" r="19" fill="url(#ai-p-purple)" />
         <path d="M70 102 C70 79 84 66 100 66 C116 66 130 79 130 102 Q130 108 124 108 H76 Q70 108 70 102 Z" fill="url(#ai-p-purple)" />
       </g>
