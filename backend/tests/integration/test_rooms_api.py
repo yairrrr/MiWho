@@ -22,6 +22,7 @@ PLAYER_WIRE_KEYS = {
     "has_profile",
     "is_ready",
     "score",
+    "avatar",
 }
 
 
@@ -325,3 +326,31 @@ class TestCors:
         )
 
         assert "access-control-allow-origin" not in response.headers
+
+
+def test_join_carries_the_chosen_avatar_to_the_player() -> None:
+    client, _ = _client_and_app()
+    room_code = client.post("/api/v1/rooms").json()["room_code"]
+    response = client.post(
+        f"/api/v1/rooms/{room_code}/players",
+        json={"display_name": "Dana", "avatar": "3120a41c05"},
+    )
+    assert response.status_code == 201
+    assert response.json()["player"]["avatar"] == "3120a41c05"
+
+
+def test_join_without_an_avatar_leaves_it_empty() -> None:
+    client, _ = _client_and_app()
+    room_code = client.post("/api/v1/rooms").json()["room_code"]
+    assert _join(client, room_code, "Dana").json()["player"]["avatar"] == ""
+
+
+@pytest.mark.parametrize("avatar", ["<svg/onload=1>", "ABC", "a" * 17, "", "a b"])
+def test_join_rejects_an_avatar_that_is_not_a_plain_code(avatar: str) -> None:
+    client, _ = _client_and_app()
+    room_code = client.post("/api/v1/rooms").json()["room_code"]
+    response = client.post(
+        f"/api/v1/rooms/{room_code}/players",
+        json={"display_name": "Dana", "avatar": avatar},
+    )
+    assert response.status_code in (400, 422)

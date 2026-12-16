@@ -10,6 +10,8 @@ import {
   optionLetter,
   GroupSummary,
   Timer,
+  PlayerAvatar,
+  RosterContext,
   Winners,
 } from '../../components/GameParts'
 import { type SendFn, useGameConnection } from '../../hooks/useGameConnection'
@@ -21,6 +23,8 @@ import { BoltIcon } from '../../components/Icons'
 import { Art } from '../../components/Art'
 import { CardQuestionnaire } from './CardQuestionnaire'
 import { ProfileForm } from './ProfileForm'
+
+const NO_PLAYERS: Player[] = []
 
 type PlayerGameViewProps = {
   session: PlayerSession
@@ -59,9 +63,11 @@ export function PlayerGameView({ session, view, status, send, dismissError, onLe
   }
 
   return (
+    <RosterContext.Provider value={room?.players ?? NO_PLAYERS}>
     <section ref={stageRef} className="game-shell player-shell" aria-label={t("Player screen")}>
       <header className="game-header compact">
-        <div>
+        <PlayerAvatar playerId={session.player_id} className="header-avatar" />
+        <div className="header-identity">
           <p className="eyebrow">{t('Room {code}', { code: session.room_code })}</p>
           <strong className="player-name"><bdi>{session.display_name}</bdi></strong>
         </div>
@@ -86,6 +92,7 @@ export function PlayerGameView({ session, view, status, send, dismissError, onLe
         </fieldset>
       )}
     </section>
+    </RosterContext.Provider>
   )
 }
 

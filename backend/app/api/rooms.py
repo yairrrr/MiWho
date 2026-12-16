@@ -88,7 +88,7 @@ async def join_room(
     hub: Annotated[GameHub, Depends(get_game_hub)],
 ):
     try:
-        result = hub.join(room_code, body.display_name)
+        result = hub.join(room_code, body.display_name, body.avatar or "")
     except RoomNotFoundError:
         return error_response(
             404, ErrorCode.ROOM_NOT_FOUND, "No room exists with that code."

@@ -13,13 +13,14 @@ import {
   PlayerRoster,
   Timer,
   GroupSummary,
+  RosterContext,
   Winners,
 } from '../../components/GameParts'
 import { type SendFn, useGameConnection } from '../../hooks/useGameConnection'
 import type { SocketStatus } from '../../realtime/gameSocket'
 import type { GameView } from '../../state/gameReducer'
 import type { HostSession } from '../../state/session'
-import type { RoomSnapshot } from '../../types'
+import type { Player, RoomSnapshot } from '../../types'
 import { BoltIcon } from '../../components/Icons'
 
 type HostGameViewProps = {
@@ -31,6 +32,7 @@ type HostGameViewProps = {
   onLeave: () => void
 }
 
+const NO_PLAYERS: Player[] = []
 const PRE_GAME_STATES: string[] = ['LOBBY', 'PROFILE_COLLECTION', 'READY']
 
 export function HostGame({ session, onLeave }: { session: HostSession; onLeave: () => void }) {
@@ -62,6 +64,7 @@ export function HostGameView({ session, view, status, send, dismissError, onLeav
   }, [status])
 
   return (
+    <RosterContext.Provider value={room?.players ?? NO_PLAYERS}>
     <section ref={stageRef} className="game-shell host-shell" aria-label={t("Host screen")}>
       <header className="game-header">
         <div>
@@ -98,6 +101,7 @@ export function HostGameView({ session, view, status, send, dismissError, onLeav
         />
       )}
     </section>
+    </RosterContext.Provider>
   )
 }
 

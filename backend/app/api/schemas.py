@@ -18,7 +18,7 @@ from app.domain.statistics import QuestionStatistics
 
 
 class PlayerSchema(BaseModel):
-    """The §9.1 Player wire contract — exactly these seven fields."""
+    """The §9.1 Player wire contract — exactly these eight fields."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -29,6 +29,8 @@ class PlayerSchema(BaseModel):
     has_profile: bool
     is_ready: bool
     score: int
+    # The avatar code picked at join; "" when the client sent none.
+    avatar: str
 
     @classmethod
     def from_domain(cls, player: Player, *, score: int) -> "PlayerSchema":
@@ -47,6 +49,7 @@ class PlayerSchema(BaseModel):
             has_profile=player.has_profile,
             is_ready=player.is_ready,
             score=score,
+            avatar=player.avatar,
         )
 
 
@@ -127,7 +130,7 @@ class CreateRoomResponse(BaseModel):
 
 
 class JoinRoomRequest(BaseModel):
-    """The §13 join request — exactly display_name; rules enforced in application.
+    """The §13 join request — display_name plus an optional avatar code.
 
     The generous schema cap only rejects abusive payloads early; the approved
     1–20 character rule is applied after trimming by the application layer.
@@ -136,6 +139,9 @@ class JoinRoomRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     display_name: str = Field(max_length=100)
+    # An opaque look code for the client's avatar renderer. Only its shape is
+    # checked here: lowercase letters and digits can carry no markup.
+    avatar: str | None = Field(default=None, pattern=r"^[0-9a-z]{1,16}$")
 
 
 class JoinRoomResponse(BaseModel):

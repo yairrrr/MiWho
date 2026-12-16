@@ -4,7 +4,9 @@ import { type FormEvent, useRef, useState } from 'react'
 import { joinRoom, RestApiError } from '../../api/roomApi'
 import type { MessageKey } from '../../i18n/messages'
 import type { ErrorResponse, JoinRoomResponse } from '../../types'
-import { HashIcon, PlayIcon, UserIcon } from '../../components/Icons'
+import { HashIcon, PlayIcon, SparklesIcon, UserIcon } from '../../components/Icons'
+import { AvatarFigure, encodeLook, randomLook } from '../../components/Avatar'
+import { AvatarDesigner } from './AvatarDesigner'
 import { Art } from '../../components/Art'
 
 const GENERIC_JOIN_ERROR = 'We could not join the room. Please try again.'
@@ -19,6 +21,9 @@ export function PlayerRoomEntry({
   const { t, language } = useI18n()
   const [roomCode, setRoomCode] = useState(initialRoomCode)
   const [displayName, setDisplayName] = useState('')
+  // Everyone starts with a random character; designing one is optional.
+  const [look, setLook] = useState(() => randomLook())
+  const [designing, setDesigning] = useState(false)
   const [errorMessage, setErrorMessage] = useState<MessageKey | ErrorResponse['error'] | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const isPending = useRef(false)
@@ -57,7 +62,7 @@ export function PlayerRoomEntry({
     setInvalidField(null)
 
     try {
-      const response = await joinRoom(roomCode, { display_name: displayName })
+      const response = await joinRoom(roomCode, { display_name: displayName, avatar: encodeLook(look) })
       onJoined(roomCode.trim().toUpperCase(), response)
     } catch (error) {
       setErrorMessage(
@@ -117,10 +122,24 @@ export function PlayerRoomEntry({
         />
         </div>
 
+        <div className="avatar-picker">
+          <AvatarFigure look={look} className="avatar-picker-figure" />
+          <div className="avatar-picker-text">
+            <strong>{t('Your character')}</strong>
+            <span>{t('This is how everyone will see you in the game.')}</span>
+          </div>
+          <div className="avatar-picker-actions">
+            <button type="button" className="ghost-button" onClick={() => setDesigning(true)} disabled={isLoading}>{t('Design')}</button>
+            <button type="button" className="ghost-button" onClick={() => setLook(randomLook())} disabled={isLoading}><SparklesIcon />{t('Shuffle')}</button>
+          </div>
+        </div>
+
         <button className="primary-button join-button" type="submit" disabled={isLoading}>
           {t(isLoading ? 'Joining…' : 'Join Room')}<PlayIcon />
         </button>
       </form>
+
+      {designing && <AvatarDesigner look={look} onChange={setLook} onClose={() => setDesigning(false)} />}
 
       {errorMessage !== null && (
         <p id="join-entry-error" className="status-message error-message" role="alert">

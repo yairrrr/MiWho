@@ -101,7 +101,7 @@ describe('room entry screen', () => {
     render(<App />)
     const user = await fillJoinForm('room-7', 'Dana')
     await user.click(screen.getByRole('button', { name: 'Join Room' }))
-    expect(joinRoomMock).toHaveBeenCalledWith('room-7', { display_name: 'Dana' })
+    expect(joinRoomMock).toHaveBeenCalledWith('room-7', { display_name: 'Dana', avatar: expect.stringMatching(/^[0-9a-z]{10}$/) })
   })
 
   test('keeps the session so a refresh returns to the same room', async () => {

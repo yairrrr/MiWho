@@ -1,7 +1,8 @@
 import { useI18n, publicError } from '../i18n/I18n'
-import { useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 
 import { Art } from './Art'
+import { Avatar } from './Avatar'
 import { CheckIcon, CloseIcon } from './Icons'
 
 import { playApplause, playTick, playTimeUp } from '../audio/sound'
@@ -18,6 +19,15 @@ import type {
   QuestionOption,
   Statistics,
 } from '../types'
+
+/** The room's players, so any list of ids can show each player's avatar. */
+export const RosterContext = createContext<Player[]>([])
+
+/** A player's avatar by id; decoration beside a name, so hidden from readers. */
+export function PlayerAvatar({ playerId, className = '' }: { playerId: string; className?: string }) {
+  const player = useContext(RosterContext).find((candidate) => candidate.player_id === playerId)
+  return <Avatar code={player?.avatar} seed={playerId} className={className} />
+}
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
@@ -127,6 +137,7 @@ export function LeaderboardList({
           className={`leaderboard-row ${entry.player_id === highlightPlayerId ? 'is-me' : ''}`}
         >
           <span className="leaderboard-rank">{entry.rank <= 3 ? <Art name={`medal-${entry.rank as 1 | 2 | 3}`} className="medal" /> : <span aria-hidden="true">#{entry.rank}</span>}<span className="sr-only">{t('Rank {rank}', { rank: entry.rank })}</span></span>
+          <PlayerAvatar playerId={entry.player_id} />
           <span className="leaderboard-name"><bdi>{entry.display_name}</bdi></span>
           <span className="leaderboard-score">{entry.total_score.toLocaleString('en-US')}</span>
         </li>
@@ -152,6 +163,9 @@ export function Winners({ winners, applause = false }: { winners: LeaderboardEnt
   return (
     <div className="winner-banner" role="status">
       <Art name="trophy" className="winner-trophy" />
+      <div className="winner-avatars">
+        {winners.map((winner) => <PlayerAvatar key={winner.player_id} playerId={winner.player_id} />)}
+      </div>
       <p>{t(winners.length > 1 ? "It's a tie!" : 'And the winner is…')}</p>
       <strong><bdi>{names}</bdi></strong>
       <span>{t('{score} points', { score: winners[0].total_score.toLocaleString('en-US') })}</span>
@@ -175,6 +189,7 @@ export function PlayerRoster({
       {players.map((player) => (
         <li key={player.player_id} className="roster-row">
           <span className="connection-state"><span className={`presence ${player.connected ? 'online' : 'offline'}`} aria-hidden="true" />{t(player.connected ? 'Connected' : 'Disconnected')}</span>
+          <Avatar code={player.avatar} seed={player.player_id} />
           <span className="roster-name"><bdi>{player.display_name}</bdi></span>
           <span className={`chip ${player.has_profile ? 'chip-done' : ''}`}>
             {t(player.has_profile ? 'Profile' : 'Profile…')}{player.has_profile && <CheckIcon />}

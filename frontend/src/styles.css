@@ -166,6 +166,51 @@ a { color: var(--green-bright); text-underline-offset: .2em; }
 @keyframes blob-mouth { 0%, 100% { opacity: 0; scale: .2; } 14%, 80% { opacity: 1; scale: 1; } }
 @keyframes blob-chuckle { 50% { scale: 1.1 .7; } }
 
+/* ===================== Player avatars ===================== */
+
+.avatar { flex: none; width: 2.6rem; height: 2.6rem; overflow: visible; filter: drop-shadow(0 .2rem .3rem rgb(20 50 30 / 16%)); }
+.header-avatar { width: 3.2rem; height: 3.2rem; }
+.header-identity { flex: 1; min-width: 0; }
+.leaderboard-row .avatar { width: 2.8rem; height: 2.8rem; margin-block: -.3rem; }
+.winner-avatars { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.winner-avatars .avatar { width: clamp(5rem, 18vw, 7.5rem); height: clamp(5rem, 18vw, 7.5rem); animation: avatar-cheer 1.1s ease-in-out infinite alternate; }
+@keyframes avatar-cheer { from { translate: 0 0; rotate: -4deg; } to { translate: 0 -.5rem; rotate: 4deg; } }
+
+/* Join form: the character you will play as. */
+.avatar-picker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; padding: .7rem .9rem;
+  border: 1px solid var(--line); border-radius: 1.1rem; background: var(--surface-raised);
+}
+.avatar-picker-figure { width: 4.4rem; height: 4.4rem; }
+.avatar-picker-text { display: grid; flex: 1 1 9rem; gap: .1rem; min-width: 0; }
+.avatar-picker-text span { color: var(--muted); font-size: .9rem; }
+.avatar-picker-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.avatar-picker-actions .ghost-button { display: inline-flex; align-items: center; gap: .35rem; background: var(--surface); }
+
+/* The character workshop. */
+.avatar-dialog { width: min(36rem, calc(100vw - 1.5rem)); }
+.avatar-stage {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.2rem; padding: .6rem;
+  border-radius: 1.2rem; background: radial-gradient(circle at 50% 45%, var(--mint), var(--surface-raised) 70%);
+}
+.avatar-stage-figure { width: clamp(6.5rem, 22dvh, 9rem); height: clamp(6.5rem, 22dvh, 9rem); }
+.avatar-tabs { gap: .4rem; }
+.avatar-tabs .toggle-pill { min-height: 2.5rem; padding: .3rem .85rem; font-size: .92rem; }
+.avatar-stage .ghost-button { display: inline-flex; align-items: center; gap: .35rem; background: var(--surface); }
+.avatar-options {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(4.8rem, 1fr)); grid-auto-rows: 5rem; gap: .5rem;
+  max-height: min(17rem, 34dvh); overflow-y: auto; padding: .2rem;
+}
+.avatar-option {
+  position: relative; display: grid; place-items: center; height: 5rem; padding: 0;
+  border: 2px solid var(--line); border-radius: 1rem; color: var(--muted); background: var(--field); cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.avatar-option:hover { border-color: var(--green); }
+.avatar-option[aria-pressed="true"] { border-color: var(--green); background: var(--mint); box-shadow: inset 0 0 0 1px var(--green); }
+.avatar-option .avatar { width: 4.3rem; height: 4.3rem; }
+.avatar-option-none { position: absolute; inset-block-start: .2rem; inset-inline-start: .35rem; padding: 0 .35rem; border-radius: 999px; color: var(--text); background: var(--surface); font-size: .7rem; font-weight: 700; }
+
 /* ===================== Shell and header ===================== */
 
 .app-shell {

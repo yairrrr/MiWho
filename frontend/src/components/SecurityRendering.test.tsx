@@ -33,7 +33,7 @@ for (const role of ['host', 'player'] as const) {
       expect(container.querySelector('script, [onerror], [onload], img[src="x"]')).toBeNull()
       // The only SVGs allowed are the app's own: the join QR code, its icons and its artwork.
       // Anything else would be injected markup.
-      expect([...container.querySelectorAll('svg')].filter((svg) => !svg.closest('.join-qr, .art') && !svg.classList.contains('icon'))).toEqual([])
+      expect([...container.querySelectorAll('svg')].filter((svg) => !svg.closest('.join-qr, .art') && !svg.classList.contains('icon') && !svg.classList.contains('avatar'))).toEqual([])
       if (!(role === 'player' && state === 'READY')) expect(container.textContent).toContain(text)
     })
   }

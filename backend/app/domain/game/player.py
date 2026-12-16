@@ -25,6 +25,9 @@ class Player:
     # WebSocket connection (§14.1) — a newly joined player is not connected.
     connected: bool = False
     is_ready: bool = False
+    # A short code for the player's cartoon avatar, chosen at join time. The
+    # client owns its meaning; "" lets clients derive a look from the id.
+    avatar: str = ""
     profile: PlayerProfile | None = None
 
     @property
