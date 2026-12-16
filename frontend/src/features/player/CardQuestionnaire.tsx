@@ -8,6 +8,7 @@ import { usePrivacyInfo } from '../../legal/privacyInfo'
 import type { ErrorResponse, ProfileField, Questionnaire, QuestionnaireCard } from '../../types'
 import { PROFILE_FIELDS } from './profileSchema'
 import { SuggestInput } from './SuggestInput'
+import { Art } from '../../components/Art'
 
 type Answers = Record<string, string | number>
 
@@ -111,7 +112,7 @@ export function CardQuestionnaire({
     const enough = answered >= questionnaire.min_answers
     return (
       <div className="stage card-stage centered-stage">
-        <span className="big-check" aria-hidden="true">✓</span>
+        <Art name="success" className="big-check" />
         <h2>{t('That’s all the cards!')}</h2>
         <p className="card-copy">{t('You answered {count} of {total} cards.', { count: answered, total: cards.length })}</p>
         {!enough && <p className="status-message error-message" role="alert">

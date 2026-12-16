@@ -17,6 +17,8 @@ import type { SocketStatus } from '../../realtime/gameSocket'
 import type { GameView } from '../../state/gameReducer'
 import type { PlayerSession } from '../../state/session'
 import type { Player, Question, RoomSnapshot } from '../../types'
+import { BoltIcon } from '../../components/Icons'
+import { Art } from '../../components/Art'
 import { CardQuestionnaire } from './CardQuestionnaire'
 import { ProfileForm } from './ProfileForm'
 
@@ -161,7 +163,7 @@ function PlayerLobby({ room, me, send }: { room: RoomSnapshot; me: Player; send:
   if (!me.is_ready) {
     return (
       <div className="stage centered-stage">
-        <span className="big-check" aria-hidden="true">✓</span>
+        <Art name="success" className="big-check" />
         <h2>{t("Profile saved!")}</h2>
         <p className="card-copy">{t("Tap ready when you’re set. The game starts once everyone is ready.")}</p>
         <button type="button" className="primary-button join-button" onClick={() => send('player.ready')}>{t("I’m ready")}</button>
@@ -170,7 +172,7 @@ function PlayerLobby({ room, me, send }: { room: RoomSnapshot; me: Player; send:
   }
   return (
     <div className="stage centered-stage">
-      <span className="big-check" aria-hidden="true">🎉</span>
+      <Art name="celebrate" className="big-check" />
       <h2>{t("You’re ready!")}</h2>
       <p className="card-copy" aria-live="polite">
         {room.state === 'READY'
@@ -213,7 +215,7 @@ function PlayerQuestion({ question, view, send, connected }: { question: Questio
       <h2 className="question-text" lang={question.language} dir={direction(question.language)}>{question.text}</h2>
       <span className="difficulty-badge">{t(question.difficulty === 'HARD' ? 'Hard' : question.difficulty === 'MEDIUM' ? 'Medium' : 'Easy')}</span>
       {view.room?.config.question_source === 'ai' && (
-        <span className="difficulty-badge ai-badge">⚡ {t('AI question')}</span>
+        <span className="difficulty-badge ai-badge"><BoltIcon />{t('AI question')}</span>
       )}
       <Timer question={question} serverOffsetMs={view.serverOffsetMs} />
       <div className="option-grid player-options" dir={direction(question.language)} role="group" aria-label={t("Answers")}>

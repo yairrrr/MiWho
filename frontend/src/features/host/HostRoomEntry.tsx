@@ -5,7 +5,7 @@ import type { Language, MessageKey } from '../../i18n/messages'
 import { AUDIENCES, type Audience, type CreateRoomResponse, type ErrorResponse, type Topic, type TopicCatalog } from '../../types'
 import { TopicPicker } from './TopicPicker'
 import { BriefcaseIcon, CapIcon, ChevronIcon, CloseIcon, SmileIcon, SparklesIcon, TagIcon, UsersIcon } from '../../components/Icons'
-import { HostArt } from '../../components/Illustrations'
+import { Art } from '../../components/Art'
 
 const AUDIENCE_LABELS: Record<Audience, MessageKey> = {
   kids: 'Kids',
@@ -80,7 +80,7 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
 
   return (
     <section className="entry-card host-card" aria-labelledby="host-title">
-      <HostArt />
+      <Art name="crown" className="card-art" />
       <div className="card-heading">
         <p className="card-kicker">{t('Hosting the group?')}</p>
         <h2 id="host-title">{t('Start a new room')}</h2>

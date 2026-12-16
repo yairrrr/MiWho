@@ -5,7 +5,7 @@ import { joinRoom, RestApiError } from '../../api/roomApi'
 import type { MessageKey } from '../../i18n/messages'
 import type { ErrorResponse, JoinRoomResponse } from '../../types'
 import { HashIcon, PlayIcon, UserIcon } from '../../components/Icons'
-import { JoinArt } from '../../components/Illustrations'
+import { Art } from '../../components/Art'
 
 const GENERIC_JOIN_ERROR = 'We could not join the room. Please try again.'
 
@@ -71,7 +71,7 @@ export function PlayerRoomEntry({
 
   return (
     <section className="entry-card player-card" aria-labelledby="player-title">
-      <JoinArt />
+      <Art name="join" className="card-art" />
       <div className="card-heading">
         <p className="card-kicker">{t("Ready to play?")}</p>
         <h2 id="player-title">{t("Join your friends")}</h2>

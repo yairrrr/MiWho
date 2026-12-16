@@ -22,7 +22,7 @@ function Defs({ id }: { id: string }) {
 /** Three figures under a question bubble: the players joining a room. */
 export function JoinArt() {
   return (
-    <svg className="card-art" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 240 220" aria-hidden="true" focusable="false">
       <Defs id="join-art" />
       <ellipse cx="120" cy="186" rx="112" ry="26" fill="url(#join-art-glow)" />
       <ellipse cx="120" cy="184" rx="96" ry="19" fill="none" stroke="#7dff5a" strokeWidth="2" opacity=".8" />
@@ -49,7 +49,7 @@ export function JoinArt() {
 /** A crown on a lit pedestal: the host opening a room. */
 export function HostArt() {
   return (
-    <svg className="card-art" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 240 220" aria-hidden="true" focusable="false">
       <Defs id="host-art" />
       <ellipse cx="120" cy="176" rx="112" ry="30" fill="url(#host-art-glow)" />
       <path d="M36 172v14c0 12 38 22 84 22s84-10 84-22v-14Z" fill="#0b3a26" />
@@ -66,6 +66,18 @@ export function HostArt() {
         <circle cx="174" cy="62" r="8" fill="url(#host-art-bright)" />
       </g>
       <path d="M96 104l24-40" stroke="#f4fff2" strokeOpacity=".55" strokeWidth="5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/** A cup for the winner banner, dark enough to sit on bright green. */
+export function TrophyArt() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M18 8h28v14c0 9-6 16-14 16s-14-7-14-16Z" fill="#03210f" />
+      <path d="M18 12H8v4c0 7 5 12 12 12M46 12h10v4c0 7-5 12-12 12" fill="none" stroke="#03210f" strokeWidth="4" strokeLinecap="round" />
+      <path d="M28 38h8v8h-8zM20 50c0-3 3-5 6-5h12c3 0 6 2 6 5v6H20Z" fill="#03210f" />
+      <path d="M25 14v8c0 4 2 7 5 9" fill="none" stroke="#c6ff6b" strokeWidth="3" strokeLinecap="round" />
     </svg>
   )
 }

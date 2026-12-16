@@ -20,6 +20,7 @@ import type { SocketStatus } from '../../realtime/gameSocket'
 import type { GameView } from '../../state/gameReducer'
 import type { HostSession } from '../../state/session'
 import type { RoomSnapshot } from '../../types'
+import { BoltIcon } from '../../components/Icons'
 
 type HostGameViewProps = {
   session: HostSession
@@ -224,7 +225,7 @@ function HostQuestion({ room, view }: { room: RoomSnapshot; view: GameView }) {
       <h2 className="question-text" lang={question.language} dir={direction(question.language)}>{question.text}</h2>
       <span className="difficulty-badge">{t(question.difficulty === 'HARD' ? 'Hard' : question.difficulty === 'MEDIUM' ? 'Medium' : 'Easy')}</span>
       {room.config.question_source === 'ai' && (
-        <span className="difficulty-badge ai-badge">⚡ {t('AI question')}</span>
+        <span className="difficulty-badge ai-badge"><BoltIcon />{t('AI question')}</span>
       )}
       {room.config.question_count > room.total_questions && <p className="privacy-hint">{t('Only {actual} of {requested} questions could be made from the shared profiles.', { actual: room.total_questions, requested: room.config.question_count })}</p>}
       <Timer question={question} serverOffsetMs={view.serverOffsetMs} sound />
