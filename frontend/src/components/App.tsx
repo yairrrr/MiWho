@@ -5,6 +5,7 @@ import { KnowledgeCredits } from './KnowledgeCredits'
 import logo from '../assets/mizemi-logo.png'
 import { I18nProvider, LanguageSelector, useI18n } from '../i18n/I18n'
 import { SoundToggle } from '../audio/SoundToggle'
+import { BoltIcon, ShieldIcon, UsersIcon } from './Icons'
 
 import { HostGame } from '../features/host/HostGame'
 import { HostRoomEntry } from '../features/host/HostRoomEntry'
@@ -71,7 +72,6 @@ function AppContent() {
   return (
     <AppShell>
       <header className="welcome-copy">
-
         <h1 id="app-title" className="brand-heading"><img className="brand-logo" src={logo} width={1254} height={1254} alt="MiZeMi" /></h1>
         <p>{t('Turn the stories you share into a game everyone will remember.')}</p>
       </header>
@@ -102,7 +102,11 @@ function AppContent() {
         />
       </div>
 
-      <p className="privacy-note">{t('No account needed. Just your group and a room code.')}</p>
+      <ul className="trust-strip">
+        <li><ShieldIcon />{t('No account needed')}</li>
+        <li><UsersIcon />{t('Just your group')}</li>
+        <li><BoltIcon />{t('And a simple room code')}</li>
+      </ul>
       <KnowledgeCredits />
     </AppShell>
   )

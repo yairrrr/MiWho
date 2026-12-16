@@ -143,7 +143,7 @@ export function ProfileForm({
       <CollectionNotice info={privacy.info} />
 
       {questionSource === 'ai' && (
-        <p className="privacy-hint ai-notice" role="note" style={{ borderLeft: '3px solid #6547cb', paddingLeft: '0.75rem' }}>
+        <p className="privacy-hint ai-notice" role="note">
           ⚡ {t('AI mode is on for this room. Your ticked answers will be sent to Anthropic over TLS so Claude can craft group questions. Unticked answers never leave the server.')}
         </p>
       )}

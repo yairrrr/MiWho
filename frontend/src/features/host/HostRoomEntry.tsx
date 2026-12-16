@@ -1,15 +1,24 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { createRoom, fetchTopics, RestApiError } from '../../api/roomApi'
 import { publicError, useI18n } from '../../i18n/I18n'
 import type { Language, MessageKey } from '../../i18n/messages'
 import { AUDIENCES, type Audience, type CreateRoomResponse, type ErrorResponse, type Topic, type TopicCatalog } from '../../types'
 import { TopicPicker } from './TopicPicker'
+import { BriefcaseIcon, CapIcon, ChevronIcon, CloseIcon, SmileIcon, SparklesIcon, TagIcon, UsersIcon } from '../../components/Icons'
+import { HostArt } from '../../components/Illustrations'
 
 const AUDIENCE_LABELS: Record<Audience, MessageKey> = {
   kids: 'Kids',
   teens: 'Teens',
   friends: 'Friends & family',
   work: 'Work team',
+}
+
+const AUDIENCE_ICONS: Record<Audience, () => ReactNode> = {
+  kids: SmileIcon,
+  teens: CapIcon,
+  friends: UsersIcon,
+  work: BriefcaseIcon,
 }
 
 /** The question bank is written in Hebrew; other setups keep the classic game. */
@@ -71,13 +80,15 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
 
   return (
     <section className="entry-card host-card" aria-labelledby="host-title">
+      <HostArt />
       <div className="card-heading">
-        <span className="card-icon" aria-hidden="true">✦</span>
-        <div><p className="card-kicker">{t('Hosting the group?')}</p><h2 id="host-title">{t('Start a new room')}</h2></div>
+        <p className="card-kicker">{t('Hosting the group?')}</p>
+        <h2 id="host-title">{t('Start a new room')}</h2>
       </div>
       <p className="card-copy">{t('Create a room on the big screen, then share the code so everyone can join from their phone.')}</p>
       <form onSubmit={handleCreateRoom} noValidate>
         <fieldset className="room-settings" disabled={isLoading}>
+          <div className="count-row">
           <label htmlFor="question-count">{t('Number of questions')}</label>
           <div className="count-stepper" dir="ltr">
             <button type="button" aria-label={t('Fewer questions')} disabled={Number(count) <= 1}
@@ -89,6 +100,7 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
               onClick={() => setCount(String(Math.min(50, (Number(count) || 5) + 1)))}>+</button>
           </div>
           <small id="count-help">{t('Choose 1–50 questions.')}</small>
+          </div>
 
           {classic ? (
             <>
@@ -107,17 +119,16 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
                   <button key={option} type="button" role="radio" aria-checked={audience === option}
                     className={audience === option ? 'toggle-pill is-active' : 'toggle-pill'}
                     onClick={() => chooseAudience(option)}>
-                    {t(AUDIENCE_LABELS[option])}
+                    {AUDIENCE_ICONS[option]()}{t(AUDIENCE_LABELS[option])}
                   </button>
                 ))}
               </div>
-              <small>{t('The questions and their tone are matched to this audience.')}</small>
 
               <span className="settings-label" id="topic-label">{t('Topic (optional)')}</span>
               {topic === null ? (
                 <button type="button" className="topic-button" aria-labelledby="topic-label topic-choose"
                   disabled={topicsForAudience.length === 0} onClick={() => setPickerOpen(true)}>
-                  <span id="topic-choose">{t('Choose a topic')}</span><span aria-hidden="true">＋</span>
+                  <TagIcon /><span id="topic-choose">{t('Choose a topic')}</span><ChevronIcon />
                 </button>
               ) : (
                 <div className="topic-chosen">
@@ -125,15 +136,14 @@ export function HostRoomEntry({ onCreated }: { onCreated: (room: CreateRoomRespo
                     aria-label={t('Change topic: {title}', { title: topic.title })}>
                     <strong>{topic.title}</strong><span>{topic.blurb}</span>
                   </button>
-                  <button type="button" className="topic-clear" aria-label={t('Remove topic')} onClick={() => setTopic(null)}>✕</button>
+                  <button type="button" className="topic-clear" aria-label={t('Remove topic')} onClick={() => setTopic(null)}><CloseIcon /></button>
                 </div>
               )}
-              <small>{t('Without a topic, the game is a mix of getting-to-know-you questions.')}</small>
             </>
           )}
 
           <button className="primary-button host-button" type="submit">
-            {t(isLoading ? 'Creating room…' : 'Create Room')}
+            {t(isLoading ? 'Creating room…' : 'Create Room')}<SparklesIcon />
           </button>
         </fieldset>
       </form>

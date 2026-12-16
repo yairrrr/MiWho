@@ -4,6 +4,8 @@ import { type FormEvent, useRef, useState } from 'react'
 import { joinRoom, RestApiError } from '../../api/roomApi'
 import type { MessageKey } from '../../i18n/messages'
 import type { ErrorResponse, JoinRoomResponse } from '../../types'
+import { HashIcon, PlayIcon, UserIcon } from '../../components/Icons'
+import { JoinArt } from '../../components/Illustrations'
 
 const GENERIC_JOIN_ERROR = 'We could not join the room. Please try again.'
 
@@ -69,19 +71,16 @@ export function PlayerRoomEntry({
 
   return (
     <section className="entry-card player-card" aria-labelledby="player-title">
+      <JoinArt />
       <div className="card-heading">
-        <span className="card-icon" aria-hidden="true">
-          →
-        </span>
-        <div>
-          <p className="card-kicker">{t("Ready to play?")}</p>
-          <h2 id="player-title">{t("Join your friends")}</h2>
-        </div>
+        <p className="card-kicker">{t("Ready to play?")}</p>
+        <h2 id="player-title">{t("Join your friends")}</h2>
       </div>
       <p className="card-copy">{t("Enter the room code from your host and choose the name everyone will see.")}</p>
 
       <form className="join-form" onSubmit={handleSubmit} noValidate>
-        <label htmlFor="room-code">{t("Room Code")}</label>
+        <label className="sr-only" htmlFor="room-code">{t("Room Code")}</label>
+        <div className="icon-field"><HashIcon />
         <input
           id="room-code"
           required aria-required="true"
@@ -98,8 +97,10 @@ export function PlayerRoomEntry({
           maxLength={12}
           disabled={isLoading}
         />
+        </div>
 
-        <label htmlFor="display-name">{t("Display Name")}</label>
+        <label className="sr-only" htmlFor="display-name">{t("Display Name")}</label>
+        <div className="icon-field"><UserIcon />
         <input
           id="display-name"
           required aria-required="true"
@@ -114,9 +115,10 @@ export function PlayerRoomEntry({
           maxLength={40}
           disabled={isLoading}
         />
+        </div>
 
         <button className="primary-button join-button" type="submit" disabled={isLoading}>
-          {t(isLoading ? 'Joining…' : 'Join Room')}
+          {t(isLoading ? 'Joining…' : 'Join Room')}<PlayIcon />
         </button>
       </form>
 

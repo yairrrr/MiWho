@@ -160,7 +160,7 @@ function HostLobby({ room, send, starting, onAiStart }: {
             size={176}
             level="M"
             marginSize={0}
-            fgColor="#2f2170"
+            fgColor="#04150e"
             bgColor="#ffffff"
             role="img"
             aria-label={t('QR code to join room {code}', { code: room.room_code })}
@@ -224,7 +224,7 @@ function HostQuestion({ room, view }: { room: RoomSnapshot; view: GameView }) {
       <h2 className="question-text" lang={question.language} dir={direction(question.language)}>{question.text}</h2>
       <span className="difficulty-badge">{t(question.difficulty === 'HARD' ? 'Hard' : question.difficulty === 'MEDIUM' ? 'Medium' : 'Easy')}</span>
       {room.config.question_source === 'ai' && (
-        <span className="difficulty-badge ai-badge" style={{ background: '#6547cb', color: '#fff', marginInlineStart: '0.4rem' }}>⚡ {t('AI question')}</span>
+        <span className="difficulty-badge ai-badge">⚡ {t('AI question')}</span>
       )}
       {room.config.question_count > room.total_questions && <p className="privacy-hint">{t('Only {actual} of {requested} questions could be made from the shared profiles.', { actual: room.total_questions, requested: room.config.question_count })}</p>}
       <Timer question={question} serverOffsetMs={view.serverOffsetMs} sound />
