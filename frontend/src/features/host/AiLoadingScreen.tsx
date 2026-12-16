@@ -88,8 +88,8 @@ export function AiLoadingScreen({ questionCount, done, onExited }: Props) {
         <svg className="ai-loader-progress" viewBox="0 0 100 100" aria-hidden="true">
           <defs>
             <linearGradient id="ai-loader-arc" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffc94d" />
-              <stop offset="1" stopColor="#6a49dc" />
+              <stop offset="0" stopColor="#c6ff6b" />
+              <stop offset="1" stopColor="#17a53f" />
             </linearGradient>
           </defs>
           <circle className="ai-loader-track" cx="50" cy="50" r="42.5" />
@@ -124,26 +124,26 @@ function PeopleMark() {
     <svg className="ai-loader-people" viewBox="0 0 200 112" aria-hidden="true">
       <defs>
         <linearGradient id="ai-p-yellow" x1="0" y1="0" x2="0.6" y2="1">
-          <stop offset="0" stopColor="#ffd978" />
-          <stop offset="1" stopColor="#f6b733" />
+          <stop offset="0" stopColor="#7dee5a" />
+          <stop offset="1" stopColor="#1fae3c" />
         </linearGradient>
         <linearGradient id="ai-p-purple" x1="0.2" y1="0" x2="0.8" y2="1">
-          <stop offset="0" stopColor="#9278f2" />
-          <stop offset="1" stopColor="#5b3cd4" />
+          <stop offset="0" stopColor="#c6ff6b" />
+          <stop offset="1" stopColor="#2fd343" />
         </linearGradient>
         <linearGradient id="ai-p-lavender" x1="0.3" y1="0" x2="0.7" y2="1">
-          <stop offset="0" stopColor="#d6c8ff" />
-          <stop offset="1" stopColor="#a688f4" />
+          <stop offset="0" stopColor="#7dee5a" />
+          <stop offset="1" stopColor="#1fae3c" />
         </linearGradient>
       </defs>
       <g className="ai-loader-rays" strokeLinecap="round" strokeWidth="5" fill="none">
-        <path className="ray ray-1" d="M40 52 L30 47" stroke="#ffc94d" />
-        <path className="ray ray-2" d="M48 41 L41 33" stroke="#ffc94d" />
-        <path className="ray ray-3" d="M86 18 L80 9" stroke="#7656e3" />
-        <path className="ray ray-4" d="M100 14 V3" stroke="#7656e3" />
-        <path className="ray ray-5" d="M114 18 L120 9" stroke="#7656e3" />
-        <path className="ray ray-6" d="M152 41 L159 33" stroke="#b9a2f8" />
-        <path className="ray ray-7" d="M160 52 L170 47" stroke="#b9a2f8" />
+        <path className="ray ray-1" d="M40 52 L30 47" stroke="#c6ff6b" />
+        <path className="ray ray-2" d="M48 41 L41 33" stroke="#c6ff6b" />
+        <path className="ray ray-3" d="M86 18 L80 9" stroke="#9dff5a" />
+        <path className="ray ray-4" d="M100 14 V3" stroke="#9dff5a" />
+        <path className="ray ray-5" d="M114 18 L120 9" stroke="#9dff5a" />
+        <path className="ray ray-6" d="M152 41 L159 33" stroke="#5fe04f" />
+        <path className="ray ray-7" d="M160 52 L170 47" stroke="#5fe04f" />
       </g>
       <g className="ai-loader-person person-left">
         <circle cx="63" cy="56" r="15" fill="url(#ai-p-yellow)" />
@@ -153,7 +153,7 @@ function PeopleMark() {
         <circle cx="137" cy="56" r="15" fill="url(#ai-p-lavender)" />
         <path d="M113 100 C113 83 123 75 137 75 C151 75 161 83 161 100 Q161 104 157 104 H117 Q113 104 113 100 Z" fill="url(#ai-p-lavender)" />
       </g>
-      <g className="ai-loader-person person-center" stroke="#fffaf3" strokeWidth="5" paintOrder="stroke">
+      <g className="ai-loader-person person-center" stroke="#ffffff" strokeWidth="5" paintOrder="stroke">
         <circle cx="100" cy="41" r="19" fill="url(#ai-p-purple)" />
         <path d="M70 102 C70 79 84 66 100 66 C116 66 130 79 130 102 Q130 108 124 108 H76 Q70 108 70 102 Z" fill="url(#ai-p-purple)" />
       </g>

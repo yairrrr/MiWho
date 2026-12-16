@@ -25,6 +25,7 @@ PLAYER_WIRE_KEYS = {
     "has_profile",
     "is_ready",
     "score",
+    "avatar",
 }
 
 
@@ -106,6 +107,7 @@ class TestPlayerSchema:
                     "has_profile": False,
                     "is_ready": False,
                     "score": 0,
+                    "avatar": "",
                     "email": "dana@example.com",
                 }
             )

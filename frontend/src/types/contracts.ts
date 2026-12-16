@@ -21,6 +21,8 @@ export type Player = {
   has_profile: boolean
   is_ready: boolean
   score: number
+  /** Avatar look code chosen at join; absent or "" means "derive from the id". */
+  avatar?: string
 }
 
 export type ProfileField = {
@@ -155,6 +157,7 @@ export type CreateRoomResponse = {
 
 export type JoinRoomRequest = {
   display_name: string
+  avatar?: string
 }
 
 export type JoinRoomResponse = {

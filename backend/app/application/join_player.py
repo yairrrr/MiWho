@@ -75,7 +75,7 @@ class JoinPlayerService:
         self._generate_token = token_generator if token_generator is not None else issue_token
         self._max_players = max_players
 
-    def join(self, room_code: str, display_name: str) -> JoinPlayerResult:
+    def join(self, room_code: str, display_name: str, avatar: str = "") -> JoinPlayerResult:
         room = self._registry.get(room_code)  # RoomNotFoundError propagates
         game = room.game
         if game.state not in JOINABLE_STATES:
@@ -100,7 +100,9 @@ class JoinPlayerService:
         ):
             raise NameTakenError(name)
 
-        player = Player(player_id=self._generate_player_id(), display_name=name)
+        player = Player(
+            player_id=self._generate_player_id(), display_name=name, avatar=avatar
+        )
         room.join(player)
         player_token: str | None = None
         if self._credentials is not None:

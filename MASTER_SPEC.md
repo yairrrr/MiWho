@@ -84,7 +84,7 @@ Each browser stores its UI locale in localStorage (`mizemi.language`), independe
 ### 9.1 Player contract
 
 ```json
-{"player_id":"opaque-id","display_name":"Dana","is_host":false,"connected":true,"has_profile":true,"is_ready":false,"score":0}
+{"player_id":"opaque-id","display_name":"Dana","is_host":false,"connected":true,"has_profile":true,"is_ready":false,"score":0,"avatar":"3120a41c0"}
 ```
 
 Display names are trimmed, 1–20 characters, and unique per room under case-folding. New players have no profile, are unready/disconnected and score zero. `is_host` is always false. Scores are stored on Game and mapped into the public player snapshot.
@@ -323,7 +323,7 @@ Base `/api/v1`, JSON objects, snake_case, UTC ISO-8601 `Z`. Public endpoints:
 | GET `/health` | None | 200 health response |
 | GET `/features` | None | 200 `{ai_mode_available}` (§12.7) |
 | POST `/rooms` | Optional `{question_count: 20, language: "en", question_source: "algorithmic"}` | 201 `{room_code, game_id, host_token, config}` |
-| POST `/rooms/{room_code}/players` | `{display_name}` | 201 `{game_id, player, player_token}` |
+| POST `/rooms/{room_code}/players` | `{display_name, avatar?}` | 201 `{game_id, player, player_token}` |
 
 The private credential belongs only to the response recipient. HTTP responses use no-store. Unknown room: 404; duplicate name, non-joinable room or full room: 409. Validation errors: 400/422. Oversized HTTP body: 413. Request bursts: 429. Global room cap reached: 503. Error bodies follow §17 without echoing untrusted input.
 

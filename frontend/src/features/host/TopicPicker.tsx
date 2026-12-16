@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useI18n } from '../../i18n/I18n'
 import type { Topic, TopicCatalog } from '../../types'
+import { CloseIcon } from '../../components/Icons'
 
 const FINAL_LETTERS: Record<string, string> = { 'ם': 'מ', 'ן': 'נ', 'ץ': 'צ', 'ף': 'פ', 'ך': 'כ' }
 
@@ -48,7 +49,7 @@ export function TopicPicker({
       <div className="topic-dialog-body">
         <header>
           <h3 id="topic-dialog-title">{t('Choose a topic')}</h3>
-          <button type="button" className="topic-clear" aria-label={t('Close')} onClick={onClose}>✕</button>
+          <button type="button" className="topic-clear" aria-label={t('Close')} onClick={onClose}><CloseIcon /></button>
         </header>
         <input type="search" className="topic-search" value={query} autoFocus
           placeholder={t('Search topics…')} aria-label={t('Search topics…')}

@@ -4,6 +4,10 @@ import { type FormEvent, useRef, useState } from 'react'
 import { joinRoom, RestApiError } from '../../api/roomApi'
 import type { MessageKey } from '../../i18n/messages'
 import type { ErrorResponse, JoinRoomResponse } from '../../types'
+import { HashIcon, PlayIcon, SparklesIcon, UserIcon } from '../../components/Icons'
+import { AvatarFigure, encodeLook, randomLook } from '../../components/Avatar'
+import { AvatarDesigner } from './AvatarDesigner'
+import { Art } from '../../components/Art'
 
 const GENERIC_JOIN_ERROR = 'We could not join the room. Please try again.'
 
@@ -17,6 +21,9 @@ export function PlayerRoomEntry({
   const { t, language } = useI18n()
   const [roomCode, setRoomCode] = useState(initialRoomCode)
   const [displayName, setDisplayName] = useState('')
+  // Everyone starts with a random character; designing one is optional.
+  const [look, setLook] = useState(() => randomLook())
+  const [designing, setDesigning] = useState(false)
   const [errorMessage, setErrorMessage] = useState<MessageKey | ErrorResponse['error'] | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const isPending = useRef(false)
@@ -55,7 +62,7 @@ export function PlayerRoomEntry({
     setInvalidField(null)
 
     try {
-      const response = await joinRoom(roomCode, { display_name: displayName })
+      const response = await joinRoom(roomCode, { display_name: displayName, avatar: encodeLook(look) })
       onJoined(roomCode.trim().toUpperCase(), response)
     } catch (error) {
       setErrorMessage(
@@ -69,19 +76,16 @@ export function PlayerRoomEntry({
 
   return (
     <section className="entry-card player-card" aria-labelledby="player-title">
+      <Art name="join" className="card-art" />
       <div className="card-heading">
-        <span className="card-icon" aria-hidden="true">
-          →
-        </span>
-        <div>
-          <p className="card-kicker">{t("Ready to play?")}</p>
-          <h2 id="player-title">{t("Join your friends")}</h2>
-        </div>
+        <p className="card-kicker">{t("Ready to play?")}</p>
+        <h2 id="player-title">{t("Join your friends")}</h2>
       </div>
       <p className="card-copy">{t("Enter the room code from your host and choose the name everyone will see.")}</p>
 
       <form className="join-form" onSubmit={handleSubmit} noValidate>
-        <label htmlFor="room-code">{t("Room Code")}</label>
+        <label className="sr-only" htmlFor="room-code">{t("Room Code")}</label>
+        <div className="icon-field"><HashIcon />
         <input
           id="room-code"
           required aria-required="true"
@@ -98,8 +102,10 @@ export function PlayerRoomEntry({
           maxLength={12}
           disabled={isLoading}
         />
+        </div>
 
-        <label htmlFor="display-name">{t("Display Name")}</label>
+        <label className="sr-only" htmlFor="display-name">{t("Display Name")}</label>
+        <div className="icon-field"><UserIcon />
         <input
           id="display-name"
           required aria-required="true"
@@ -114,11 +120,26 @@ export function PlayerRoomEntry({
           maxLength={40}
           disabled={isLoading}
         />
+        </div>
+
+        <div className="avatar-picker">
+          <AvatarFigure look={look} className="avatar-picker-figure" />
+          <div className="avatar-picker-text">
+            <strong>{t('Your character')}</strong>
+            <span>{t('This is how everyone will see you in the game.')}</span>
+          </div>
+          <div className="avatar-picker-actions">
+            <button type="button" className="ghost-button" onClick={() => setDesigning(true)} disabled={isLoading}>{t('Design')}</button>
+            <button type="button" className="ghost-button" onClick={() => setLook(randomLook())} disabled={isLoading}><SparklesIcon />{t('Shuffle')}</button>
+          </div>
+        </div>
 
         <button className="primary-button join-button" type="submit" disabled={isLoading}>
-          {t(isLoading ? 'Joining…' : 'Join Room')}
+          {t(isLoading ? 'Joining…' : 'Join Room')}<PlayIcon />
         </button>
       </form>
+
+      {designing && <AvatarDesigner look={look} onChange={setLook} onClose={() => setDesigning(false)} />}
 
       {errorMessage !== null && (
         <p id="join-entry-error" className="status-message error-message" role="alert">

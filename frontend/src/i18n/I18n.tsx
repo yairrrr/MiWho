@@ -79,7 +79,7 @@ export const useI18n = () => useContext(Context)
 export function LanguageSelector() {
   const { language, setLanguage, t } = useI18n()
   return <div className="language-bar">
-    <label htmlFor="ui-language">{t('Language')}</label>
+    <label className="sr-only" htmlFor="ui-language">{t('Language')}</label>
     <select id="ui-language" value={language} onChange={(e) => setLanguage(e.target.value === 'he' ? 'he' : 'en')}>
       <option value="en" lang="en">English</option>
       <option value="he" lang="he">עברית</option>

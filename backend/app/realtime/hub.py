@@ -195,7 +195,7 @@ class GameHub:
         self._touch(self._runtime(hosted.room.room_code))
         return hosted
 
-    def join(self, room_code: str, display_name: str) -> JoinPlayerResult:
+    def join(self, room_code: str, display_name: str, avatar: str = "") -> JoinPlayerResult:
         """Join through the application service, then announce the new player."""
         room = self._registry.get(room_code)  # RoomNotFoundError propagates
         runtime = self._runtime(room.room_code)
@@ -204,7 +204,7 @@ class GameHub:
                 self._registry,
                 credentials=self._credentials,
                 max_players=self._max_players,
-            ).join(room.room_code, display_name)
+            ).join(room.room_code, display_name, avatar)
             self._touch(runtime)
             self._broadcast_room(room)
         return result

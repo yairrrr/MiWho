@@ -1,11 +1,12 @@
 import { useI18n } from '../i18n/I18n'
+import { ArrowIcon } from './Icons'
 
 /** Text and links only: no remote assets, tracking, fetches or HTML injection. */
 export function KnowledgeCredits() {
   const { t } = useI18n()
   return (
     <details className="knowledge-credits">
-      <summary>{t('How the connections work')}</summary>
+      <summary>{t('How the connections work')}<ArrowIcon /></summary>
       <p>{t('The game connects the answers you agreed to share with facts about films, music, food, hobbies and towns.')}</p>
       <p>{t('Distances compare towns by air, not home addresses or driving routes.')}</p>
       <p>{t('Facts from Wikidata (CC0). Place data from GeoNames (CC BY 4.0), filtered and adapted by MiZeMi.')}</p>
