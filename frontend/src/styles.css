@@ -226,7 +226,8 @@ h1 { margin: .55rem 0 0; color: var(--text); font-size: clamp(3.5rem, 11vw, 6.5r
 .medal { width: 1.9rem; vertical-align: middle; }
 
 .card-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 100%; filter: drop-shadow(0 0 1.2rem rgb(80 255 90 / 28%)); }
-.host-card .card-art { grid-row: 1 / span 2; width: 72%; justify-self: center; }
+/* The crown sits beside the heading only, with clear air above the form below it. */
+.host-card .card-art { grid-row: 1 / span 2; width: 64%; justify-self: center; margin-block-end: 1.5rem; }
 .host-card .card-heading { align-self: end; }
 .host-card > form, .host-card > .status-message { grid-column: 1 / -1; }
 
@@ -394,7 +395,7 @@ input::placeholder { color: #9dbbaa; opacity: 1; }
 
 @media (max-width: 640px) {
   .entry-card { grid-template-columns: minmax(0, 1fr) 5.5rem; column-gap: .75rem; }
-  .card-art, .host-card .card-art { grid-row: 1; width: 100%; }
+  .card-art, .host-card .card-art { grid-row: 1; width: 100%; margin-block-end: .5rem; }
   .entry-card > :is(.card-copy, form, .status-message) { grid-column: 1 / -1; }
   .brand-logo { width: 11rem; }
   .count-row { grid-template-columns: minmax(0, 1fr); }
