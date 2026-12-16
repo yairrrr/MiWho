@@ -22,11 +22,11 @@ __all__ = ["db_engine", "db_session", "sqlite_file_engine"]
 def _isolated_app_database(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     """Apps built with ``create_app()`` use a private in-memory database.
 
-    Keeps tests from writing ``mizemi.db`` into the working tree and from
+    Keeps tests from writing ``miwho.db`` into the working tree and from
     sharing state through a file. Tests that inspect settings defaults undo
     this with ``monkeypatch.delenv`` (see ``test_settings.py``).
     """
-    monkeypatch.setenv("MIZEMI_DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("MIWHO_DATABASE_URL", "sqlite://")
     get_settings.cache_clear()
     get_engine.cache_clear()
     get_session_factory.cache_clear()

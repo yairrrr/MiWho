@@ -9,6 +9,7 @@ from app.infrastructure.settings import Environment, Settings, get_settings
 @pytest.fixture(autouse=True)
 def _real_environment_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     """Undo the suite-wide in-memory database override for these tests."""
+    monkeypatch.delenv("MIWHO_DATABASE_URL", raising=False)
     monkeypatch.delenv("MIZEMI_DATABASE_URL", raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
 
@@ -23,7 +24,7 @@ class TestDefaults:
         settings = _settings()
 
         assert settings.env is Environment.DEVELOPMENT
-        assert settings.database_url == "sqlite:///./mizemi.db"
+        assert settings.database_url == "sqlite:///./miwho.db"
         assert settings.host == "127.0.0.1"
         assert settings.port == 8000
         assert settings.cors_origins == ("http://localhost:5173", "http://127.0.0.1:5173")
@@ -43,10 +44,10 @@ class TestEnvironmentLoading:
     def test_reads_prefixed_variables_from_the_environment(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("MIZEMI_ENV", "production")
-        monkeypatch.setenv("MIZEMI_DATABASE_URL", "sqlite:///./other.db")
-        monkeypatch.setenv("MIZEMI_HOST", "0.0.0.0")
-        monkeypatch.setenv("MIZEMI_PORT", "9001")
+        monkeypatch.setenv("MIWHO_ENV", "production")
+        monkeypatch.setenv("MIWHO_DATABASE_URL", "sqlite:///./other.db")
+        monkeypatch.setenv("MIWHO_HOST", "0.0.0.0")
+        monkeypatch.setenv("MIWHO_PORT", "9001")
 
         settings = _settings()
 
@@ -55,8 +56,30 @@ class TestEnvironmentLoading:
         assert settings.host == "0.0.0.0"
         assert settings.port == 9001
 
+    def test_pre_rename_prefix_is_still_read(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("MIZEMI_ENV", "production")
+        monkeypatch.setenv("MIZEMI_DATABASE_URL", "sqlite:///./legacy.db")
+        monkeypatch.setenv("MIZEMI_RETENTION_DAYS", "3")
+
+        settings = _settings()
+
+        assert settings.env is Environment.PRODUCTION
+        assert settings.database_url == "sqlite:///./legacy.db"
+        assert settings.retention_days == 3
+
+    def test_new_prefix_wins_over_the_pre_rename_one(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv("MIZEMI_PORT", "9001")
+        monkeypatch.setenv("MIWHO_PORT", "9002")
+        monkeypatch.setenv("MIZEMI_RETENTION_DAYS", "3")
+        monkeypatch.setenv("MIWHO_RETENTION_DAYS", "5")
+
+        settings = _settings()
+
+        assert settings.port == 9002
+        assert settings.retention_days == 5
+
     def test_port_is_coerced_to_int(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("MIZEMI_PORT", "8123")
+        monkeypatch.setenv("MIWHO_PORT", "8123")
         assert _settings().port == 8123
 
     def test_host_alias_is_supported_but_generic_env_is_ignored(
@@ -71,15 +94,15 @@ class TestEnvironmentLoading:
     def test_bare_database_url_is_accepted_as_a_fallback(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.delenv("MIZEMI_DATABASE_URL", raising=False)
-        monkeypatch.setenv("DATABASE_URL", "postgresql://user:pw@db.example/mizemi")
-        assert _settings().database_url == "postgresql://user:pw@db.example/mizemi"
+        monkeypatch.delenv("MIWHO_DATABASE_URL", raising=False)
+        monkeypatch.setenv("DATABASE_URL", "postgresql://user:pw@db.example/miwho")
+        assert _settings().database_url == "postgresql://user:pw@db.example/miwho"
 
     def test_prefixed_database_url_wins_over_the_bare_name(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setenv("DATABASE_URL", "postgresql://bare/db")
-        monkeypatch.setenv("MIZEMI_DATABASE_URL", "sqlite:///./preferred.db")
+        monkeypatch.setenv("MIWHO_DATABASE_URL", "sqlite:///./preferred.db")
         assert _settings().database_url == "sqlite:///./preferred.db"
 
     def test_database_url_can_be_set_by_field_name(self) -> None:
@@ -88,7 +111,7 @@ class TestEnvironmentLoading:
     def test_unknown_prefixed_variables_are_ignored(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("MIZEMI_FUTURE_FLAG", "on")
+        monkeypatch.setenv("MIWHO_FUTURE_FLAG", "on")
         assert _settings().env is Environment.DEVELOPMENT
 
 
@@ -97,20 +120,20 @@ class TestCorsOrigins:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         monkeypatch.setenv(
-            "MIZEMI_CORS_ORIGINS",
-            "http://localhost:5173, https://mizemi.example ,http://127.0.0.1:5173",
+            "MIWHO_CORS_ORIGINS",
+            "http://localhost:5173, https://miwho.example ,http://127.0.0.1:5173",
         )
 
         assert _settings().cors_origins == (
             "http://localhost:5173",
-            "https://mizemi.example",
+            "https://miwho.example",
             "http://127.0.0.1:5173",
         )
 
     def test_blank_entries_are_dropped(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("MIZEMI_CORS_ORIGINS", "http://a.example,,  ,http://b.example")
+        monkeypatch.setenv("MIWHO_CORS_ORIGINS", "http://a.example,,  ,http://b.example")
         assert _settings().cors_origins == ("http://a.example", "http://b.example")
 
     def test_sequence_form_is_accepted(self) -> None:
@@ -122,7 +145,7 @@ class TestLogLevel:
     def test_value_is_normalized_to_upper_case(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("MIZEMI_LOG_LEVEL", "debug")
+        monkeypatch.setenv("MIWHO_LOG_LEVEL", "debug")
         assert _settings().log_level == "DEBUG"
 
 
@@ -130,16 +153,16 @@ class TestValidationAndImmutability:
     def test_invalid_environment_value_is_rejected(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("MIZEMI_ENV", "staging")
+        monkeypatch.setenv("MIWHO_ENV", "staging")
         with pytest.raises(ValidationError):
             _settings()
 
     @pytest.mark.parametrize(
         ("variable", "value"),
         [
-            ("MIZEMI_QUESTIONS_PER_GAME", "0"),
-            ("MIZEMI_QUESTION_TIME_LIMIT_SECONDS", "0"),
-            ("MIZEMI_MAX_PLAYERS_PER_ROOM", "0"),
+            ("MIWHO_QUESTIONS_PER_GAME", "0"),
+            ("MIWHO_QUESTION_TIME_LIMIT_SECONDS", "0"),
+            ("MIWHO_MAX_PLAYERS_PER_ROOM", "0"),
         ],
     )
     def test_gameplay_limits_are_validated(
@@ -152,7 +175,7 @@ class TestValidationAndImmutability:
     def test_non_numeric_port_is_rejected(
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
-        monkeypatch.setenv("MIZEMI_PORT", "not-a-port")
+        monkeypatch.setenv("MIWHO_PORT", "not-a-port")
         with pytest.raises(ValidationError):
             _settings()
 
@@ -175,7 +198,7 @@ class TestGetSettings:
     ) -> None:
         get_settings.cache_clear()
         try:
-            monkeypatch.setenv("MIZEMI_PORT", "8055")
+            monkeypatch.setenv("MIWHO_PORT", "8055")
             assert get_settings().port == 8055
         finally:
             get_settings.cache_clear()

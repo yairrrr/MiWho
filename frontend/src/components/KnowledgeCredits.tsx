@@ -9,7 +9,7 @@ export function KnowledgeCredits() {
       <summary>{t('How the connections work')}<ArrowIcon /></summary>
       <p>{t('The game connects the answers you agreed to share with facts about films, music, food, hobbies and towns.')}</p>
       <p>{t('Distances compare towns by air, not home addresses or driving routes.')}</p>
-      <p>{t('Facts from Wikidata (CC0). Place data from GeoNames (CC BY 4.0), filtered and adapted by MiZeMi.')}</p>
+      <p>{t('Facts from Wikidata (CC0). Place data from GeoNames (CC BY 4.0), filtered and adapted by MiWho.')}</p>
       <nav aria-label={t('Reference credits')}>
         <a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noreferrer">Wikidata · CC0</a>
         {' · '}

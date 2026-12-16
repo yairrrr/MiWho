@@ -65,9 +65,9 @@ describe('room entry screen', () => {
     sessionStorage.clear()
   })
 
-  test('renders the MiZeMi shell with Host and Player actions', () => {
+  test('renders the MiWho shell with Host and Player actions', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'MiZeMi' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: 'MiWho' })).toBeVisible()
     expect(screen.getByRole('button', { name: 'Create Room' })).toBeVisible()
     expect(screen.getByRole('button', { name: 'Join Room' })).toBeVisible()
   })
@@ -111,7 +111,7 @@ describe('room entry screen', () => {
     await user.click(screen.getByRole('button', { name: 'Join Room' }))
     await screen.findByText(/you’re in, Dana!/i)
 
-    const stored = JSON.parse(sessionStorage.getItem('mizemi.session') ?? '{}')
+    const stored = JSON.parse(sessionStorage.getItem('miwho.session') ?? '{}')
     expect(stored).toMatchObject({ role: 'player', room_code: 'K7PW3N', player_id: 'player-123' })
 
     cleanup()

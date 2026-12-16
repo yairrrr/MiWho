@@ -1,6 +1,6 @@
 """PostgreSQL DDL and opt-in real PostgreSQL transaction/game verification.
 
-MIZEMI_TEST_POSTGRES_URL must point to a disposable test database whose role
+MIWHO_TEST_POSTGRES_URL must point to a disposable test database whose role
 can create schemas. Every run uses and removes its own isolated schema.
 """
 import os
@@ -29,11 +29,11 @@ def test_all_tables_compile_for_postgres():
     assert any('CREATE TABLE scores' in sql for sql in statements)
 
 
-@pytest.mark.skipif(not os.environ.get('MIZEMI_TEST_POSTGRES_URL'), reason='Set MIZEMI_TEST_POSTGRES_URL for a disposable PostgreSQL database')
+@pytest.mark.skipif(not os.environ.get('MIWHO_TEST_POSTGRES_URL'), reason='Set MIWHO_TEST_POSTGRES_URL for a disposable PostgreSQL database')
 @pytest.mark.parametrize("language", ["en", "he"])
 def test_real_postgres_game_persistence_rollback_and_retention(language):
-    engine = create_database_engine(os.environ['MIZEMI_TEST_POSTGRES_URL'])
-    schema = f'mizemi_test_{uuid4().hex}'
+    engine = create_database_engine(os.environ['MIWHO_TEST_POSTGRES_URL'])
+    schema = f'miwho_test_{uuid4().hex}'
     with engine.begin() as connection:
         connection.execute(CreateSchema(schema))
     scoped = engine.execution_options(schema_translate_map={None: schema})

@@ -42,7 +42,7 @@ async def scenario(url: str, player_count: int = 20) -> None:
                     if message['event'] == event and predicate(message['payload']):
                         return message['payload']
         try:
-            host = await connect(f'{ws_base}/ws/rooms/{code}/host', subprotocols=['mizemi.host', room['host_token']])
+            host = await connect(f'{ws_base}/ws/rooms/{code}/host', subprotocols=['miwho.host', room['host_token']])
             sockets.append(host)
             await until(host, 'room.updated')
             async def join_one(i):
@@ -51,7 +51,7 @@ async def scenario(url: str, player_count: int = 20) -> None:
                 return response.json()
             joined = await asyncio.gather(*(join_one(i) for i in range(player_count)))
             players = await asyncio.gather(*(connect(f"{ws_base}/ws/rooms/{code}?player_id={p['player']['player_id']}",
-                subprotocols=['mizemi.player', p['player_token']]) for p in joined))
+                subprotocols=['miwho.player', p['player_token']]) for p in joined))
             sockets.extend(players)
             snapshot = await until(host, 'room.updated', lambda p: len(p['players']) == player_count and all(x['connected'] for x in p['players']))
             assert len(snapshot['players']) == player_count
@@ -100,11 +100,11 @@ def main():
     if args.url:
         asyncio.run(scenario(args.url))
         return
-    with tempfile.TemporaryDirectory(prefix='mizemi-smoke-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='miwho-smoke-') as tmp:
         url = 'http://127.0.0.1:8766'
-        env = {**os.environ, 'APP_ENV': 'test', 'MIZEMI_ENV': 'test', 'HOST': '127.0.0.1', 'PORT': '8766',
-               'MIZEMI_HOST': '127.0.0.1', 'MIZEMI_PORT': '8766',
-               'MIZEMI_DATABASE_URL': f'sqlite:///{tmp}/game.db', 'MIZEMI_QUESTIONS_PER_GAME': '3'}
+        env = {**os.environ, 'APP_ENV': 'test', 'MIWHO_ENV': 'test', 'HOST': '127.0.0.1', 'PORT': '8766',
+               'MIWHO_HOST': '127.0.0.1', 'MIWHO_PORT': '8766',
+               'MIWHO_DATABASE_URL': f'sqlite:///{tmp}/game.db', 'MIWHO_QUESTIONS_PER_GAME': '3'}
         with open(Path(tmp) / 'server.log', 'w') as log:
             process = subprocess.Popen([sys.executable, '-m', 'app'], cwd=Path(__file__).resolve().parents[1], env=env, stdout=log, stderr=log)
             try:

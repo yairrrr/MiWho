@@ -132,7 +132,7 @@ def test_the_host_can_start_again_after_a_changed_room():
         # The newcomer completes a profile; the room is READY again.
         with client.websocket_connect(
             f"/ws/rooms/{table.room.room_code}?player_id={late.player_id}",
-            subprotocols=["mizemi.player", late.player_token],
+            subprotocols=["miwho.player", late.player_token],
         ) as ws:
             submit_profile_and_ready(
                 ws, table.room.game_id, late,

@@ -80,7 +80,7 @@ def test_production_requires_tls_database_and_exact_https_origin():
 
 
 def test_hosting_environment_aliases(monkeypatch):
-    monkeypatch.delenv('MIZEMI_DATABASE_URL', raising=False)
+    monkeypatch.delenv('MIWHO_DATABASE_URL', raising=False)
     monkeypatch.setenv('APP_ENV', 'production')
     monkeypatch.setenv('PORT', '10000')
     monkeypatch.setenv('HOST', '0.0.0.0')

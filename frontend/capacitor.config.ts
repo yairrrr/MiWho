@@ -3,8 +3,8 @@ import type { CapacitorConfig } from '@capacitor/cli'
 // The iOS app is the same frontend, bundled. `npm run build:ios` builds it
 // against the production API and copies it into ios/. See APP_STORE.md.
 const config: CapacitorConfig = {
-  appId: 'com.mizemi.app',
-  appName: 'MiZeMi',
+  appId: 'com.miwho.app',
+  appName: 'MiWho',
   webDir: 'dist',
   backgroundColor: '#f7faf8',
   ios: {

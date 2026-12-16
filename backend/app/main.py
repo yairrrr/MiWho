@@ -1,4 +1,4 @@
-"""MiZeMi backend entry point.
+"""MiWho backend entry point.
 
 Local:   cd backend && uvicorn app.main:app --reload
 Render:  uvicorn app.main:app --host 0.0.0.0 --port $PORT --ws-max-size 65536
@@ -51,7 +51,7 @@ from app.realtime.host_connection import router as host_ws_router
 from app.realtime.hub import GameHub
 from app.realtime.player_connection import router as player_ws_router
 
-logger = logging.getLogger("mizemi")
+logger = logging.getLogger("miwho")
 
 MAINTENANCE_INTERVAL_SECONDS = 300
 
@@ -121,7 +121,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             raise ValueError("Production requires explicit HTTPS frontend origins without a trailing slash.")
         if not set(settings.native_app_origins) <= set(NATIVE_APP_ORIGINS):
             raise ValueError("Production accepts only the known native app origins.")
-    logging.getLogger("mizemi").setLevel(settings.log_level)
+    logging.getLogger("miwho").setLevel(settings.log_level)
     database = _Database(settings.database_url)
 
     suggestions = get_suggestion_index()
@@ -150,7 +150,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             logger.error("AI question generator failed to initialize")
             ai_generator = None
     elif settings.ai_enabled:
-        logger.warning("MIZEMI_AI_ENABLED=true but MIZEMI_ANTHROPIC_API_KEY is empty — AI disabled")
+        logger.warning("MIWHO_AI_ENABLED=true but MIWHO_ANTHROPIC_API_KEY is empty — AI disabled")
 
     hub = GameHub(
         registry=registry,
@@ -205,7 +205,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             await asyncio.to_thread(hub.shutdown)
             database.engine.dispose()
 
-    app = FastAPI(title="MiZeMi", lifespan=lifespan)
+    app = FastAPI(title="MiWho", lifespan=lifespan)
     app.state.settings = settings
     app.state.room_registry = registry
     app.state.credentials = credentials
@@ -218,7 +218,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(ClassroomHttpGuard)
 
     # No cookies or auth headers are used by the browser, so credentials stay
-    # off; origins come from MIZEMI_CORS_ORIGINS (§16).
+    # off; origins come from MIWHO_CORS_ORIGINS (§16).
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.allowed_origins),

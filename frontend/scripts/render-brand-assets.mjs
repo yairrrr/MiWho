@@ -1,4 +1,4 @@
-// Renders the MiZeMi brand images (logo, favicons, iOS icon and splash) from
+// Renders the MiWho brand images (logo, favicons, iOS icon and splash) from
 // one HTML/SVG source, so they stay in step. Run: node scripts/render-brand-assets.mjs
 import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
@@ -30,12 +30,12 @@ body { display: grid; place-items: center; }
 .word i { font-style: normal; color: #1a9d4a; }
 .swoosh { width: 62%; height: ${(size - pad * 2) * 0.03}px; margin-top: ${(size - pad * 2) * 0.03}px; border-radius: 50%;
   background: radial-gradient(ellipse at 50% 0, #3ddc6a 0, #1a9d4a 45%, transparent 70%); }
-</style><div class="logo">${people.replace('BG', background === 'transparent' ? '#f7faf8' : '#ffffff')}${mark ? '' : '<div class="word">MiZeM<i>i</i></div><div class="swoosh"></div>'}</div>`
+</style><div class="logo">${people.replace('BG', background === 'transparent' ? '#f7faf8' : '#ffffff')}${mark ? '' : '<div class="word">Mi<i>W</i>ho</div><div class="swoosh"></div>'}</div>`
 
 const light = 'radial-gradient(circle at 50% 38%, #ffffff 0, #f1f8f3 55%, #dff1e5 100%)'
 const ios = '../ios/App/App/Assets.xcassets'
 const jobs = [
-  ['../src/assets/mizemi-logo.png', 1254, { background: 'transparent', pad: 20 }],
+  ['../src/assets/miwho-logo.png', 1254, { background: 'transparent', pad: 20 }],
   ['../public/favicon-32.png', 32, { background: light, mark: true }],
   ['../public/favicon-192.png', 192, { background: light, mark: true, pad: 14 }],
   ['../public/apple-touch-icon.png', 180, { background: light, mark: true, pad: 14 }],

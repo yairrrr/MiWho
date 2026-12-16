@@ -28,7 +28,7 @@ from app.domain.questions.knowledge import normalize_name  # noqa: E402
 from app.infrastructure.knowledge import BUNDLE_DIR, load_knowledge  # noqa: E402
 
 CURATION = Path(__file__).with_name('knowledge') / 'curation.json'
-UA = 'MiZeMiKnowledgeBuild/1.0 (offline classroom reference; development only)'
+UA = 'MiWhoKnowledgeBuild/1.0 (offline classroom reference; development only)'
 PROPERTIES = ('P31', 'P279', 'P136', 'P2012')
 
 
@@ -151,7 +151,7 @@ def compile_bundle(cache, output=BUNDLE_DIR, *, version=None, retrieved=None):
              'license': 'CC-BY-4.0', 'license_url': 'https://creativecommons.org/licenses/by/4.0/',
              'fields': 'geonameid, name, asciiname, reviewed Hebrew name, WGS84 latitude/longitude, admin1 district',
              'transformation': 'Retain populated places PPL/PPLA/PPLA2/PPLA3/PPLC only. Drop historic/abandoned features, population, dates and bulk alternate names. Curate modern names; five-decimal coordinate pairs, FIPS district labels. Coverage is provider geography, not a sovereignty assertion.',
-             'attribution': 'Contains information from GeoNames, available under CC BY 4.0. MiZeMi filtered, normalized and adapted the data.'},
+             'attribution': 'Contains information from GeoNames, available under CC BY 4.0. MiWho filtered, normalized and adapted the data.'},
         ],
         'policy': 'Only consented player inputs, positive reference classifications and deterministic mathematics may determine scores. Unknown is not a negative classification. Distances compare locality reference points, never homes or travel routes.',
         'files': {name: {'bytes': (output/name).stat().st_size, 'sha256': hashlib.sha256((output/name).read_bytes()).hexdigest(), 'rows': len(value)} for name,value in sorted(files.items())},

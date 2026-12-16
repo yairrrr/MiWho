@@ -11,7 +11,7 @@ import './styles.css'
 const rootElement = document.getElementById('root')
 
 if (rootElement === null) {
-  throw new Error('MiZeMi root element was not found')
+  throw new Error('MiWho root element was not found')
 }
 
 installSoundEffects()

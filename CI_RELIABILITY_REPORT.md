@@ -4,7 +4,7 @@ Audit date: 2026-09-14. Scope: remaining **Verify classroom game** failures. No 
 
 ## 1. Baseline and scope
 
-Isolated branch: `codex/ci-reliability`, worktree `/private/tmp/mizemi-ci-reliability`, created from fetched `origin/main` at **a89379309e0384a3e0d576ee625e3ef1d7db032b** (PR #49 merge). Both the security commits `2ed96df`, `0eeec2f`, `8b60797` and media improvement `2ea764f` are ancestors. Security implementation files match the merged security fix. Production Question Engine code was not changed.
+Isolated branch: `codex/ci-reliability`, worktree `/private/tmp/miwho-ci-reliability`, created from fetched `origin/main` at **a89379309e0384a3e0d576ee625e3ef1d7db032b** (PR #49 merge). Both the security commits `2ed96df`, `0eeec2f`, `8b60797` and media improvement `2ea764f` are ancestors. Security implementation files match the merged security fix. Production Question Engine code was not changed.
 
 The original checkout remained on `codex/group-intelligence`; only its pre-existing `frontend/package-lock.json` metadata modification was present. Its SHA-256 before and after this work is `5ce92a07171ded0100886b0ef3ffaacc27f51eefa6f55cea9850c8fa9e82411f`. No files were copied from that checkout's uncommitted changes.
 
@@ -12,7 +12,7 @@ Unchanged baseline: full backend with local PostgreSQL **1,250 passed, 2 warning
 
 ## 2. Backend segfault reproduction
 
-Historical failure: [run 34784683337](https://github.com/yairrrr/MiZeMi/actions/runs/34784683337), commit `3995e7a461cd4347cc3f7200d67edbbf7078a89d`, Python 3.14.7, Ubuntu 24.04 x86-64 runner image `20260907.300`, exit **139**.
+Historical failure: [run 34784683337](https://github.com/yairrrr/MiWho/actions/runs/34784683337), commit `3995e7a461cd4347cc3f7200d67edbbf7078a89d`, Python 3.14.7, Ubuntu 24.04 x86-64 runner image `20260907.300`, exit **139**.
 
 The actual failing threads were:
 
@@ -27,10 +27,10 @@ An isolated detached checkout of `3995e7a` ran the current two retention-order r
 Reproduction command (current regression copied only to a temporary test directory):
 
 ```sh
-PYTHONPATH=backend /private/tmp/mizemi-ci-reliability/.venv/bin/python -X faulthandler -m pytest /private/tmp/mizemi-ci-lifecycle-repro/test_database_lifecycle.py -q -k shutdown_waits
+PYTHONPATH=backend /private/tmp/miwho-ci-reliability/.venv/bin/python -X faulthandler -m pytest /private/tmp/miwho-ci-lifecycle-repro/test_database_lifecycle.py -q -k shutdown_waits
 ```
 
-Run from the detached historical checkout. Raw logs are local `/private/tmp/mizemi-ci-original-crash.log`, `/private/tmp/mizemi-ci-old-order.log`, and `/private/tmp/mizemi-ci-old-configuration-{1..10}.log`.
+Run from the detached historical checkout. Raw logs are local `/private/tmp/miwho-ci-original-crash.log`, `/private/tmp/miwho-ci-old-order.log`, and `/private/tmp/miwho-ci-old-configuration-{1..10}.log`.
 
 ## 3. Root cause
 
@@ -40,7 +40,7 @@ The crash's native frames support that lifecycle defect as the cause of the obse
 
 ## 4. Python 3.14 involvement
 
-Python **3.14 is retained**. Locally tested Python 3.14.7 on macOS ARM64, SQLite 3.53.4 and local PostgreSQL 17.11. The latest merged-main [run 34885576813](https://github.com/yairrrr/MiZeMi/actions/runs/34885576813) already passed **1,250 backend tests in 53.60s** on Ubuntu/Python 3.14.7 and passed all five shutdown repetitions. It failed later in Playwright.
+Python **3.14 is retained**. Locally tested Python 3.14.7 on macOS ARM64, SQLite 3.53.4 and local PostgreSQL 17.11. The latest merged-main [run 34885576813](https://github.com/yairrrr/MiWho/actions/runs/34885576813) already passed **1,250 backend tests in 53.60s** on Ubuntu/Python 3.14.7 and passed all five shutdown repetitions. It failed later in Playwright.
 
 The local five complete repetitions below use the historical crash's greenlet 3.5.5. An additional complete suite uses greenlet 3.5.6 observed in the latest runner. There is no evidence justifying an interpreter downgrade.
 
@@ -65,7 +65,7 @@ This branch adds verification rather than duplicating that fix: the new lifecycl
 
 ## 7. Repeated backend results
 
-Command for each full process: `PYTHONFAULTHANDLER=1 PYTHONUNBUFFERED=1 MIZEMI_TEST_POSTGRES_URL=<disposable-local-test-db> .venv/bin/python -m pytest backend/tests -q`.
+Command for each full process: `PYTHONFAULTHANDLER=1 PYTHONUNBUFFERED=1 MIWHO_TEST_POSTGRES_URL=<disposable-local-test-db> .venv/bin/python -m pytest backend/tests -q`.
 
 | Run | Result | Duration | Process exit |
 | --- | --- | --- | --- |
@@ -324,7 +324,7 @@ Local diagnostics are written to each knowledge test's `test-results/.../knowled
 
 ## 13. Full regression matrix
 
-Commands run from the repository root unless labeled `frontend/`. Every PostgreSQL test command received `MIZEMI_TEST_POSTGRES_URL` for the disposable loopback database, never Neon. Full backend commands use faulthandler and unbuffered output. No PostgreSQL test was skipped in those runs.
+Commands run from the repository root unless labeled `frontend/`. Every PostgreSQL test command received `MIWHO_TEST_POSTGRES_URL` for the disposable loopback database, never Neon. Full backend commands use faulthandler and unbuffered output. No PostgreSQL test was skipped in those runs.
 
 | Check | Command / method | Result |
 | --- | --- | --- |
@@ -394,10 +394,10 @@ Only the files listed above belong to this branch's changes. No `backend/app`, `
 
 ## 18. Exact user next step
 
-Push **only** `codex/ci-reliability` from `/private/tmp/mizemi-ci-reliability`, then verify **Verify classroom game** for the pushed SHA. Do not use a successful run for another SHA as acceptance. Inspect every stage: backend with PostgreSQL; repeated database shutdown; frontend type-check/tests/build; Browser game; Classroom concurrency; secrets/history/dependency audits.
+Push **only** `codex/ci-reliability` from `/private/tmp/miwho-ci-reliability`, then verify **Verify classroom game** for the pushed SHA. Do not use a successful run for another SHA as acceptance. Inspect every stage: backend with PostgreSQL; repeated database shutdown; frontend type-check/tests/build; Browser game; Classroom concurrency; secrets/history/dependency audits.
 
 ```sh
-git -C /private/tmp/mizemi-ci-reliability push -u origin codex/ci-reliability
+git -C /private/tmp/miwho-ci-reliability push -u origin codex/ci-reliability
 ```
 
 The exact final branch tip is supplied in the final response. After pushing, check with `gh run list --branch codex/ci-reliability --workflow verify.yml`, match its `headSha` to `git rev-parse HEAD`, and run `gh run watch <run-id> --exit-status`. If it fails, retrieve that run's failed log and diagnose the actual failed stage before changing runtime/dependencies.

@@ -14,8 +14,8 @@ import anyio
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-PLAYER_PROTOCOL = "mizemi.player"
-HOST_PROTOCOL = "mizemi.host"
+PLAYER_PROTOCOL = "miwho.player"
+HOST_PROTOCOL = "miwho.host"
 CLIENT_TIMESTAMP = "2026-09-11T10:00:00.000Z"
 RECEIVE_TIMEOUT_SECONDS = 10.0
 

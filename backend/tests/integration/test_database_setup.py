@@ -23,7 +23,7 @@ class _Note(_Base, TimestampMixin):
 
 
 def test_sqlite_file_persists_between_engines(tmp_path) -> None:
-    url = f"sqlite:///{tmp_path / 'mizemi_test.db'}"
+    url = f"sqlite:///{tmp_path / 'miwho_test.db'}"
 
     writer_engine = create_database_engine(url)
     _Base.metadata.create_all(writer_engine)
@@ -39,4 +39,4 @@ def test_sqlite_file_persists_between_engines(tmp_path) -> None:
         assert note.created_at.tzinfo is not None
     reader_engine.dispose()
 
-    assert (tmp_path / "mizemi_test.db").exists()
+    assert (tmp_path / "miwho_test.db").exists()

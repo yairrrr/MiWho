@@ -71,7 +71,7 @@ from app.realtime.envelope import (
 from app.realtime.errors import ErrorCode
 from app.realtime.events import ClientToServerEvent
 
-logger = logging.getLogger("mizemi.realtime")
+logger = logging.getLogger("miwho.realtime")
 
 MAX_FRAME_CHARS = 16_384
 MAX_ACTIVE_ROOMS = 100
@@ -149,15 +149,15 @@ class GameHub:
         self._rooms: dict[str, _RoomRuntime] = {}
         self._guard = threading.Lock()
         # Expose AI readiness so the REST layer can reject AI-mode requests
-        # on deployments that didn't opt in (MIZEMI_AI_ENABLED=false).
+        # on deployments that didn't opt in (MIWHO_AI_ENABLED=false).
         self._ai_available = gameplay.ai_available
         # AI generation is a long blocking network call (§12.7). It must never run
         # on the event loop — that would freeze every room and drop sockets at
         # the ping timeout — so it gets its own small, bounded worker pool.
-        self._ai_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="mizemi-ai")
+        self._ai_executor = ThreadPoolExecutor(max_workers=4, thread_name_prefix="miwho-ai")
         # Finished games are written off the event loop on a single worker;
         # shutdown flushes pending writes so a just-finished game is kept.
-        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="mizemi-persist")
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="miwho-persist")
         self._pending: set[Future[None]] = set()
         self._pending_lock = threading.Lock()
 

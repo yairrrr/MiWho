@@ -51,7 +51,7 @@ async def create_room(
     hub: Annotated[GameHub, Depends(get_game_hub)],
     body: CreateRoomRequest | None = None,
 ):
-    # Reject AI mode early (§12.7): a deployment without MIZEMI_AI_ENABLED is
+    # Reject AI mode early (§12.7): a deployment without MIWHO_AI_ENABLED is
     # not permitted to accept AI-mode rooms, even if the client asks for them.
     if body is not None and body.question_source == "ai" and not hub.ai_available:
         return error_response(

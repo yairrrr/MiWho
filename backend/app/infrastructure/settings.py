@@ -2,7 +2,7 @@
 
 Infrastructure layer: the single place that reads the process environment.
 Application code depends on a ``Settings`` instance; it never touches
-``os.environ`` directly. Every variable is prefixed ``MIZEMI_`` and is loaded
+``os.environ`` directly. Every variable is prefixed ``MIWHO_`` and is loaded
 once — from the environment, or an optional ``.env`` file — into this frozen,
 validated object.
 
@@ -17,15 +17,25 @@ from functools import lru_cache
 from typing import Annotated
 
 from pydantic import AliasChoices, Field, field_validator
-from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic_settings import (
+    BaseSettings,
+    DotEnvSettingsSource,
+    EnvSettingsSource,
+    NoDecode,
+    PydanticBaseSettingsSource,
+    SettingsConfigDict,
+)
 
 _DEFAULT_CORS_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 # Capacitor serves the bundled iOS app from this origin.
 NATIVE_APP_ORIGINS = ("capacitor://localhost",)
+# The prefix from before the rename. A deployment still configured with it
+# keeps working; a ``MIWHO_`` variable wins when both are set.
+LEGACY_ENV_PREFIX = "MIZEMI_"
 
 
 class Environment(str, Enum):
-    """The three deployment environments named in §16 (``MIZEMI_ENV``)."""
+    """The three deployment environments named in §16 (``MIWHO_ENV``)."""
 
     DEVELOPMENT = "development"
     TEST = "test"
@@ -36,13 +46,13 @@ class Settings(BaseSettings):
     """The §16 variable set, with the spec's documented safe defaults.
 
     Frozen: settings are read once at startup and never mutated afterwards.
-    Unknown ``MIZEMI_``-prefixed variables are ignored rather than rejected,
+    Unknown ``MIWHO_``-prefixed variables are ignored rather than rejected,
     so a variable added for one workstream does not break another that is
     still on an older settings object.
     """
 
     model_config = SettingsConfigDict(
-        env_prefix="MIZEMI_",
+        env_prefix="MIWHO_",
         env_file=".env",
         env_file_encoding="utf-8",
         extra="ignore",
@@ -53,19 +63,38 @@ class Settings(BaseSettings):
         validate_by_name=True,
     )
 
-    env: Environment = Field(default=Environment.DEVELOPMENT, validation_alias=AliasChoices("MIZEMI_ENV", "APP_ENV"))
-    # MIZEMI_DATABASE_URL wins; the bare DATABASE_URL name that hosting
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> tuple[PydanticBaseSettingsSource, ...]:
+        """Read ``MIWHO_`` variables first, then the pre-rename ``MIZEMI_`` ones."""
+        return (
+            init_settings,
+            env_settings,
+            dotenv_settings,
+            EnvSettingsSource(settings_cls, env_prefix=LEGACY_ENV_PREFIX),
+            DotEnvSettingsSource(settings_cls, env_prefix=LEGACY_ENV_PREFIX),
+            file_secret_settings,
+        )
+
+    env: Environment = Field(default=Environment.DEVELOPMENT, validation_alias=AliasChoices("MIWHO_ENV", "MIZEMI_ENV", "APP_ENV"))
+    # MIWHO_DATABASE_URL wins; the bare DATABASE_URL name that hosting
     # providers (Render, Neon) inject is accepted as a fallback.
     database_url: str = Field(
-        default="sqlite:///./mizemi.db",
+        default="sqlite:///./miwho.db",
         repr=False,
-        validation_alias=AliasChoices("MIZEMI_DATABASE_URL", "DATABASE_URL"),
+        validation_alias=AliasChoices("MIWHO_DATABASE_URL", "MIZEMI_DATABASE_URL", "DATABASE_URL"),
     )
-    host: str = Field(default="127.0.0.1", validation_alias=AliasChoices("MIZEMI_HOST", "HOST"))
-    port: int = Field(default=8000, ge=1, le=65535, validation_alias=AliasChoices("MIZEMI_PORT", "PORT"))
+    host: str = Field(default="127.0.0.1", validation_alias=AliasChoices("MIWHO_HOST", "MIZEMI_HOST", "HOST"))
+    port: int = Field(default=8000, ge=1, le=65535, validation_alias=AliasChoices("MIWHO_PORT", "MIZEMI_PORT", "PORT"))
     # NoDecode: the raw env value is a §16 comma-separated string, not JSON —
     # let _parse_cors_origins own the parsing instead of the settings source.
-    cors_origins: Annotated[tuple[str, ...], NoDecode] = Field(default=_DEFAULT_CORS_ORIGINS, validation_alias=AliasChoices("MIZEMI_CORS_ORIGINS", "FRONTEND_ORIGIN"))
+    cors_origins: Annotated[tuple[str, ...], NoDecode] = Field(default=_DEFAULT_CORS_ORIGINS, validation_alias=AliasChoices("MIWHO_CORS_ORIGINS", "MIZEMI_CORS_ORIGINS", "FRONTEND_ORIGIN"))
     # The iOS app is a bundled copy of the frontend served from this fixed
     # origin (not a website anyone can host). Set to an empty value to refuse it.
     native_app_origins: Annotated[tuple[str, ...], NoDecode] = Field(default=NATIVE_APP_ORIGINS)
@@ -121,7 +150,7 @@ def get_settings() -> Settings:
     """Return the process-wide settings, constructed once and cached.
 
     Tests that need a specific configuration either construct ``Settings(...)``
-    directly with explicit values, or set ``MIZEMI_`` environment variables
+    directly with explicit values, or set ``MIWHO_`` environment variables
     and call ``get_settings.cache_clear()`` first.
     """
     return Settings()

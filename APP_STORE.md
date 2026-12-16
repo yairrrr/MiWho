@@ -1,4 +1,4 @@
-# העלאת MiZeMi ל־App Store
+# העלאת MiWho ל־App Store
 
 המסמך הזה מלווה אותך מהמצב הנוכחי של הריפו ועד שליחת האפליקציה לבדיקה של Apple.
 כל מה שאפשר היה להכין מראש כבר מוכן; מה שנשאר דורש את חשבון ה־Apple שלך.
@@ -11,7 +11,7 @@
 | אייקון 1024×1024 ומסך פתיחה, מהלוגו | `frontend/ios/App/App/Assets.xcassets` |
 | פקודת בנייה מול שרת הפרודקשן | `npm run build:ios` (בתיקיית `frontend`) |
 | צילומי מסך בגודל שהחנות דורשת | `appstore/screenshots/iphone-6.9` (1320×2868), `appstore/screenshots/ipad-13` (2064×2752) |
-| השרת מקבל פניות מהאפליקציה | `MIZEMI_NATIVE_APP_ORIGINS`, ראו `DEPLOYMENT.md` |
+| השרת מקבל פניות מהאפליקציה | `MIWHO_NATIVE_APP_ORIGINS`, ראו `DEPLOYMENT.md` |
 | הצהרת הצפנה (`ITSAppUsesNonExemptEncryption = false`) | `Info.plist`, כך ש־App Store Connect לא ישאל בכל העלאה |
 
 האפליקציה היא אותו ממשק של האתר, ארוז בתוך האפליקציה. היא לא טוענת את האתר מהרשת,
@@ -40,7 +40,7 @@
 
 ### 2. מזהה האפליקציה וחתימה
 
-מזהה ברירת המחדל הוא `com.mizemi.app`. אם הוא תפוס או שרוצים מזהה אחר, מחליפים בשני מקומות:
+מזהה ברירת המחדל הוא `com.miwho.app`. אם הוא תפוס או שרוצים מזהה אחר, מחליפים בשני מקומות:
 `appId` ב־`frontend/capacitor.config.ts`, ו־Bundle Identifier ב־Xcode. אחרי העלאה ראשונה לחנות
 אי אפשר לשנות אותו.
 
@@ -54,7 +54,7 @@ cd frontend && npm ci && npm run build:ios && npm run open:ios
 ### 3. רשומה ב־App Store Connect
 
 ב־<https://appstoreconnect.apple.com> ← Apps ← "+" ← New App: פלטפורמה iOS, שפה ראשית עברית,
-ה־Bundle ID מהשלב הקודם, SKU כלשהו (למשל `mizemi-ios`).
+ה־Bundle ID מהשלב הקודם, SKU כלשהו (למשל `miwho-ios`).
 
 ### 4. בנייה והעלאה
 
@@ -69,7 +69,7 @@ App Store Connect ← Upload. אחרי כמה דקות ה־build מופיע ב־
 
 טקסטים מוצעים. הכול אפשר לשנות.
 
-**שם** (עד 30 תווים): `MiZeMi – מי זה מי`
+**שם** (עד 30 תווים): `MiWho`
 
 **כותרת משנה** (עד 30): `משחק היכרות לכיתה ולחברים`
 
@@ -79,7 +79,7 @@ App Store Connect ← Upload. אחרי כמה דקות ה־build מופיע ב־
 
 **תיאור:**
 
-> MiZeMi הופך קבוצה של אנשים למשחק. המארח פותח חדר על המסך הגדול, כל השאר סורקים קוד
+> MiWho הופך קבוצה של אנשים למשחק. המארח פותח חדר על המסך הגדול, כל השאר סורקים קוד
 > ומצטרפים מהטלפון, בלי הרשמה ובלי להתקין כלום.
 >
 > כל משתתף עונה על כמה כרטיסים קצרים: מה הוא מעדיף, איך הוא נוהג, מה הוא חושב. מהתשובות
@@ -110,9 +110,12 @@ App Store Connect ← Upload. אחרי כמה דקות ה־build מופיע ב־
 **כתובות:**
 
 - Privacy Policy URL: `https://mizemi-frontend.onrender.com/privacy?lang=he`
-- Support URL: `https://github.com/yairrrr/MiZeMi/issues` (או עמוד/מייל תמיכה אחר שתבחר; Apple דורשת
+- Support URL: `https://github.com/yairrrr/MiWho/issues` (או עמוד/מייל תמיכה אחר שתבחר; Apple דורשת
   דרך ליצור קשר שעובדת)
-- Marketing URL (רשות): `https://yairrrr.github.io/MiZeMi/`
+- Marketing URL (רשות): `https://yairrrr.github.io/MiWho/`
+
+> **שימו לב:** צילומי המסך שבתיקיית `appstore/screenshots` צולמו בעיצוב הישן ועם השם הקודם. אסור להעלות
+> אותם לחנות; צריך לצלם אותם מחדש מהגרסה הנוכחית לפני מילוי עמוד החנות.
 
 **צילומי מסך:** להעלות את הקבצים מ־`appstore/screenshots/iphone-6.9` למשבצת iPhone 6.9",
 ואת `appstore/screenshots/ipad-13` למשבצת iPad 13". שאר הגדלים נגזרים מהם אוטומטית.
@@ -142,7 +145,7 @@ App Store Connect ← Upload. אחרי כמה דקות ה־build מופיע ב־
 קוראים אנגלית):
 
 ```text
-MiZeMi is a live group quiz. No account or login is needed.
+MiWho is a live group quiz. No account or login is needed.
 
 To test alone:
 1. Open the app and tap "Create Room" (Hebrew UI: "יצירת חדר").
@@ -177,8 +180,9 @@ The server may take up to a minute to wake on first use.
    המיועד לילדים", ובמקביל המשחק מציע קהל "ילדים". לא שיניתי את הניסוח הזה כי זו החלטה שלך
    (ורצוי עם ייעוץ משפטי): או להשאיר את המיצוב "המארח הוא מבוגר שאחראי על הקבוצה", או לעדכן את
    המדיניות ולעמוד בדרישות לשירות שמיועד לילדים.
-5. **שם האפליקציה.** אם `MiZeMi` תפוס בחנות, App Store Connect יגיד זאת ביצירת הרשומה. השם
-   המוצע למעלה כולל גם את העברית, מה שמקטין את הסיכוי.
+5. **שם האפליקציה.** אם `MiWho` תפוס בחנות, App Store Connect יגיד זאת ביצירת הרשומה, ואז אפשר להוסיף
+   לו מילה מתארת (למשל `MiWho – Group Quiz`). השם הקודם של הפרויקט הוחלף כי הוא סימן מסחר רשום של
+   גורם אחר; לא להשתמש בו בעמוד החנות, במילות המפתח או בצילומי המסך.
 
 ## עדכון גרסה בעתיד
 

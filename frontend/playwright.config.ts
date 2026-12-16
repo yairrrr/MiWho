@@ -18,13 +18,13 @@ export default defineConfig({
       command: '../.venv/bin/python -m uvicorn app.main:app --app-dir ../backend --host 127.0.0.1 --port 8765 --ws-max-size 65536',
       url: 'http://127.0.0.1:8765/api/v1/health',
       reuseExistingServer: false,
-      env: { MIZEMI_ENV: 'test', MIZEMI_DATABASE_URL: 'sqlite:///./.e2e.db', MIZEMI_CORS_ORIGINS: 'http://127.0.0.1:4173', MIZEMI_QUESTIONS_PER_GAME: '20', MIZEMI_QUESTION_TIME_LIMIT_SECONDS: '20' },
+      env: { MIWHO_ENV: 'test', MIWHO_DATABASE_URL: 'sqlite:///./.e2e.db', MIWHO_CORS_ORIGINS: 'http://127.0.0.1:4173', MIWHO_QUESTIONS_PER_GAME: '20', MIWHO_QUESTION_TIME_LIMIT_SECONDS: '20' },
     },
     {
       command: 'npm run build && npm exec vite preview -- --host 127.0.0.1 --port 4173 --strictPort',
       url: 'http://127.0.0.1:4173',
       reuseExistingServer: false,
-      env: { MIZEMI_DEV_BACKEND: 'http://127.0.0.1:8765', VITE_API_BASE_URL: 'http://127.0.0.1:8765', VITE_WS_BASE_URL: 'ws://127.0.0.1:8765' },
+      env: { MIWHO_DEV_BACKEND: 'http://127.0.0.1:8765', VITE_API_BASE_URL: 'http://127.0.0.1:8765', VITE_WS_BASE_URL: 'ws://127.0.0.1:8765' },
     },
   ],
 })

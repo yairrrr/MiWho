@@ -8,7 +8,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
   en: {
     privacy: {
       title: 'Privacy Policy',
-      intro: 'MiZeMi is a free classroom and portfolio group-game demo. This page explains what this version collects and how your choices affect the game. It is not a promise of anonymity or a guarantee of legal compliance.',
+      intro: 'MiWho is a free classroom and portfolio group-game demo. This page explains what this version collects and how your choices affect the game. It is not a promise of anonymity or a guarantee of legal compliance.',
       sections: [
         { id: 'information', title: 'What you provide', paragraphs: [
           'Joining requires a room code and a display name that the group will see. A profile requires a city or locality, favorite food, hobby and music style. Age, favorite movie, favorite artist, favorite song and a personal fact are optional. Leave optional fields blank if you prefer. Participation is voluntary; without the required fields you cannot complete the profile and play.',
@@ -25,14 +25,14 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
           'Profile drafts exist in the browser while the form is open. Submitted profiles and active games are held in the server process. Final result display and reconnect use that live room. The database is used for a short-lived finished-game record, not for an account or a public game-history page.',
         ] },
         { id: 'storage', title: 'Browser storage, cookies and tracking', paragraphs: [
-          'The app uses sessionStorage (mizemi.session) for this tab’s room/game identifiers, player name and host or player credential so a refresh can reconnect. Leave, Play again or Back to start clears that stored session; a browser may restore a tab session. Treat shared computers carefully and use the leave control after play. The app does not intentionally save raw profiles or answers in localStorage or sessionStorage.',
-          'localStorage (mizemi.language) remembers your interface language until you clear site data. Static assets may be cached and room links may remain in browser history. Same-origin browser storage is not encrypted private storage.',
-          'The MiZeMi frontend sets no cookies and includes no advertising, analytics SDK, tracking pixel or behavioral tracking. There is no tracking-consent banner in this version. Hosting providers process connection information to deliver their services, as described below.',
+          'The app uses sessionStorage (miwho.session) for this tab’s room/game identifiers, player name and host or player credential so a refresh can reconnect. Leave, Play again or Back to start clears that stored session; a browser may restore a tab session. Treat shared computers carefully and use the leave control after play. The app does not intentionally save raw profiles or answers in localStorage or sessionStorage.',
+          'localStorage (miwho.language) remembers your interface language until you clear site data. Static assets may be cached and room links may remain in browser history. Same-origin browser storage is not encrypted private storage.',
+          'The MiWho frontend sets no cookies and includes no advertising, analytics SDK, tracking pixel or behavioral tracking. There is no tracking-consent banner in this version. Hosting providers process connection information to deliver their services, as described below.',
           'The iOS app is the same interface packaged for the App Store. It keeps the same items in the app’s own web storage, talks to the same server, and asks for no device permissions: no camera, microphone, location, contacts, photos or notifications. It contains no advertising or tracking SDK.',
         ] },
         { id: 'providers', title: 'Hosting and service providers', paragraphs: [
           'Render serves the frontend and FastAPI backend, including WebSocket traffic. The production database is PostgreSQL provided by Neon. These services process the relevant network requests and stored game records on behalf of operating the project; this does not mean the providers are unable to access data. Only when a host selects the optional AI mode, Anthropic also receives the question-use fields described above.',
-          'The separate project landing page and source repository use GitHub/GitHub Pages. Visiting that landing page sends connection information to GitHub; it does not submit a game profile to MiZeMi. The contact link also leads to GitHub, where your account and any submitted Issue content are processed by GitHub; only send an initial non-sensitive message. Following an external link is governed by that destination’s practices.',
+          'The separate project landing page and source repository use GitHub/GitHub Pages. Visiting that landing page sends connection information to GitHub; it does not submit a game profile to MiWho. The contact link also leads to GitHub, where your account and any submitted Issue content are processed by GitHub; only send an initial non-sensitive message. Following an external link is governed by that destination’s practices.',
           'Connections involve IP addresses, request times and browser/network metadata. The application uses bounded in-memory request counters for abuse protection and generic operational errors; it does not intentionally log complete profiles or session credentials. Provider logs, account arrangements, backup retention and processing regions are not fully verified. Cloud processing may take place outside Israel. No promise is made that all copies stay in a particular country.',
         ] },
         { id: 'security', title: 'Security and the limits of sharing', paragraphs: [
@@ -52,7 +52,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
     },
     terms: {
       title: 'Terms of Use',
-      intro: 'MiZeMi offers a free, hosted group quiz for classroom and portfolio demonstrations. These practical rules describe appropriate use and the limits of the current demo; they do not remove rights that applicable law protects.',
+      intro: 'MiWho offers a free, hosted group quiz for classroom and portfolio demonstrations. These practical rules describe appropriate use and the limits of the current demo; they do not remove rights that applicable law protects.',
       sections: [
         { id: 'use', title: 'Play with your group', paragraphs: [
           'Use a room shared by its host, choose an appropriate display name and answer on your own behalf. Hosts should explain the game, the timed rounds and what information can be shown to the group before asking people to participate. Participation should be voluntary.',
@@ -68,7 +68,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
           'The host can remove players before play. The service applies technical limits and can reject connections or requests that exceed them. The operator may restrict or discontinue abusive use where technically and legally appropriate. There is no continuous content moderation or guaranteed response team.',
         ] },
         { id: 'ip', title: 'Software, branding and reference data', paragraphs: [
-          'Rights in the MiZeMi code, logo and other project material remain with their respective rights holders. A public source-visible portfolio repository is not a general open-source software license. GitHub platform permissions, applicable legal exceptions and any separately granted rights still apply.',
+          'Rights in the MiWho code, logo and other project material remain with their respective rights holders. A public source-visible portfolio repository is not a general open-source software license. GitHub platform permissions, applicable legal exceptions and any separately granted rights still apply.',
           'Reference data has separate terms: Wikidata-derived facts and identified local reference adaptations use CC0; GeoNames locality data uses CC BY 4.0 with attribution and modification notices. Dependency licenses also retain their own scope. The repository contains the detailed data source and license notices.',
         ] },
         { id: 'availability', title: 'Availability and game results', paragraphs: [
@@ -82,7 +82,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
     },
     accessibility: {
       title: 'Accessibility',
-      intro: 'MiZeMi aims to make group play easier to use with a keyboard, readable text and assistive technology. The work targets WCAG 2.1/2.2 AA good practice. This statement is not certification or a claim of full legal or standards compliance.',
+      intro: 'MiWho aims to make group play easier to use with a keyboard, readable text and assistive technology. The work targets WCAG 2.1/2.2 AA good practice. This statement is not certification or a claim of full legal or standards compliance.',
       sections: [
         { id: 'measures', title: 'Measures in this version', paragraphs: [
           'The game and legal pages use headings, landmarks, native links/buttons, labeled fields, visible keyboard focus and a skip link. Validation identifies the affected field. English uses left-to-right layout and Hebrew uses right-to-left layout, with language information and isolation for mixed-direction player text.',
@@ -106,7 +106,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
   he: {
     privacy: {
       title: 'מדיניות פרטיות',
-      intro: 'MiZeMi הוא משחק קבוצתי חינמי להדגמות בכיתה ובתיק עבודות. כאן מוסבר איזה מידע נאסף בגרסה הזאת וכיצד הבחירות שלכם משפיעות על המשחק. אין כאן הבטחה לאנונימיות או אישור לעמידה מלאה בדין.',
+      intro: 'MiWho הוא משחק קבוצתי חינמי להדגמות בכיתה ובתיק עבודות. כאן מוסבר איזה מידע נאסף בגרסה הזאת וכיצד הבחירות שלכם משפיעות על המשחק. אין כאן הבטחה לאנונימיות או אישור לעמידה מלאה בדין.',
       sections: [
         { id: 'information', title: 'המידע שאתם מוסרים', paragraphs: [
           'להצטרפות נדרשים קוד חדר ושם לתצוגה שהקבוצה תראה. בפרופיל נדרשים עיר או יישוב, מאכל אהוב, תחביב וסגנון מוזיקה. גיל, סרט אהוב, אמן אהוב, שיר אהוב ועובדה אישית הם שדות רשות. אפשר להשאיר אותם ריקים. ההשתתפות היא לבחירתכם; ללא השדות הנדרשים אי אפשר להשלים פרופיל ולשחק.',
@@ -123,14 +123,14 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
           'טיוטת הפרופיל נמצאת בדפדפן כל עוד הטופס פתוח. פרופילים שנשלחו ומשחקים פעילים נמצאים בזיכרון תהליך השרת. תצוגת התוצאות והתחברות מחדש משתמשות בחדר הפעיל הזה. מסד הנתונים משמש לרשומה זמנית של משחק שהסתיים, ולא לחשבון משתמש או לעמוד היסטוריית משחקים ציבורי.',
         ] },
         { id: 'storage', title: 'אחסון בדפדפן, עוגיות ומעקב', paragraphs: [
-          'היישום משתמש באחסון ההפעלה של הלשונית, sessionStorage במפתח mizemi.session, עבור מזהי החדר והמשחק, שם המשתתף ואישור הכניסה של המארח או המשתתף, כדי לאפשר חיבור מחדש אחרי רענון. יציאה, משחק נוסף או חזרה להתחלה מוחקים את נתוני ההפעלה האלה; דפדפן עשוי לשחזר הפעלת לשונית. במחשב משותף יש לצאת בסיום. היישום אינו שומר בכוונה פרופילים גולמיים או תשובות בחידון באחסון המקומי או באחסון ההפעלה.',
-          'באחסון המקומי, localStorage במפתח mizemi.language, נשמרת שפת הממשק עד לניקוי נתוני האתר. קבצי האתר עשויים להישמר במטמון וקישורי חדרים עשויים להישאר בהיסטוריית הדפדפן. אחסון בדפדפן אינו כספת מוצפנת.',
-          'ממשק MiZeMi אינו מגדיר עוגיות ואינו כולל פרסום, כלי ניתוח שימוש, פיקסל מעקב או מעקב התנהגותי. בגרסה הזאת אין באנר הסכמה למעקב. ספקי האחסון מעבדים מידע על החיבור לצורך אספקת השירות, כמפורט בהמשך.',
+          'היישום משתמש באחסון ההפעלה של הלשונית, sessionStorage במפתח miwho.session, עבור מזהי החדר והמשחק, שם המשתתף ואישור הכניסה של המארח או המשתתף, כדי לאפשר חיבור מחדש אחרי רענון. יציאה, משחק נוסף או חזרה להתחלה מוחקים את נתוני ההפעלה האלה; דפדפן עשוי לשחזר הפעלת לשונית. במחשב משותף יש לצאת בסיום. היישום אינו שומר בכוונה פרופילים גולמיים או תשובות בחידון באחסון המקומי או באחסון ההפעלה.',
+          'באחסון המקומי, localStorage במפתח miwho.language, נשמרת שפת הממשק עד לניקוי נתוני האתר. קבצי האתר עשויים להישמר במטמון וקישורי חדרים עשויים להישאר בהיסטוריית הדפדפן. אחסון בדפדפן אינו כספת מוצפנת.',
+          'ממשק MiWho אינו מגדיר עוגיות ואינו כולל פרסום, כלי ניתוח שימוש, פיקסל מעקב או מעקב התנהגותי. בגרסה הזאת אין באנר הסכמה למעקב. ספקי האחסון מעבדים מידע על החיבור לצורך אספקת השירות, כמפורט בהמשך.',
           'אפליקציית ה־iOS היא אותו ממשק, ארוז להפצה ב־App Store. היא שומרת את אותם פריטים באחסון הפנימי של האפליקציה, פונה לאותו שרת, ואינה מבקשת הרשאות מהמכשיר: לא מצלמה, לא מיקרופון, לא מיקום, לא אנשי קשר, לא תמונות ולא התראות. אין בה פרסום ואין בה רכיבי מעקב.',
         ] },
         { id: 'providers', title: 'אחסון וספקי שירות', paragraphs: [
           'Render מארח את הממשק ואת שרת המשחק, לרבות תעבורת WebSocket. מסד הנתונים בייצור הוא PostgreSQL בשירות Neon. השירותים האלה מעבדים את בקשות הרשת ורשומות המשחק הרלוונטיות לצורך הפעלת הפרויקט; אין פירוש הדבר שלספקים אין אפשרות לגשת למידע. רק כאשר מארח בוחר במצב AI האופציונלי, גם Anthropic מקבלת את שדות השימוש בשאלות שתוארו לעיל.',
-          'עמוד הפרויקט הנפרד ומאגר הקוד משתמשים ב־GitHub וב־GitHub Pages. ביקור בעמוד הפרויקט מעביר מידע חיבור ל־GitHub, אך אינו שולח פרופיל משחק ל־MiZeMi. גם קישור הפנייה מוביל ל־GitHub, שמעבד את החשבון ואת תוכן הפנייה שתשלחו; שלחו רק הודעה ראשונית שאינה מכילה מידע רגיש. לחיצה על קישור חיצוני כפופה לנוהלי היעד שאליו עוברים.',
+          'עמוד הפרויקט הנפרד ומאגר הקוד משתמשים ב־GitHub וב־GitHub Pages. ביקור בעמוד הפרויקט מעביר מידע חיבור ל־GitHub, אך אינו שולח פרופיל משחק ל־MiWho. גם קישור הפנייה מוביל ל־GitHub, שמעבד את החשבון ואת תוכן הפנייה שתשלחו; שלחו רק הודעה ראשונית שאינה מכילה מידע רגיש. לחיצה על קישור חיצוני כפופה לנוהלי היעד שאליו עוברים.',
           'חיבורים כוללים כתובות IP, זמני בקשות ומידע על הדפדפן והרשת. היישום מחזיק מוני בקשות מוגבלים בזיכרון להגנה מפני שימוש לרעה ורושם שגיאות תפעוליות כלליות; הוא אינו רושם בכוונה פרופילים מלאים או אישורי כניסה. יומני הספקים, הסכמי החשבון, תקופות שמירת הגיבויים ואזורי העיבוד לא אומתו במלואם. עיבוד בענן עשוי להתבצע מחוץ לישראל. אין הבטחה שכל העותקים נמצאים במדינה מסוימת.',
         ] },
         { id: 'security', title: 'אבטחה וגבולות השיתוף', paragraphs: [
@@ -150,7 +150,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
     },
     terms: {
       title: 'תנאי שימוש',
-      intro: 'MiZeMi מציע חידון קבוצתי חינמי להדגמות בכיתה ובתיק עבודות. הכללים המעשיים האלה מתארים שימוש מתאים ומגבלות של ההדגמה הנוכחית; הם אינם מבטלים זכויות שהדין מגן עליהן.',
+      intro: 'MiWho מציע חידון קבוצתי חינמי להדגמות בכיתה ובתיק עבודות. הכללים המעשיים האלה מתארים שימוש מתאים ומגבלות של ההדגמה הנוכחית; הם אינם מבטלים זכויות שהדין מגן עליהן.',
       sections: [
         { id: 'use', title: 'משחק עם הקבוצה', paragraphs: [
           'השתמשו בחדר שהמארח שיתף, בחרו שם מתאים לתצוגה והשיבו בשם עצמכם. על המארגנים להסביר את המשחק, את הסבבים המוגבלים בזמן ואת המידע שעשוי להופיע לקבוצה לפני הזמנת המשתתפים. ההשתתפות צריכה להיות מרצון.',
@@ -180,7 +180,7 @@ export const legalCopy: Record<Language, Record<LegalPageName, PageCopy>> = {
     },
     accessibility: {
       title: 'נגישות',
-      intro: 'MiZeMi שואף לאפשר משחק קבוצתי נוח יותר באמצעות מקלדת, טקסט קריא וטכנולוגיות מסייעות. העבודה מכוונת לנוהג טוב ברמת AA של WCAG 2.1/2.2. ההצהרה אינה אישור נגישות או טענה לעמידה מלאה בדין או בתקן.',
+      intro: 'MiWho שואף לאפשר משחק קבוצתי נוח יותר באמצעות מקלדת, טקסט קריא וטכנולוגיות מסייעות. העבודה מכוונת לנוהג טוב ברמת AA של WCAG 2.1/2.2. ההצהרה אינה אישור נגישות או טענה לעמידה מלאה בדין או בתקן.',
       sections: [
         { id: 'measures', title: 'האמצעים בגרסה הזאת', paragraphs: [
           'המשחק ועמודי המידע משתמשים בכותרות, באזורי תוכן, בקישורים ובכפתורים רגילים, בתוויות לשדות, בסימון מיקוד מקלדת גלוי ובקישור דילוג לתוכן. אימות טופס מצביע על השדה שבו נמצאה בעיה. באנגלית הפריסה משמאל לימין ובעברית מימין לשמאל, עם מידע על השפה ובידוד טקסט משתתפים בכיווניות מעורבת.',

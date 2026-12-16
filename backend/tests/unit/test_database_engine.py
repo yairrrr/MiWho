@@ -48,14 +48,14 @@ class TestPostgresSupport:
             ("postgres://u:p@h/db", "postgresql+psycopg://u:p@h/db"),
             ("postgresql://u:p@h/db?sslmode=require", "postgresql+psycopg://u:p@h/db?sslmode=require"),
             ("postgresql+psycopg://u:p@h/db", "postgresql+psycopg://u:p@h/db"),
-            ("sqlite:///./mizemi.db", "sqlite:///./mizemi.db"),
+            ("sqlite:///./miwho.db", "sqlite:///./miwho.db"),
         ],
     )
     def test_url_normalization(self, raw: str, expected: str) -> None:
         assert normalize_database_url(raw) == expected
 
     def test_postgres_engine_uses_psycopg_and_pre_ping_without_connecting(self) -> None:
-        engine = create_database_engine("postgresql://user:pw@db.example.invalid/mizemi")
+        engine = create_database_engine("postgresql://user:pw@db.example.invalid/miwho")
 
         assert engine.dialect.name == "postgresql"
         assert engine.dialect.driver == "psycopg"
@@ -85,7 +85,7 @@ class TestCachedAccessors:
         self, monkeypatch: pytest.MonkeyPatch, tmp_path
     ) -> None:
         db_path = tmp_path / "configured.db"
-        monkeypatch.setenv("MIZEMI_DATABASE_URL", f"sqlite:///{db_path}")
+        monkeypatch.setenv("MIWHO_DATABASE_URL", f"sqlite:///{db_path}")
         get_settings.cache_clear()
         get_engine.cache_clear()
         try:

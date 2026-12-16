@@ -1,4 +1,4 @@
-# MiZeMi — MASTER SPECIFICATION
+# MiWho — MASTER SPECIFICATION
 
 **Status:** Classroom enhancement, v3.0, 2026-09-11. The completion mission explicitly authorized finalizing the previously deferred MVP decisions. This revision records the behavior on disk and supersedes the earlier proposed baseline. Architecture, consent and zero-cost constraints remain binding. Runtime AI is allowed only as the opt-in, per-room mode of §12.7 (team decision, October 2026); the default remains deterministic.
 
@@ -8,7 +8,7 @@ The MVP decisions in this revision are finalized: separate token-authenticated h
 
 ## 1. Product Purpose
 
-MiZeMi is a live multiplayer classroom icebreaker. A host shares a room code; players submit social profiles with per-field consent. The server generates multiple-choice questions from shared facts, accepts answers, scores rounds and displays a final winner/leaderboard.
+MiWho is a live multiplayer classroom icebreaker. A host shares a room code; players submit social profiles with per-field consent. The server generates multiple-choice questions from shared facts, accepts answers, scores rounds and displays a final winner/leaderboard.
 
 **AI is opt-in, never default:** by default questions come from deterministic Python rules and the offline knowledge catalog, with no network generation call. A host may choose the **AI question mode** (§12.7) when creating a room, and only if the operator has enabled it on the server with their own key. That mode is the single permitted runtime AI use; every other path stays deterministic.
 
@@ -77,9 +77,9 @@ Wire keys are snake_case; TypeScript mirrors are in `frontend/src/types/`, Pydan
 
 ### 9.0 Game configuration and languages
 
-The host sets immutable `Game.config = {question_count, language, question_source}` at creation. Count is a strict integer 1–50, default **20**; booleans, strings, floats, null, out-of-range values and unknown keys are rejected. Language is exactly `en` (default) or `he`. `question_source` is exactly `algorithmic` (default) or `ai`; `ai` is rejected with 400 `VALIDATION_ERROR` when the server has AI mode disabled (see `GET /api/v1/features`, §12.7). Missing request/body fields retain defaults; a deployment may explicitly override the no-body count with MIZEMI_QUESTIONS_PER_GAME (default 20). The public response and all room snapshots include this configuration. Requested count remains intact when quality gates yield fewer questions; `total_questions` reports the actual generated count after start and the requested count in the lobby. The UI explicitly explains shortfalls.
+The host sets immutable `Game.config = {question_count, language, question_source}` at creation. Count is a strict integer 1–50, default **20**; booleans, strings, floats, null, out-of-range values and unknown keys are rejected. Language is exactly `en` (default) or `he`. `question_source` is exactly `algorithmic` (default) or `ai`; `ai` is rejected with 400 `VALIDATION_ERROR` when the server has AI mode disabled (see `GET /api/v1/features`, §12.7). Missing request/body fields retain defaults; a deployment may explicitly override the no-body count with MIWHO_QUESTIONS_PER_GAME (default 20). The public response and all room snapshots include this configuration. Requested count remains intact when quality gates yield fewer questions; `total_questions` reports the actual generated count after start and the requested count in the lobby. The UI explicitly explains shortfalls.
 
-Each browser stores its UI locale in localStorage (`mizemi.language`), independently of per-tab credentials. A persistent selector sets document lang/dir (English LTR, Hebrew RTL). Game language is separately selected by the host, defaults to their UI language, and never changes during play. Questions/options use deterministic bilingual templates on the server, with `language` and `difficulty` in started/ended payloads; clients render that shared text unchanged using its own direction. Player-entered names/values are never translated. Music choices have localized UI labels but stable existing wire values. Errors are localized by stable public error code; backend diagnostic messages remain safe English for older clients.
+Each browser stores its UI locale in localStorage (`miwho.language`), independently of per-tab credentials. A persistent selector sets document lang/dir (English LTR, Hebrew RTL). Game language is separately selected by the host, defaults to their UI language, and never changes during play. Questions/options use deterministic bilingual templates on the server, with `language` and `difficulty` in started/ended payloads; clients render that shared text unchanged using its own direction. Player-entered names/values are never translated. Music choices have localized UI labels but stable existing wire values. Errors are localized by stable public error code; backend diagnostic messages remain safe English for older clients.
 
 ### 9.1 Player contract
 
@@ -196,7 +196,7 @@ The music dropdown retains existing wire choices and adds the supported styles M
 
 ### 12.2 Group intelligence revision (v5)
 
-MiZeMi is a social group-discovery game. Production questions use knowledge to understand consented answers, then compare the group. Entity trivia, artist guessing, person-to-person similarity puzzles and opaque profile fingerprints are disabled in the production composition. Historical rule implementations remain available for regression/replay compatibility. Direct identification is a limited EASY fallback.
+MiWho is a social group-discovery game. Production questions use knowledge to understand consented answers, then compare the group. Entity trivia, artist guessing, person-to-person similarity puzzles and opaque profile fingerprints are disabled in the production composition. Historical rule implementations remain available for regression/replay compatibility. Direct identification is a limited EASY fallback.
 
 Selection (superseded in detail by §12.3) balances simple, semantic, geographic and cross-domain questions, redistributing when suitable candidates are unavailable. It caps direct identifications, repeated pairs, repeated families and person-answer questions; equivalent membership facts are not asked once as a count and again as a unique-person clue. The selected questions progress from EASY through MEDIUM to HARD. Reasoning creates difficulty; the wording stays conversational.
 
@@ -290,9 +290,9 @@ repeated idea. Evidence, before/after metrics and limitations:
 
 ### 12.7 Optional AI question mode (October 2026)
 
-A host may choose **AI mode** instead of **Classic** at room creation (`question_source: "ai"`). Classic is the default and never contacts any AI service. AI mode is the only runtime AI in MiZeMi.
+A host may choose **AI mode** instead of **Classic** at room creation (`question_source: "ai"`). Classic is the default and never contacts any AI service. AI mode is the only runtime AI in MiWho.
 
-**Availability.** Off unless `MIZEMI_AI_ENABLED=true` *and* `MIZEMI_ANTHROPIC_API_KEY` is set in the backend environment. `GET /api/v1/features` returns `{ai_mode_available}`; the frontend shows the toggle only when true, and `POST /rooms` rejects `ai` with 400 `VALIDATION_ERROR` otherwise. A per-process throttle (`MIZEMI_AI_MAX_GAMES_PER_HOUR`) counts one slot per game, not per retry.
+**Availability.** Off unless `MIWHO_AI_ENABLED=true` *and* `MIWHO_ANTHROPIC_API_KEY` is set in the backend environment. `GET /api/v1/features` returns `{ai_mode_available}`; the frontend shows the toggle only when true, and `POST /rooms` rejects `ai` with 400 `VALIDATION_ERROR` otherwise. A per-process throttle (`MIWHO_AI_MAX_GAMES_PER_HOUR`) counts one slot per game, not per retry.
 
 **What is sent.** At game start, for the players currently in the room: each player's *consented* fields only, as `{field: value}`. No player ids or tokens. Exact age is replaced by a §12.6 band (`12 and under`, `13-15`, `16-18`, `19-24`, `25-34`, `35-49`, `50+`) sent as `age_range`. Display names are sent because the questions are about the people in the room.
 
@@ -331,8 +331,8 @@ The private credential belongs only to the response recipient. HTTP responses us
 
 ### 14.1 Endpoint
 
-- Player: `/ws/rooms/{room_code}?player_id=...`, subprotocol list `["mizemi.player", player_token]`.
-- Host: `/ws/rooms/{room_code}/host`, subprotocol list `["mizemi.host", host_token]`.
+- Player: `/ws/rooms/{room_code}?player_id=...`, subprotocol list `["miwho.player", player_token]`.
+- Host: `/ws/rooms/{room_code}/host`, subprotocol list `["miwho.host", host_token]`.
 
 Only the role protocol is echoed on acceptance. Invalid room/identity/credential/origin is rejected before acceptance without an envelope. Browser Origin must match configured origins; non-browser clients still need valid tokens. No tokens in query parameters.
 
@@ -394,22 +394,22 @@ Frozen typed Pydantic settings loaded once, optional backend `.env`, real env fi
 
 | Preferred alias / existing name | Default |
 |---|---|
-| APP_ENV / MIZEMI_ENV | development |
-| DATABASE_URL / MIZEMI_DATABASE_URL | sqlite:///./mizemi.db |
-| HOST / MIZEMI_HOST | 127.0.0.1 |
-| PORT / MIZEMI_PORT | 8000 |
-| FRONTEND_ORIGIN / MIZEMI_CORS_ORIGINS | http://localhost:5173,http://127.0.0.1:5173 |
-| MIZEMI_LOG_LEVEL | INFO |
-| MIZEMI_QUESTIONS_PER_GAME | 20 |
-| MIZEMI_QUESTION_TIME_LIMIT_SECONDS | 20 |
-| MIZEMI_MAX_PLAYERS_PER_ROOM | 50 |
-| MIZEMI_ROOM_IDLE_TTL_MINUTES | 120 |
-| MIZEMI_RETENTION_DAYS | 7 |
-| MIZEMI_AI_ENABLED | false |
-| MIZEMI_ANTHROPIC_API_KEY | unset (secret, backend env only) |
-| MIZEMI_ANTHROPIC_MODEL | claude-sonnet-5 |
-| MIZEMI_AI_MAX_GAMES_PER_HOUR | 20 (1–1000) |
-| MIZEMI_AI_REQUEST_TIMEOUT_SECONDS | 90 (5–120) |
+| APP_ENV / MIWHO_ENV | development |
+| DATABASE_URL / MIWHO_DATABASE_URL | sqlite:///./miwho.db |
+| HOST / MIWHO_HOST | 127.0.0.1 |
+| PORT / MIWHO_PORT | 8000 |
+| FRONTEND_ORIGIN / MIWHO_CORS_ORIGINS | http://localhost:5173,http://127.0.0.1:5173 |
+| MIWHO_LOG_LEVEL | INFO |
+| MIWHO_QUESTIONS_PER_GAME | 20 |
+| MIWHO_QUESTION_TIME_LIMIT_SECONDS | 20 |
+| MIWHO_MAX_PLAYERS_PER_ROOM | 50 |
+| MIWHO_ROOM_IDLE_TTL_MINUTES | 120 |
+| MIWHO_RETENTION_DAYS | 7 |
+| MIWHO_AI_ENABLED | false |
+| MIWHO_ANTHROPIC_API_KEY | unset (secret, backend env only) |
+| MIWHO_ANTHROPIC_MODEL | claude-sonnet-5 |
+| MIWHO_AI_MAX_GAMES_PER_HOUR | 20 (1–1000) |
+| MIWHO_AI_REQUEST_TIMEOUT_SECONDS | 90 (5–120) |
 
 Production requires PostgreSQL with `sslmode=require` or stronger and explicit HTTPS frontend origins with no path/trailing slash. `python -m app` respects HOST/PORT and starts one worker. Pool pre-ping/recycle reconnect after Neon idle suspension. PostgreSQL URLs normalize to `postgresql+psycopg`.
 
@@ -431,7 +431,7 @@ Python snake_case modules/functions, PascalCase classes, Enum states/events. Typ
 
 pytest tests mirror backend modules. Pure domain tests have no IO; integration tests use real ASGI routes/sockets and isolated databases. Fake clocks test boundary times; short real timers test integration. Every regression gets coverage. TypeScript uses Vitest/Testing Library; Playwright exercises the actual production build with one host and three mobile browser contexts through twenty English rounds and a shorter Hebrew game, timeout, answer privacy, scoring and reconnects. A standalone smoke test uses 21 real TCP WebSockets.
 
-PostgreSQL tests compile all table DDL and, with `MIZEMI_TEST_POSTGRES_URL`, verify real schema creation, complete game persistence, rollback, upsert and cleanup inside a temporary schema. Never point tests at production. CI runs the backend with PostgreSQL, frontend checks/build/browser test, secrets check and audits. Local commands are in README.md. No test may be deleted/weakened merely to turn a failure green; test corrections must explain the faulty expectation.
+PostgreSQL tests compile all table DDL and, with `MIWHO_TEST_POSTGRES_URL`, verify real schema creation, complete game persistence, rollback, upsert and cleanup inside a temporary schema. Never point tests at production. CI runs the backend with PostgreSQL, frontend checks/build/browser test, secrets check and audits. Local commands are in README.md. No test may be deleted/weakened merely to turn a failure green; test corrections must explain the faulty expectation.
 
 ---
 
@@ -501,6 +501,6 @@ Public frontend routes `/privacy`, `/terms`, `/accessibility` have English/Hebre
 
 `GET /api/v1/privacy-info` is PUBLIC and returns only `policy_version`, configured `retention_days`, `room_idle_ttl_minutes`, `maintenance_interval_seconds`, and `raw_profiles_persisted=false`. The collection notice fetches these facts without credentials/cache; submission remains disabled if the policy version/capability is incompatible or unavailable. This prevents deploying new storage promises against an old backend. Other public game and WebSocket contracts are unchanged.
 
-Question-use labels explicitly control question generation/derivation, not transmission/storage. A visible pre-submission notice explains sharing, retention, optionality and the lack of profile editing. No new consent checkbox, age gate, tracking, cookie banner or automated deletion API was added. Owner-approved public operator identification is `yairrrr`. Legal pages and the collection notice link to `https://github.com/yairrrr/MiZeMi/issues` for initial non-sensitive contact only. They warn against public personal details and state the GitHub-account/repository-access requirement. Private verification/details must wait for a separately agreed private channel; Issues is not that channel. No email, phone or private address is published. Repository accessibility and confidential follow-up remain practical limits. The contact-text update date is 19 September 2026; the backend privacy capability version remains unchanged because data processing did not change.
+Question-use labels explicitly control question generation/derivation, not transmission/storage. A visible pre-submission notice explains sharing, retention, optionality and the lack of profile editing. No new consent checkbox, age gate, tracking, cookie banner or automated deletion API was added. Owner-approved public operator identification is `yairrrr`. Legal pages and the collection notice link to `https://github.com/yairrrr/MiWho/issues` for initial non-sensitive contact only. They warn against public personal details and state the GitHub-account/repository-access requirement. Private verification/details must wait for a separately agreed private channel; Issues is not that channel. No email, phone or private address is published. Repository accessibility and confidential follow-up remain practical limits. The contact-text update date is 19 September 2026; the backend privacy capability version remains unchanged because data processing did not change.
 
 Accessibility work includes landmarks/skip link, associated field errors, keyboard stage focus, text connection/rank/result cues, contrast, 320px reflow and reduced motion. The readable timer is not a live announcement each second; it announces only the near-deadline warning and expiry. Standard 20-second rules remain. Individual time extensions, real assistive-technology spoken-output evaluation and legal applicability review remain unresolved. See `LEGAL_IMPLEMENTATION_REPORT.md` for verification and limits.

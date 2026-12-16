@@ -156,7 +156,7 @@ class TestConnectionRejection:
             [],                              # no credential at all
             [PLAYER_PROTOCOL],               # role without token
             [PLAYER_PROTOCOL, "wrong-token"],
-            ["mizemi.host", "wrong-token"],  # wrong role
+            ["miwho.host", "wrong-token"],  # wrong role
         ],
     )
     def test_missing_or_wrong_token_is_rejected(self, protocols: list[str]) -> None:
@@ -181,7 +181,7 @@ class TestConnectionRejection:
                 pytest.fail("session must not be established")  # pragma: no cover
 
     def test_disallowed_origin_is_rejected(self) -> None:
-        app = create_app(Settings(_env_file=None, cors_origins=["https://mizemi.example"]))
+        app = create_app(Settings(_env_file=None, cors_origins=["https://miwho.example"]))
         client = TestClient(app)
         room_code, dana = _setup(client)
 
@@ -190,15 +190,15 @@ class TestConnectionRejection:
                 pytest.fail("session must not be established")  # pragma: no cover
 
     def test_allowed_origin_is_accepted(self) -> None:
-        app = create_app(Settings(_env_file=None, cors_origins=["https://mizemi.example"]))
+        app = create_app(Settings(_env_file=None, cors_origins=["https://miwho.example"]))
         client = TestClient(app)
         room_code, dana = _setup(client)
 
-        with player_ws(client, room_code, dana, headers={"origin": "https://mizemi.example"}) as ws:
+        with player_ws(client, room_code, dana, headers={"origin": "https://miwho.example"}) as ws:
             assert ws.receive_json()["event"] == "room.updated"
 
     def test_the_native_app_origin_is_accepted_unless_switched_off(self) -> None:
-        app = create_app(Settings(_env_file=None, cors_origins=["https://mizemi.example"]))
+        app = create_app(Settings(_env_file=None, cors_origins=["https://miwho.example"]))
         client = TestClient(app)
         room_code, dana = _setup(client)
         preflight = client.options(
@@ -207,7 +207,7 @@ class TestConnectionRejection:
         with player_ws(client, room_code, dana, headers={"origin": "capacitor://localhost"}) as ws:
             assert ws.receive_json()["event"] == "room.updated"
 
-        closed = create_app(Settings(_env_file=None, cors_origins=["https://mizemi.example"], native_app_origins=[]))
+        closed = create_app(Settings(_env_file=None, cors_origins=["https://miwho.example"], native_app_origins=[]))
         client = TestClient(closed)
         room_code, dana = _setup(client)
         with pytest.raises(WebSocketDisconnect):

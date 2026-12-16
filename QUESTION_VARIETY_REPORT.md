@@ -1,4 +1,4 @@
-# MiZeMi — Question variety report
+# MiWho — Question variety report
 
 Design and candidate list: [QUESTION_VARIETY_DESIGN.md](QUESTION_VARIETY_DESIGN.md).
 Question-by-question ratings: [QUESTION_STYLE_AUDIT.md](QUESTION_STYLE_AUDIT.md).
@@ -454,4 +454,4 @@ The qualifications:
 
 ---
 
-MIZEMI QUESTION VARIETY COMPLETE
+MIWHO QUESTION VARIETY COMPLETE

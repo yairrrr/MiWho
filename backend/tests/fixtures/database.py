@@ -55,7 +55,7 @@ def sqlite_file_engine(tmp_path) -> Iterator[Engine]:
     behaviour (persistence across engines, file creation). Schema created;
     engine disposed afterwards. The temp file is removed with ``tmp_path``.
     """
-    engine = create_database_engine(f"sqlite:///{tmp_path / 'mizemi_test.db'}")
+    engine = create_database_engine(f"sqlite:///{tmp_path / 'miwho_test.db'}")
     Base.metadata.create_all(engine)
     try:
         yield engine

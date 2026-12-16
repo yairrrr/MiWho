@@ -50,7 +50,7 @@ from app.infrastructure.ai_client import (
     AIRateLimitError,
 )
 
-logger = logging.getLogger("mizemi.gameplay")
+logger = logging.getLogger("miwho.gameplay")
 
 Clock = Callable[[], datetime]
 

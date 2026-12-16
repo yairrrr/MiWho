@@ -298,23 +298,23 @@ class TestMalformedRequests:
 class TestCors:
     def test_allowed_origin_receives_cors_headers(self) -> None:
         client, _ = _client_and_app(
-            Settings(_env_file=None, cors_origins=["https://mizemi.example"])
+            Settings(_env_file=None, cors_origins=["https://miwho.example"])
         )
 
         response = client.options(
             "/api/v1/rooms",
             headers={
-                "Origin": "https://mizemi.example",
+                "Origin": "https://miwho.example",
                 "Access-Control-Request-Method": "POST",
             },
         )
 
-        assert response.headers["access-control-allow-origin"] == "https://mizemi.example"
+        assert response.headers["access-control-allow-origin"] == "https://miwho.example"
         assert "access-control-allow-credentials" not in response.headers
 
     def test_other_origins_are_not_allowed(self) -> None:
         client, _ = _client_and_app(
-            Settings(_env_file=None, cors_origins=["https://mizemi.example"])
+            Settings(_env_file=None, cors_origins=["https://miwho.example"])
         )
 
         response = client.options(

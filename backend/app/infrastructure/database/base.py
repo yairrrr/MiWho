@@ -1,6 +1,6 @@
 """SQLAlchemy declarative base and shared column conventions (MASTER_SPEC.md §15).
 
-Infrastructure layer: nothing above it imports this module. Every MiZeMi ORM
+Infrastructure layer: nothing above it imports this module. Every MiWho ORM
 model inherits from ``Base`` and lives in this package (§15). Models are
 written against the portable SQLAlchemy API — no SQLite-only features — so a
 later move to another SQL backend stays feasible.
@@ -50,7 +50,7 @@ class UtcDateTime(TypeDecorator):
 
 
 class Base(DeclarativeBase):
-    """The declarative base every MiZeMi ORM model inherits from."""
+    """The declarative base every MiWho ORM model inherits from."""
 
 
 class TimestampMixin:

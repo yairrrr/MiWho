@@ -68,7 +68,7 @@ export function HostGameView({ session, view, status, send, dismissError, onLeav
     <section ref={stageRef} className="game-shell host-shell" aria-label={t("Host screen")}>
       <header className="game-header">
         <div>
-          <p className="eyebrow">{t("MiZeMi · Room code")}</p>
+          <p className="eyebrow">{t("MiWho · Room code")}</p>
           <strong className="room-code" dir="ltr" aria-label={t('Room code {code}', { code: session.room_code })}>
             {session.room_code}
           </strong>
