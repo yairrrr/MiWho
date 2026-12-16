@@ -127,6 +127,21 @@ a { color: var(--green-bright); text-underline-offset: .2em; }
 .blob-sky { --light: #f0f9ff; --tone: #bfe3ff; --deep: #93cdfb; --shade: rgb(70 150 220 / 40%); --pace: 13s; --dx: -14px; --dy: -18px; --wink: -3.1s; --size: clamp(3.25rem, 8vw, 6.75rem); top: 46%; right: 20px; }
 .blob-peach { --light: #fff3ec; --tone: #ffcdb5; --deep: #ffb08f; --shade: rgb(230 120 80 / 40%); --pace: 10s; --dx: 16px; --dy: -16px; --wink: -2.4s; --size: clamp(3.5rem, 8.5vw, 7rem); bottom: 9%; left: 20px; }
 .blob-lilac { --light: #f6f1ff; --tone: #d9cdff; --deep: #bfaefb; --shade: rgb(130 100 230 / 40%); --pace: 12s; --dx: -16px; --dy: -14px; --wink: -4s; --size: clamp(2.75rem, 6.5vw, 5.5rem); bottom: 20%; right: 20px; }
+/* Poked blobs react. Brows (b) and mouth (s) stay hidden until then. */
+.blob b, .blob s { position: absolute; opacity: 0; background: #1d2b33; text-decoration: none; }
+.blob b { top: 27%; left: 27%; width: 16%; height: 4%; border-radius: 999px; rotate: -14deg; }
+.blob b + b { left: 57%; rotate: 14deg; }
+.blob s { top: 60%; left: 50%; translate: -50% 0; }
+
+.blob.is-surprised { animation: blob-float var(--pace) ease-in-out infinite alternate, blob-morph calc(var(--pace) * .62) ease-in-out infinite alternate, blob-gasp 1.3s cubic-bezier(.3, 1.5, .5, 1); }
+.blob.is-surprised i { animation: blob-wide 1.3s ease-out; }
+.blob.is-surprised b { animation: blob-brows 1.3s cubic-bezier(.3, 1.6, .5, 1); }
+.blob.is-surprised s { width: 13%; aspect-ratio: 1 / 1.25; border-radius: 50%; animation: blob-mouth 1.3s cubic-bezier(.3, 1.6, .5, 1); }
+
+.blob.is-giggling { animation: blob-float var(--pace) ease-in-out infinite alternate, blob-morph calc(var(--pace) * .62) ease-in-out infinite alternate, blob-giggle 1.3s ease-in-out; }
+.blob.is-giggling i { height: 9%; aspect-ratio: auto; border-radius: 999px 999px 0 0; background: none; border: solid #1d2b33; border-width: calc(var(--size) * .032) calc(var(--size) * .032) 0; animation: none; }
+.blob.is-giggling s { width: 26%; aspect-ratio: 2 / 1; border-radius: 0 0 999px 999px; transform-origin: 50% 0; animation: blob-mouth 1.3s cubic-bezier(.3, 1.6, .5, 1), blob-chuckle .22s ease-in-out 5 .15s; }
+
 /* During a game the blobs step back: fewer of them, and fainter. */
 .game-mode .blob { opacity: .7; }
 .game-mode :is(.blob-sky, .blob-lilac) { display: none; }
@@ -144,6 +159,12 @@ a { color: var(--green-bright); text-underline-offset: .2em; }
 @keyframes blob-morph { to { border-radius: 58% 42% 44% 56% / 54% 58% 42% 46%; } }
 @keyframes blob-blink { 0%, 91%, 100% { scale: 1 1; } 95% { scale: 1 .1; } }
 @keyframes blob-glance { 0%, 40%, 100% { translate: 0 0; } 50%, 62% { translate: 22% 0; } 75%, 85% { translate: -22% 6%; } }
+@keyframes blob-gasp { 0%, 100% { translate: 0 0; scale: 1; } 12% { translate: 0 6%; scale: 1.12 .86; } 30% { translate: 0 -22%; scale: .92 1.12; } 48% { translate: 0 0; scale: 1.08 .93; } 62% { translate: 0 -5%; scale: .98 1.03; } 76% { translate: 0 0; scale: 1; } }
+@keyframes blob-giggle { 0%, 100% { rotate: 0deg; translate: 0 0; scale: 1; } 10% { rotate: -7deg; translate: 0 -5%; scale: 1.05 .96; } 22% { rotate: 7deg; translate: 0 2%; } 34% { rotate: -6deg; translate: 0 -4%; } 46% { rotate: 6deg; translate: 0 2%; } 58% { rotate: -4deg; translate: 0 -3%; } 70% { rotate: 4deg; translate: 0 1%; } 84% { rotate: -2deg; } }
+@keyframes blob-wide { 0%, 100% { scale: 1; translate: 0 0; } 14%, 78% { scale: 1.3; translate: 0 -8%; } }
+@keyframes blob-brows { 0%, 100% { opacity: 0; translate: 0 90%; } 14%, 78% { opacity: 1; translate: 0 -130%; } }
+@keyframes blob-mouth { 0%, 100% { opacity: 0; scale: .2; } 14%, 80% { opacity: 1; scale: 1; } }
+@keyframes blob-chuckle { 50% { scale: 1.1 .7; } }
 
 /* ===================== Shell and header ===================== */
 
