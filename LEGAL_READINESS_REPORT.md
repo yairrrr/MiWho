@@ -1,4 +1,4 @@
-# MiZeMi legal, privacy, accessibility and licensing readiness audit
+# MiWho legal, privacy, accessibility and licensing readiness audit
 
 **Contact update: 19 September 2026.** Owner-approved public identity and initial contact are recorded in §30; this supersedes earlier missing-identity/contact placeholders.
 
@@ -35,10 +35,10 @@ The bases for these classifications and their qualifications are in the numbered
 ## 2. Current project status
 
 - Audited committed source: **`eca8bdca8ec2444e0ed38a7a05d04093290a82cc`**, current fetched `origin/main`, merge of PR #52.
-- Isolated inspection branch/worktree: `codex/legal-readiness`, `/private/tmp/mizemi-legal-readiness`.
-- Original checkout: `/Users/yairbendavid/PycharmProjects/MiZeMi`, branch `codex/github-pages-landing`, original HEAD `8fbd0dd`. Its unrelated `frontend/package-lock.json` change was preserved and not used as the dependency baseline.
+- Isolated inspection branch/worktree: `codex/legal-readiness`, `/private/tmp/miwho-legal-readiness`.
+- Original checkout: `/Users/yairbendavid/PycharmProjects/MiWho`, branch `codex/github-pages-landing`, original HEAD `8fbd0dd`. Its unrelated `frontend/package-lock.json` change was preserved and not used as the dependency baseline.
 - React/Vite static frontend: <https://mizemi-frontend.onrender.com/>. FastAPI/WebSocket backend: <https://mizemi.onrender.com/>. PostgreSQL hosted on Neon according to the supplied architecture; no Neon console/database or Render account settings were accessed.
-- GitHub Pages landing page: <https://yairrrr.github.io/MiZeMi/>. Static HTML/CSS with local logo, no client script or collection form.
+- GitHub Pages landing page: <https://yairrrr.github.io/MiWho/>. Static HTML/CSS with local logo, no client script or collection form.
 - Repository deployment blueprint specifies a single free backend instance, Python 3.14.7, static frontend and seven-day database retention. The exact deployed revision and private environment overrides are **not verified**.
 - Assumption for legal triage: privately operated, small, no advertising/data brokerage, no revenue or school/public-body ownership demonstrated. These are not confirmed facts. Educational-institution operation would materially change several conclusions.
 
@@ -52,8 +52,8 @@ Evidence comes from actual schemas, mappers and lifecycle code: `backend/app/app
 
 - **M**: backend process memory. Rooms with no live sockets and no activity expire after the configured idle interval (default 120 minutes), checked every 300 seconds. Connected rooms are not subject to that absolute age limit. Restart loses this state.
 - **D**: saved only when a game reaches FINISHED and the asynchronous persistence succeeds. Default deletion eligibility: game `updated_at` older than seven days; at most 100 finished games deleted per maintenance run. Provider backups/logs have unverified additional retention. Section 20 explains limitations.
-- **S**: `sessionStorage['mizemi.session']`, current tab/session, until explicit leave/play-again or browser session termination; restoration behavior is browser-dependent.
-- **L**: `localStorage['mizemi.language']`, no application expiration.
+- **S**: `sessionStorage['miwho.session']`, current tab/session, until explicit leave/play-again or browser session termination; restoration behavior is browser-dependent.
+- **L**: `localStorage['miwho.language']`, no application expiration.
 - “Neon: D” means the application’s PostgreSQL destination under the supplied production architecture, **not a claim that production rows were inspected**.
 - Personal information includes pseudonymous identifiers when linkable to a participant. “Potentially special” is a content/context warning, not an assertion that every ordinary preference meets the statutory category.
 
@@ -106,7 +106,7 @@ Defaults are **enabled for all fields except `personal_fact`**. Blank optional v
 | Data | Actual processing and retention | Privacy assessment |
 |---|---|---|
 | IP address, URL/path/query, Origin, User-Agent and request time | Network/hosting necessarily handles connection metadata. Application HTTP abuse guard keeps IP-keyed timestamps in memory: 60-second moving window, bounded 2,048 keys; stale entries prune on later POSTs, otherwise can remain until restart. No IP column in game DB. Provider logs/retention not inspected. | Potential personal information; distinguish provider logging from app persistence. |
-| WebSocket role/token headers | Credentials sent as WebSocket subprotocol pair (`mizemi.host` or `mizemi.player`, token), not an initial JSON auth message. Player UUID appears in WS query. Plaintext passes through TLS-terminating Render to backend. | Application avoids token logging; provider/header-log configuration still needs verification. |
+| WebSocket role/token headers | Credentials sent as WebSocket subprotocol pair (`miwho.host` or `miwho.player`, token), not an initial JSON auth message. Player UUID appears in WS query. Plaintext passes through TLS-terminating Render to backend. | Application avoids token logging; provider/header-log configuration still needs verification. |
 | Browser history/cache | Shared room URL can remain in history. Static assets cache normally; API security guard uses `no-store`. No intentional persistent profile cache. | Browser storage is accessible to same-origin scripts and vulnerable to XSS; same-origin is not encryption. |
 | Outbound queued events / socket registry | Bounded queues and live connection objects contain role-filtered payloads in M; discarded on closure/process termination. | Same privacy class as queued content. |
 | App operational logs | Generic maintenance/persistence/HTTP error strings; production entry point disables Uvicorn access logging. No profile/token logging found. Test/dev entry points can log room-code/player-ID URLs. | Verify actual launch command and provider retention; do not promise “no logs.” |
@@ -122,7 +122,7 @@ Amendment 13 is already in effect (14 August 2025). Identifiable and reasonably 
 
 Age, ordinary locality, ordinary media preferences and casual scores are not automatically specially sensitive information. Intimate/family/health/religious/political content can be; free `personal_fact` text is the clearest risk. Do not treat a movie genre or Mizrahi preference as evidence of the participant’s religion, origin, health or personality. The revised definitions and purpose/authorization restrictions supply the legal basis for that distinction. [Amendment 13, enacted text](https://www.gov.il/BlobFolder/legalinfo/standards_law/he/laws_standards-law_law3287.pdf)
 
-| Topic | Now / future classification | MiZeMi-specific action |
+| Topic | Now / future classification | MiWho-specific action |
 |---|---|---|
 | Purpose limitation | REQUIRED where applicable, including current real-user processing | Document game delivery, scoring and any justified short persistence purpose. Do not reuse profiles for marketing, model training or research without an appropriate separate basis. |
 | Notice and informed choice | LIKELY REQUIRED now; REQUIRED for in-scope public service | Resolve P1; see section 6. Current question-use toggles do not disclose all processing. |
@@ -147,19 +147,19 @@ Mere global reachability does not establish every foreign privacy law applies. R
 
 Registration under the amended section 8a principally covers public-body databases (subject to the employee-only exception), and databases whose main purpose is collecting personal information for disclosure to others as a business/for consideration, including direct mailing, with **more than 10,000 people**. Notification covers a non-registered database with specially sensitive information about **more than 100,000 people**. These are not general “every database” requirements. [Enacted section 8a](https://www.gov.il/BlobFolder/legalinfo/standards_law/he/laws_standards-law_law3287.pdf), [registration service](https://www.gov.il/he/service/registration_in_the_database), [notification service](https://www.gov.il/he/service/notice-obligation)
 
-Classroom quiz sharing is not shown to be data brokerage. The 33,831 reference entities are not 33,831 registered players, and many are films/foods/localities rather than people. Count data subjects and actual purposes, not JSON rows. An institution operating MiZeMi, a change to selling profile information, or substantial sensitive-data scale requires reassessment. Lack of registration does not waive applicable privacy/security duties. An already registered database also has transition rules; none was evidenced here. [PPA transition/de-registration guidance](https://www.gov.il/he/service/registered_database_deletion)
+Classroom quiz sharing is not shown to be data brokerage. The 33,831 reference entities are not 33,831 registered players, and many are films/foods/localities rather than people. Count data subjects and actual purposes, not JSON rows. An institution operating MiWho, a change to selling profile information, or substantial sensitive-data scale requires reassessment. Lack of registration does not waive applicable privacy/security duties. An already registered database also has transition rules; none was evidenced here. [PPA transition/de-registration guidance](https://www.gov.il/he/service/registered_database_deletion)
 
 ## 6. Privacy policy/notice conclusion
 
 | State | Conclusion | Reason |
 |---|---|---|
-| A. Source repository only | **NOT CURRENTLY NECESSARY** to create a player privacy policy solely to publish code | GitHub source publication itself does not collect MiZeMi game profiles. Git author/privacy review remains separate. |
+| A. Source repository only | **NOT CURRENTLY NECESSARY** to create a player privacy policy solely to publish code | GitHub source publication itself does not collect MiWho game profiles. Git author/privacy review remains separate. |
 | B. Existing limited/demo Render application | **LIKELY REQUIRED** collection notice; a linked privacy policy is the practical implementation | Real participants submit personal information for automated processing/storage; the narrow personal-use exception is unconfirmed. |
 | C. Broadly promoted service | **REQUIRED** notice for an in-scope personal-information database; publish an accurate, accessible privacy policy plus just-in-time disclosure | A page called “Privacy Policy” is not a substitute for intelligible disclosure at collection. |
 
 Section 11 requires information at collection, including whether provision is obligatory or voluntary and consequences, purposes, recipients/purposes of disclosure, controller identity/contact, and access/correction rights. It does not prescribe one universal document title. [PPA updated notice guidance](https://www.gov.il/BlobFolder/legalinfo/duty_to_notify/he/notify13.pdf)
 
-The actual MiZeMi disclosure should cover:
+The actual MiWho disclosure should cover:
 
 1. The real operator/controller and monitored contact channel.
 2. Display name; four required profile fields; five optional fields, including age and personal fact; consent flags; IDs; answers/timestamps/scores; host settings; basic connection/security metadata.
@@ -181,13 +181,13 @@ No privacy policy was drafted or added.
 
 **CURRENT OBLIGATION: NEEDS PROFESSIONAL LEGAL REVIEW / operator clarification.** Israeli service-accessibility provisions concern covered services to the public or an indeterminate part of it, including education, leisure and entertainment, and online information about such services. This is narrower than “every Israeli website.” A free multiplayer game can still be a covered service; a portfolio label, room code or noncommercial intention does not establish an exemption. [Commission applicability guidance](https://www.gov.il/he/pages/website_accessibility?chapterIndex=3)
 
-The Commission’s current website guidance describes an exemption for an exempt dealer or turnover below NIS 120,000, and a different three-year exemption for NIS 120,000–1,000,000 **only for sites operating before 26 October 2017**. MiZeMi is a new site, so the latter is not its route. Underlying regulation versions contain a NIS 100,000 figure and an exempt-dealer route; government pages are not fully synchronized. Confirm the applicable current threshold, entity-wide turnover calculation and eligibility with the Commission/accountant rather than treating “zero app revenue” as decisive. [Commission exemption guidance](https://www.gov.il/he/pages/website_accessibility?chapterIndex=8), [official regulations](https://www.gov.il/BlobFolder/guide/accommodating_service_providing_rules/he/sitedocs_service_acessibility_regulations.pdf)
+The Commission’s current website guidance describes an exemption for an exempt dealer or turnover below NIS 120,000, and a different three-year exemption for NIS 120,000–1,000,000 **only for sites operating before 26 October 2017**. MiWho is a new site, so the latter is not its route. Underlying regulation versions contain a NIS 100,000 figure and an exempt-dealer route; government pages are not fully synchronized. Confirm the applicable current threshold, entity-wide turnover calculation and eligibility with the Commission/accountant rather than treating “zero app revenue” as decisive. [Commission exemption guidance](https://www.gov.il/he/pages/website_accessibility?chapterIndex=8), [official regulations](https://www.gov.il/BlobFolder/guide/accommodating_service_providing_rules/he/sitedocs_service_acessibility_regulations.pdf)
 
 **FUTURE PUBLIC-LAUNCH OBLIGATION: LIKELY REQUIRED unless a valid exemption remains available.** Promotion makes the public-service case stronger, but does not automatically remove an economic exemption. Reassess the operator, institution/business involvement and turnover; record any exemption instead of claiming it by default.
 
 For covered non-exempt services, the Israeli standard is **IS 5568 Part 1 (September 2023)**, based on WCAG **2.0** with national changes/additions, at the level required by the regulations. WCAG 2.2 AA is a useful development target, not automatically the statutory Israeli version. [Official IS 5568-1 text](https://www.gov.il/BlobFolder/legalinfo/israeli_accessibility_standards_pdf/he/sitedocs_si-5568-1-september-2023.pdf), [SII catalog](https://www.sii.org.il/lobby/standardization/standard-page/?id=6751)
 
-An accessibility statement is **REQUIRED when the applicable service rules require it**; current MiZeMi obligation is unresolved with the exemption question. A truthful accessibility/help statement is **RECOMMENDED** even if exempt. It must describe actual accommodations, known limitations/contact routes and any applicable coordinator, rather than claiming compliance based on an automated score. [Commission statement guidance](https://www.gov.il/he/pages/declaration_website_accessibility?chapterIndex=1)
+An accessibility statement is **REQUIRED when the applicable service rules require it**; current MiWho obligation is unresolved with the exemption question. A truthful accessibility/help statement is **RECOMMENDED** even if exempt. It must describe actual accommodations, known limitations/contact routes and any applicable coordinator, rather than claiming compliance based on an automated score. [Commission statement guidance](https://www.gov.il/he/pages/declaration_website_accessibility?chapterIndex=1)
 
 GitHub hosting does not itself exempt a service. Pure source viewing differs from the Pages marketing/entry page and the interactive Render app. The Pages site links directly to playing, so assess it as service information where the service is covered.
 
@@ -212,7 +212,7 @@ Three instrumented classroom scenarios passed (English 20 rounds, Hebrew 7 round
 | Leaderboard | Ordered list, names/scores, top-rank emoji and numerical ranks elsewhere. | Verify explicit rank announcements, updating order and result reading with a screen reader. |
 | Responsive/mobile | No horizontal overflow in sampled 390px mobile game states or live home/Pages at 320/390/640px. Controls mostly generously sized; native labels are clickable. | Positive partial evidence; not a complete touch-target or mobile AT certification. |
 | Zoom | Narrow-viewport reflow and 200% root-text enlargement of three profile forms passed without horizontal overflow at 640px. This is not the same as native browser zoom certification. | Native browser zoom to 200%/400% and mobile text settings are still not fully certified. |
-| Images/fonts | Logo alt text “MiZeMi”; no content photos or remote fonts; decorative emoji generally hidden where appropriate. | Check brand/tagline information remains available as text. |
+| Images/fonts | Logo alt text “MiWho”; no content photos or remote fonts; decorative emoji generally hidden where appropriate. | Check brand/tagline information remains available as text. |
 | Motion | Reduced-motion CSS exists; live emulated reduced-motion pages had no running animations. | Positive evidence; retain when adding effects. |
 | Dialogs | No application modal/dialog flow found. Knowledge credits use native `details`/`summary`. | NOT CURRENTLY APPLICABLE to modal focus trapping. |
 | Screen readers | DOM/ARIA inspected, not an actual VoiceOver/NVDA spoken-output session. | **NOT EXECUTED**; required before any broad accessibility-conformance claim. |
@@ -233,7 +233,7 @@ Have counsel choose proportionate terms covering self-submitted content, no thir
 
 The application **does not currently implement an age restriction**. The optional numeric field accepting ages 5–120 is validation, not eligibility, and ages 16–18 appear in synthetic tests. No parental-consent or school authorization workflow exists.
 
-Israeli majority is 18; rules about a minor’s legal acts include representative consent and qualifications/exceptions. That does not yield a universal online-consent threshold of 13 or 16 for MiZeMi. The consequences of this particular processing, the child’s understanding, guardians and the institution’s role need assessment. [Legal Capacity and Guardianship Law, official consolidated text](https://www.gov.il/BlobFolder/generalpage/guardian_080825/he/guardianlaw0725.pdf)
+Israeli majority is 18; rules about a minor’s legal acts include representative consent and qualifications/exceptions. That does not yield a universal online-consent threshold of 13 or 16 for MiWho. The consequences of this particular processing, the child’s understanding, guardians and the institution’s role need assessment. [Legal Capacity and Guardianship Law, official consolidated text](https://www.gov.il/BlobFolder/generalpage/guardian_080825/he/guardianlaw0725.pdf)
 
 For adult university/classroom demos, obtain voluntary informed participation, permit pseudonyms and nonparticipation without penalty, and avoid asking for secrets. A teacher/student power imbalance can undermine genuine choice. For intended child use, **NEEDS PROFESSIONAL LEGAL REVIEW** before rollout: child-appropriate notices, minimal locality/age detail, guardian/school authority where required, safe questions and no sensitive free-text collection without a justified design. [PPA educational-app/minors report](https://www.gov.il/BlobFolder/dynamiccollectorresultitem/ppa-report18/he/Minors_report.pdf)
 
@@ -243,11 +243,11 @@ An honestly enforced adults-only pilot can reduce exposure to child-specific iss
 
 | Technology | Actual use | Conclusion |
 |---|---|---|
-| Cookies | None set by inspected MiZeMi code; none observed on fresh live frontend/Pages visits | No observed tracking-cookie use |
+| Cookies | None set by inspected MiWho code; none observed on fresh live frontend/Pages visits | No observed tracking-cookie use |
 | `sessionStorage` | Host/player reconnect credentials and room/identity data | Functional, disclose and protect; cleared on explicit leave |
 | `localStorage` | UI language only | Functional preference, no application expiry |
 | Analytics/ads/pixels | None found | No current marketing consent manager need |
-| Third-party scripts/iframes/fonts | None on MiZeMi Pages; app script/assets same-origin | External credit links are links, not embedded trackers |
+| Third-party scripts/iframes/fonts | None on MiWho Pages; app script/assets same-origin | External credit links are links, not embedded trackers |
 | GitHub/Render network logging | Providers can process traffic metadata independently | Absence of cookies does not mean absence of personal information |
 
 **Cookie banner: NOT CURRENTLY NECESSARY on the observed design — confidence HIGH for inspected code, MEDIUM for all future/provider behavior.** No freestanding cookie policy or consent manager is presently justified. Explain functional storage in the privacy notice. This is a technology-specific conclusion, not a claim that Israeli consent law never affects cookies. Reassess if analytics, advertising, embedded media, cross-site identifiers or foreign-market targeting are added. [PPA consent opinion](https://www.gov.il/BlobFolder/legalinfo/consent-2026/he/cpncent-2025.pdf), [GitHub Pages IP logging documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
@@ -259,7 +259,7 @@ An honestly enforced adults-only pilot can reduce exposure to child-specific iss
 | Render static hosting | Frontend files and visitor connection metadata | Host; distinguish infrastructure/account telemetry from processing of player content. |
 | Render backend | All participant submissions, session credentials, questions, answers and in-memory state | Render DPA §2.1 describes Render as processor for customer personal data, with exceptions. The operator remains responsible for lawful inputs/instructions. Verify actual account agreement and region. |
 | Neon / Databricks | Finished-game relational snapshots, including all submitted profiles; database connection/account metadata | Current Neon terms point to Databricks MCSA/DPA, not simply the old Neon standalone terms. Verify the agreement governing the account, backups, region and subprocessors. |
-| GitHub | Source/history, contributor identities, issue/PR content and owner account/usage data | Platform has independent purposes for its service data; do not describe all GitHub activity as MiZeMi’s processor. No gameplay uploads found. |
+| GitHub | Source/history, contributor identities, issue/PR content and owner account/usage data | Platform has independent purposes for its service data; do not describe all GitHub activity as MiWho’s processor. No gameplay uploads found. |
 | GitHub Pages | Static landing page and visitor IP/traffic metadata | GitHub explicitly documents logging visitor IP addresses for security, even without login. |
 | Wikidata / GeoNames | Developer build-time queries/downloads only | No player fields sent to them during gameplay; no runtime updating. |
 | Apple Music | One curation reference URL | No embedded Apple script/player or runtime preference lookup. Visiting an external link is a separate interaction. |
@@ -298,7 +298,7 @@ CC0 and CC BY 4.0 address covered copyright and database rights, but do not gene
 
 No plot-summary, lyrics, biography, review, poster, album-art or photograph fields were found in the generated schema. Structural inspection found maximum string lengths by artifact between 26 and 102 characters, consistent with names/aliases/IDs rather than copied prose. This supports, but cannot prove, the origin of every label. Build code does not copy article bodies. Factual explanations are application templates combining reference classifications and consented inputs.
 
-Only three image files are tracked, all MiZeMi logo copies; their separate unresolved provenance is below. No raw downloaded dataset archive, prose dump, PDF or unlicensed media collection was found in tracked files/history paths. Future imports should preserve source/license/retrieval/transformation records and be reviewed before committing, including any share-alike/database-right obligations.
+Only three image files are tracked, all MiWho logo copies; their separate unresolved provenance is below. No raw downloaded dataset archive, prose dump, PDF or unlicensed media collection was found in tracked files/history paths. Future imports should preserve source/license/retrieval/transformation records and be reviewed before committing, including any share-alike/database-right obligations.
 
 Production loads strict local JSON and never automatically downloads updates or executes data. Build-time network fetches are explicitly invoked and transform data, not remote executable plugins. Unknown/ambiguous resolution fails closed. This is a positive supply-chain boundary, not proof of every factual classification.
 
@@ -307,8 +307,8 @@ Production loads strict local JSON and never automatically downloads updates or 
 Unresolved assets:
 
 - `logo/image.png`
-- `frontend/src/assets/mizemi-logo.png`
-- `docs/assets/mizemi-logo.png`
+- `frontend/src/assets/miwho-logo.png`
+- `docs/assets/miwho-logo.png`
 
 The first two were introduced in commit `8ab453d`; the Pages copy in `8fbd0dd`. All three are the same Git blob. `ENHANCEMENT_REPORT.md` records a user-supplied image. The follow-up parsed its PNG `caBX` Content Credentials chunk: it claims `OpenAI Media Service API`, `gpt-image` version `2.0`, and algorithmically generated media. These are provenance claims, not verified ownership; the signature/trust chain was not cryptographically validated. No original prompt/account/input-artwork permission record was found. See §28.2 for exact hashes and the remaining confirmation.
 
@@ -801,7 +801,7 @@ An operational rights process can initially be manual: locate the correct game/p
 | Live headers | Frontend: HSTS/nosniff, but CSP/referrer/frame/permissions headers absent in this observation despite blueprint controls. API health: no-store, no-referrer, nosniff, DENY. Pages: HSTS; additional headers not observed. |
 | Deployment limitation | Exact deployed SHA unknown; do not claim all current-main controls are deployed. Header drift warrants verification before promotion, not an unauthorized deployment. |
 
-Focused backend verification: **264 passed, 3 skipped, 1006 deselected, 2 deprecation warnings**. Skips are PostgreSQL lifecycle/integration tests requiring `MIZEMI_TEST_POSTGRES_URL`; no real Neon testing was performed. No immediate active exposure was established that required halting this audit.
+Focused backend verification: **264 passed, 3 skipped, 1006 deselected, 2 deprecation warnings**. Skips are PostgreSQL lifecycle/integration tests requiring `MIWHO_TEST_POSTGRES_URL`; no real Neon testing was performed. No immediate active exposure was established that required halting this audit.
 
 ## 22. Public GitHub data check
 
@@ -809,7 +809,7 @@ Focused backend verification: **264 passed, 3 skipped, 1006 deselected, 2 deprec
 |---|---|
 | Current-tree secrets scanner | **256 source/config files; 0 high-confidence findings; 0 real-env files** after local build; includes current/untracked source and build output. Temporary audit test helpers were present during this count. |
 | Reachable-history secrets scanner | **563 reachable Git blobs; 0 findings**, including deleted content. Not a proof against arbitrary low-entropy or unrecognized secrets. |
-| Independent filename/content review | No tracked or historical `.env`, SQLite/DB dump, production log, backup/export or private screenshot discovered in inspected paths. Only logo PNGs tracked. Ignored local files do exist: `backend/mizemi.db` has zero rows; `frontend/.e2e.db` has six games/22 players, with all 56 distinct profile values and eight distinct names matching the committed synthetic E2E sources/fixture. Local screenshots follow those test scenarios; their entire visual contents were not individually certified. Keep these DBs/screenshots ignored. |
+| Independent filename/content review | No tracked or historical `.env`, SQLite/DB dump, production log, backup/export or private screenshot discovered in inspected paths. Only logo PNGs tracked. Ignored local files do exist: `backend/miwho.db` has zero rows; `frontend/.e2e.db` has six games/22 players, with all 56 distinct profile values and eight distinct names matching the committed synthetic E2E sources/fixture. Local screenshots follow those test scenarios; their entire visual contents were not individually certified. Keep these DBs/screenshots ignored. |
 | Email-like text in HEAD | Matches limited to nine validation/security test files; inspected as test literals rather than collected user contacts. Values intentionally not repeated here. |
 | Git authorship | All **138 reachable commits**, including authors, committers and coauthor trailers, checked in §28. There are five potentially private human email strings, one generic GitHub committer address and one generic AI-tool address. All 138 commits have a potentially private human author address; this is an intentional-disclosure review, not a credential leak. Exact SHAs and masked identity mapping are below. |
 | Fixtures/reports | Code-generated or visibly synthetic classroom examples; no evidenced real participant export. Author confirmation remains needed for ambiguous hand-authored examples. |
@@ -874,7 +874,7 @@ Professional review is most valuable for: uncertain coauthor/employer/logo right
 | 2 | Do I currently need a Privacy Policy? | **LIKELY REQUIRED for the live demo; not solely for source publication — MEDIUM.** An accurate collection notice is the legal focus; operator/personal-use exception remains unconfirmed. |
 | 3 | Do I currently need Terms of Use? | **OPTIONAL for the controlled demo; STRONGLY RECOMMENDED before promotion — MEDIUM.** No universal standalone-Terms mandate identified for this setup. |
 | 4 | Do I currently need an Accessibility Statement? | **LEGAL REVIEW REQUIRED / conditional — LOW until operator and exemption facts are confirmed.** Required if covered/non-exempt; truthful statement/contact recommended otherwise. |
-| 5 | Does MiZeMi need a cookie banner? | **No current technical basis — HIGH for inspected app.** Only functional session/language storage found; provider changes and future tracking require reassessment. |
+| 5 | Does MiWho need a cookie banner? | **No current technical basis — HIGH for inspected app.** Only functional session/language storage found; provider changes and future tracking require reassessment. |
 | 6 | Registration or notification? | **Does not currently appear required — MEDIUM.** Assumes private operator, non-brokerage purpose and small participant population; public-body operation or scale could change it. |
 | 7 | Are knowledge sources safe to redistribute? | **Identified imported sources: yes, with existing conditions — HIGH on terms, MEDIUM on complete provenance.** CC0 and CC BY 4.0, not MusicBrainz supplementary data or unclear government CSV. Local contributor authority still needs confirmation. |
 | 8 | Is LICENSE recommended; which approach? | **Keep no general software LICENSE for the now-confirmed source-visible preference — HIGH.** README explains default copyright and platform rights; data/dependency licenses retain their separate scope. No MIT/Apache grant added. |
@@ -1066,7 +1066,7 @@ No non-owner commit introduced the logo PNG. No vendored third-party code tree, 
 
 | Evidence | Result |
 |---|---|
-| Identical paths | `logo/image.png`, `frontend/src/assets/mizemi-logo.png`, `docs/assets/mizemi-logo.png` |
+| Identical paths | `logo/image.png`, `frontend/src/assets/miwho-logo.png`, `docs/assets/miwho-logo.png` |
 | Git blob | `bcd06e5fb5a959dda40a2c322fb27a6c594bd2d4` |
 | File SHA-256 | `ef1e8f1a5a4eb3528eb702798b58ea9ee65096c36a09b0e045eb63c08fe45341` |
 | Format | 1,426,677-byte, 1254 × 1254 PNG; one 23,617-byte `caBX` Content Credentials chunk |
@@ -1284,7 +1284,7 @@ No required source attribution was missing, so the existing notices were preserv
 | Commit-message scan | All 138 bodies checked with scanner patterns; 0 credential findings. Human metadata separately inventoried above. |
 | Independent full-history patterns and file types | Broader credential-assignment/URL/JWT/Slack/private-key patterns over all 564 blobs. Seven candidate blob versions, all fixture PostgreSQL URLs in validation/security tests, with placeholder passwords. No real credential identified. |
 | Every historical path | 253 unique paths; only `.env.example` files and the three identical logo PNG paths matched sensitive/binary-artifact categories. No committed/history DB, dump, backup, private log, screenshot export, archive, font or personal document discovered. |
-| Original ignored database contents, read-only | backend/mizemi.db: all seven tables empty. frontend/.e2e.db: six games/22 players/94 questions/360 answers/174 profile fields; all 8 distinct names and 56 distinct profile values match current committed synthetic E2E sources. These DBs remain ignored, not publication content. |
+| Original ignored database contents, read-only | backend/miwho.db: all seven tables empty. frontend/.e2e.db: six games/22 players/94 questions/360 answers/174 profile fields; all 8 distinct names and 56 distinct profile values match current committed synthetic E2E sources. These DBs remain ignored, not publication content. |
 | Ignored local screenshots/logs/cache | Synthetic E2E screenshots, error-context.md, generated dist and local OS/test cache files present and excluded by .gitignore. No nonignored personal file besides the intended audit report; images were not individually recertified. Do not include ignored artifacts in a manual source archive. |
 | Copyrighted entity prose/media | Prior schema/source review confirmed only facts/names/IDs/classifications; no new source changes since that audit. Unique historical PNG is the logo; no lyrics/plots/biographies/posters/photo collection found. Contributor and logo-input permission remain the specific unresolved provenance items, not an identified infringing dataset. |
 | GitHub read-only issue/PR/release API | 52 issue/PR entries; 0 issue comments; 0 PR review comments; 0 releases; no detected credentials, email-like text or attachment references in the inspected bodies. |
@@ -1309,7 +1309,7 @@ PUBLIC GITHUB LEGAL READINESS: BLOCKED
 
 PUBLIC SERVICE LEGAL READINESS: NOT YET READY
 
-MIZEMI PUBLICATION READINESS CHECK COMPLETE
+MIWHO PUBLICATION READINESS CHECK COMPLETE
 
 
 ## 29. Authorized implementation — 18 September 2026
@@ -1356,7 +1356,7 @@ The immediate owner next action is to provide an authorized private contact meth
 
 ## 30. Owner contact decisions implemented — 19 September 2026
 
-Public operator identification: **yairrrr**. Owner-approved initial contact: [MiZeMi GitHub Issues](https://github.com/yairrrr/MiZeMi/issues), for privacy/access/correction/deletion and accessibility messages. The shared English/Hebrew contact block appears on Privacy, Terms and Accessibility; a shorter warning is in the collection notice. Placeholder operator/contact text is removed from those pages. No email, phone, home address or other private contact information is published or claimed.
+Public operator identification: **yairrrr**. Owner-approved initial contact: [MiWho GitHub Issues](https://github.com/yairrrr/MiWho/issues), for privacy/access/correction/deletion and accessibility messages. The shared English/Hebrew contact block appears on Privacy, Terms and Accessibility; a shorter warning is in the collection notice. Placeholder operator/contact text is removed from those pages. No email, phone, home address or other private contact information is published or claimed.
 
 Users are told to post only an initial non-sensitive message, with the exact suggested wording “I would like to contact the operator about a privacy request.” / “ברצוני ליצור קשר עם המפעיל בנוגע לבקשת פרטיות.” They must not publish request details, raw profiles, room/player identifiers, credentials, identity documents or identifying screenshots. Any necessary confidential details or identity verification must wait for a separately agreed private channel. The page explicitly says it does not provide that channel. Full verbatim wording is in `LEGAL_IMPLEMENTATION_REPORT.md` §16.
 

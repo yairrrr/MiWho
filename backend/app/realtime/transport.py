@@ -1,7 +1,7 @@
 """Shared WebSocket transport helpers (MASTER_SPEC.md §14.1).
 
 Credentials travel in the ``Sec-WebSocket-Protocol`` header as a two-item
-subprotocol list — ``["mizemi.player", <token>]`` or ``["mizemi.host",
+subprotocol list — ``["miwho.player", <token>]`` or ``["miwho.host",
 <token>]`` — rather than in the URL, so they never appear in server or proxy
 access logs. The server accepts by echoing only the role protocol.
 """
@@ -18,10 +18,13 @@ if TYPE_CHECKING:  # pragma: no cover
     from app.realtime.connections import ConnectionHandle
     from app.realtime.hub import GameHub
 
-PLAYER_PROTOCOL = "mizemi.player"
-HOST_PROTOCOL = "mizemi.host"
+PLAYER_PROTOCOL = "miwho.player"
+HOST_PROTOCOL = "miwho.host"
+# Names from before the rename. A page loaded before a deploy still offers
+# them, so they are accepted (and echoed back) until those pages are gone.
+LEGACY_PROTOCOLS = {PLAYER_PROTOCOL: "mizemi.player", HOST_PROTOCOL: "mizemi.host"}
 
-# Internal close codes for connections that never become MiZeMi sessions.
+# Internal close codes for connections that never become MiWho sessions.
 # They are implementation values, not protocol guarantees: the contract is
 # only "closed without an envelope" (§14.1).
 UNRESOLVED_CLOSE_CODE = 4404
@@ -42,12 +45,21 @@ def origin_allowed(websocket: WebSocket) -> bool:
     return "*" in allowed or origin in allowed
 
 
+def offered_protocol(websocket: WebSocket, protocol: str) -> str | None:
+    """``protocol`` or its pre-rename name, whichever the client offered."""
+    offered = websocket.scope.get("subprotocols") or []
+    for name in (protocol, LEGACY_PROTOCOLS.get(protocol)):
+        if name in offered:
+            return name
+    return None
+
+
 def requested_token(websocket: WebSocket, protocol: str) -> str | None:
     """The bearer token offered alongside ``protocol``, if exactly one."""
-    offered = list(websocket.scope.get("subprotocols") or [])
-    if protocol not in offered:
+    name = offered_protocol(websocket, protocol)
+    if name is None:
         return None
-    others = [item for item in offered if item != protocol]
+    others = [item for item in websocket.scope.get("subprotocols") or [] if item != name]
     return others[0] if len(others) == 1 else None
 
 

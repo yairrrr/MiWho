@@ -1,4 +1,4 @@
-# MiZeMi knowledge resolution
+# MiWho knowledge resolution
 
 Measured on 2026-09-19 against the unchanged local catalog of **33,831 entities**. Baseline: commit `8fbd0dd`. This change adds local deterministic matching and improves final-question selection; it changes no reference facts, dependencies, public payloads, scoring, persistence, deployment settings, or frontend behavior.
 
@@ -217,8 +217,8 @@ Coverage includes all matching stages/domains, Hebrew/English aliases, normaliza
 Reproduce current evaluation without overwriting the recorded evidence:
 
 ```sh
-.venv/bin/python scripts/evaluate_knowledge_resolution.py --label current --output /tmp/mizemi-resolution-current.json --memory
-.venv/bin/python scripts/benchmark_resolution_distinct.py --output /tmp/mizemi-resolution-distinct.json
+.venv/bin/python scripts/evaluate_knowledge_resolution.py --label current --output /tmp/miwho-resolution-current.json --memory
+.venv/bin/python scripts/benchmark_resolution_distinct.py --output /tmp/miwho-resolution-distinct.json
 .venv/bin/python -m pytest backend/tests/unit/test_knowledge_resolution.py -q
 .venv/bin/python scripts/check_secrets.py
 git diff --check
@@ -229,7 +229,7 @@ Reproduce baseline against the same current fixture/script:
 ```sh
 baseline_dir=$(mktemp -d)
 git archive 8fbd0dd backend | tar -x -C "$baseline_dir"
-.venv/bin/python scripts/evaluate_knowledge_resolution.py --backend "$baseline_dir/backend" --label before-8fbd0dd --output /tmp/mizemi-resolution-baseline.json --memory
+.venv/bin/python scripts/evaluate_knowledge_resolution.py --backend "$baseline_dir/backend" --label before-8fbd0dd --output /tmp/miwho-resolution-baseline.json --memory
 ```
 
 No API keys, account setup, dataset download, or runtime internet access is required.

@@ -9,5 +9,5 @@ export function buildHostWebSocketUrl(webSocketBaseUrl: string, roomCode: string
   return url.toString()
 }
 
-export const HOST_PROTOCOL = 'mizemi.host'
-export const PLAYER_PROTOCOL = 'mizemi.player'
+export const HOST_PROTOCOL = 'miwho.host'
+export const PLAYER_PROTOCOL = 'miwho.player'

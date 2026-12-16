@@ -25,7 +25,7 @@ def test_ai_mode_rejected_when_server_has_no_key():
         # The message must not reveal the environment variable name or hint
         # at how to turn AI on — it just says the feature is unavailable.
         assert "sk-ant" not in payload["error"]["message"]
-        assert "MIZEMI_" not in payload["error"]["message"]
+        assert "MIWHO_" not in payload["error"]["message"]
 
 
 def test_algorithmic_mode_still_works_by_default():

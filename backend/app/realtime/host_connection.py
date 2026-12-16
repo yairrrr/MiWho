@@ -1,7 +1,7 @@
 """Host WebSocket endpoint (MASTER_SPEC.md §8, §14.1).
 
 ``/ws/rooms/{room_code}/host`` with the host token offered as the
-subprotocol pair ``["mizemi.host", <token>]``. The host is not a Player
+subprotocol pair ``["miwho.host", <token>]``. The host is not a Player
 (§9.1): it controls the game (``game.start``, ``game.next``,
 ``player.remove``) and receives every room event, but never answers.
 """
@@ -14,6 +14,7 @@ from app.realtime.transport import (
     FORBIDDEN_ORIGIN_CLOSE_CODE,
     HOST_PROTOCOL,
     UNRESOLVED_CLOSE_CODE,
+    offered_protocol,
     origin_allowed,
     receive_loop,
     requested_token,
@@ -40,7 +41,7 @@ async def host_websocket(websocket: WebSocket, room_code: str) -> None:
 
     handle = None
     try:
-        await websocket.accept(subprotocol=HOST_PROTOCOL)
+        await websocket.accept(subprotocol=offered_protocol(websocket, HOST_PROTOCOL))
         handle = ConnectionHandle(websocket, role="host")
         hub.connect(room, handle)
         await receive_loop(websocket, hub, room, handle)

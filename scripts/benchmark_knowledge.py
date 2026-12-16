@@ -62,7 +62,7 @@ def main():
     for room in range(25): generate(room)
     rooms_ms=(perf_counter()-start)*1000
     code='import json,resource,sys; from time import perf_counter; t=perf_counter(); import app.main; print(json.dumps({"ms":(perf_counter()-t)*1000,"rss":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if sys.platform=="darwin" else 1024)}))'
-    env={**os.environ,'PYTHONPATH':str(ROOT/'backend'),'MIZEMI_DATABASE_URL':'sqlite://','MIZEMI_ENV':'test'}
+    env={**os.environ,'PYTHONPATH':str(ROOT/'backend'),'MIWHO_DATABASE_URL':'sqlite://','MIWHO_ENV':'test'}
     cold=[json.loads(subprocess.check_output([sys.executable,'-c',code],cwd=ROOT,env=env,text=True).strip()) for _ in range(5)]
     all_bytes=b''.join(raw.values())
     data={

@@ -1,7 +1,7 @@
 """SQLAlchemy engine and session-factory construction (MASTER_SPEC.md §15, §16).
 
 Infrastructure layer. The engine URL comes from the typed settings object
-(``MIZEMI_DATABASE_URL``, §16) — this module never reads the environment
+(``MIWHO_DATABASE_URL``, §16) — this module never reads the environment
 itself. Nothing is connected at import time: ``get_engine`` /
 ``get_session_factory`` build their objects lazily and cache them, mirroring
 the settings module's ``get_settings`` pattern (clear the cache in tests via

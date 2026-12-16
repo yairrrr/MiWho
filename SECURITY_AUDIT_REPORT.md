@@ -1,4 +1,4 @@
-# MiZeMi final security and reliability audit
+# MiWho final security and reliability audit
 
 Date: 2026-09-14. Scope: committed `origin/main`, isolated security branch, local regressions, reachable history, read-only examination of the original worktree, and low-volume production checks. No push, merge, deployment, history rewrite, repository visibility change, Render configuration change or direct Neon operation was performed.
 
@@ -15,7 +15,7 @@ The production verdict remains blocked because the release-blocking lifecycle fi
 ## 2. Audited branch and SHA
 
 - Branch: `codex/security-audit`.
-- Worktree: `/private/tmp/mizemi-security-audit`.
+- Worktree: `/private/tmp/miwho-security-audit`.
 - Baseline, fetched from origin: `95b92cbcf398cab340882627c1c7da0a01f99bbf`.
 - Audited implementation/CI SHA: `0eeec2f1595018da431e4a5b2b826bda6db82be6`.
 - This report is a subsequent documentation commit; use the branch's final HEAD when pushing.
@@ -39,7 +39,7 @@ The warnings are Starlette's deprecated `httpx` TestClient support and AnyIO's B
 
 ## 4. GitHub Actions segfault root cause
 
-[Failed run 34784683337](https://github.com/yairrrr/MiZeMi/actions/runs/34784683337) failed at `Backend including PostgreSQL` with exit 139. Runner: Ubuntu 24.04, image `ubuntu24/20260907.300`, CPython 3.14.7, SQLAlchemy 2.0.51, psycopg/psycopg-binary 3.3.5, greenlet 3.5.5, PostgreSQL service 17.11.
+[Failed run 34784683337](https://github.com/yairrrr/MiWho/actions/runs/34784683337) failed at `Backend including PostgreSQL` with exit 139. Runner: Ubuntu 24.04, image `ubuntu24/20260907.300`, CPython 3.14.7, SQLAlchemy 2.0.51, psycopg/psycopg-binary 3.3.5, greenlet 3.5.5, PostgreSQL service 17.11.
 
 The fatal trace identifies **SQLite**, despite the job's PostgreSQL name:
 
@@ -52,7 +52,7 @@ The lifespan cancelled the maintenance coroutine and immediately disposed its en
 
 Deterministic local instrumentation reproduced premature disposal for successful and failing retention workers: **2 failed before the fix, 2 passed after**. It records operation ordering without deliberately crashing the host. Exact native exit 139 was **not reproduced on macOS**; the GitHub trace plus deterministic ordering regression establish the defective lifecycle mechanism.
 
-The same failing commit had a successful sibling run, and [baseline main run 34880284751](https://github.com/yairrrr/MiZeMi/actions/runs/34880284751) succeeded on Python 3.14. There is no evidence supporting a blanket Python downgrade or blaming loaded native modules merely for being present. Psycopg [documents Python 3.14 support](https://www.psycopg.org/psycopg3/docs/basic/install.html). Python, psycopg, SQLAlchemy and Render runtime pins remain unchanged.
+The same failing commit had a successful sibling run, and [baseline main run 34880284751](https://github.com/yairrrr/MiWho/actions/runs/34880284751) succeeded on Python 3.14. There is no evidence supporting a blanket Python downgrade or blaming loaded native modules merely for being present. Psycopg [documents Python 3.14 support](https://www.psycopg.org/psycopg3/docs/basic/install.html). Python, psycopg, SQLAlchemy and Render runtime pins remain unchanged.
 
 ## 5. CI remediation
 
@@ -95,7 +95,7 @@ Gitleaks independently scanned all reachable history with `--log-opts=--all --re
 
 **SAFE TO MAKE REPOSITORY PUBLIC** for the audited content and reachable history. Do not change visibility as part of this task.
 
-Environment examples contain placeholders; database/build/browser artifacts are ignored. The original `backend/mizemi.db` has zero game/player/profile/answer rows. Its ignored `frontend/.e2e.db` has three games and eleven players: every display name and profile value matches committed synthetic E2E fixtures. Neither file was changed. No sensitive local participant database was identified. Publish through Git, not by uploading a whole working-directory archive. Preserve knowledge attribution notices and UI credits. The application has no general open-source license grant; selecting a software license is an owner decision, separate from the verified knowledge-data redistribution terms.
+Environment examples contain placeholders; database/build/browser artifacts are ignored. The original `backend/miwho.db` has zero game/player/profile/answer rows. Its ignored `frontend/.e2e.db` has three games and eleven players: every display name and profile value matches committed synthetic E2E fixtures. Neither file was changed. No sensitive local participant database was identified. Publish through Git, not by uploading a whole working-directory archive. Preserve knowledge attribution notices and UI credits. The application has no general open-source license grant; selecting a software license is an owner decision, separate from the verified knowledge-data redistribution terms.
 
 ## 10. Frontend secret exposure
 
@@ -237,7 +237,7 @@ Both baseline and final real-TCP smoke runs completed 1 host + 20 players, 21 si
 
 ## 39. Full regression — exact matrix
 
-Commands below run from the audit worktree unless noted. PostgreSQL commands used `MIZEMI_TEST_POSTGRES_URL=postgresql://postgres@127.0.0.1:55439/mizemi_test`, a disposable passwordless loopback test instance. CI uses its own service on localhost:5432. The pytest command is unchanged apart from that environment value. Results marked as part of the full suite were actually executed within it.
+Commands below run from the audit worktree unless noted. PostgreSQL commands used `MIWHO_TEST_POSTGRES_URL=postgresql://postgres@127.0.0.1:55439/miwho_test`, a disposable passwordless loopback test instance. CI uses its own service on localhost:5432. The pytest command is unchanged apart from that environment value. Results marked as part of the full suite were actually executed within it.
 
 | CHECK | COMMAND / METHOD | RESULT |
 |---|---|---|
@@ -309,10 +309,10 @@ MVP limitations, explicitly retained: one process/in-memory rooms, cold starts, 
 
 ## 43. Exact next actions
 
-1. Review the isolated security branch and this report. Keep the other agent's uncommitted Question Engine work separate. From `/private/tmp/mizemi-security-audit`, inspect `git log --oneline origin/main..HEAD` and the final HEAD reported by the audit.
+1. Review the isolated security branch and this report. Keep the other agent's uncommitted Question Engine work separate. From `/private/tmp/miwho-security-audit`, inspect `git log --oneline origin/main..HEAD` and the final HEAD reported by the audit.
 2. **The user**, when ready, runs `git push -u origin codex/security-audit`. This audit did not push. That pushes the final report HEAD and both implementation commits.
 3. Verify **Verify classroom game** on that exact SHA. Require backend with PostgreSQL, five shutdown-regression runs, frontend tests/build, browser E2E, classroom smoke and secrets/dependency scans to pass. Do not merge on the strength of local pytest alone. If CI fails, preserve its logs and investigate; do not retry until green as a substitute for diagnosis.
 4. Re-run the complete matrix after integrating any parallel Question Engine changes. Resolve only finished, reviewed overlaps in an explicitly authorized integration/release task.
 5. Separately authorize release/Render changes. Apply and verify the existing frontend CSP/frame/referrer policy, assess API HSTS/Permissions-Policy and confirm proxy trust and Neon TLS settings privately. Deploy only with that later authorization; then repeat the production matrix and confirm the deployed SHA before lifting the production block.
 
-MIZEMI SECURITY AUDIT COMPLETE
+MIWHO SECURITY AUDIT COMPLETE

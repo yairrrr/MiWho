@@ -1,7 +1,7 @@
 """Player WebSocket endpoint (MASTER_SPEC.md §14.1).
 
 ``/ws/rooms/{room_code}?player_id=...`` with the player token offered as the
-subprotocol pair ``["mizemi.player", <token>]``. The room, the player and
+subprotocol pair ``["miwho.player", <token>]``. The room, the player and
 the token are all verified before the socket is accepted; any failure closes
 the connection without a realtime envelope (§14.1). Everything after that is
 delegated to the ``GameHub``.
@@ -19,6 +19,7 @@ from app.realtime.transport import (
     FORBIDDEN_ORIGIN_CLOSE_CODE,
     PLAYER_PROTOCOL,
     UNRESOLVED_CLOSE_CODE,
+    offered_protocol,
     origin_allowed,
     receive_loop,
     requested_token,
@@ -50,7 +51,7 @@ async def player_websocket(websocket: WebSocket, room_code: str, player_id: str)
 
     handle = None
     try:
-        await websocket.accept(subprotocol=PLAYER_PROTOCOL)
+        await websocket.accept(subprotocol=offered_protocol(websocket, PLAYER_PROTOCOL))
         handle = ConnectionHandle(websocket, role="player", player_id=player_id)
         hub.connect(room, handle)
         await receive_loop(websocket, hub, room, handle)

@@ -24,7 +24,7 @@ def test_simultaneous_upgrades_cannot_bypass_socket_cap(role):
             def __init__(self):
                 self.app = app
                 self.headers = {}
-                self.scope = {'subprotocols': ['mizemi.' + role, token]}
+                self.scope = {'subprotocols': ['miwho.' + role, token]}
                 self.closed = None
             async def accept(self, **kwargs):
                 await accepting.wait()
@@ -70,7 +70,7 @@ def test_failed_handshake_releases_reserved_slot(role):
         def __init__(self):
             self.app = app
             self.headers = {}
-            self.scope = {'subprotocols': ['mizemi.' + role, token]}
+            self.scope = {'subprotocols': ['miwho.' + role, token]}
         async def accept(self, **kwargs):
             raise RuntimeError('synthetic failed upgrade')
     async def check():

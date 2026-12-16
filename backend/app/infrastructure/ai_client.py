@@ -3,7 +3,7 @@
 Infrastructure layer. The one place in the codebase that holds the
 Anthropic API key and talks to the hosted model. The domain never imports
 this module directly; the composition root wires an instance into the
-question-generation workstream when ``MIZEMI_AI_ENABLED`` is true.
+question-generation workstream when ``MIWHO_AI_ENABLED`` is true.
 
 Hard rules — these keep the API key from leaking:
 
@@ -26,7 +26,7 @@ import time
 from collections import deque
 from dataclasses import dataclass
 
-logger = logging.getLogger("mizemi.ai")
+logger = logging.getLogger("miwho.ai")
 
 
 class AIClientUnavailable(RuntimeError):
@@ -69,7 +69,7 @@ class _ThrottleWindow:
 
 
 class AnthropicClient:
-    """Thin wrapper around the official SDK. Nothing MiZeMi-specific lives here.
+    """Thin wrapper around the official SDK. Nothing MiWho-specific lives here.
 
     The actual question-generation prompt and parsing live in the question
     engine (``domain/questions/ai_generator.py``). This class owns only the
@@ -87,7 +87,7 @@ class AnthropicClient:
     ) -> None:
         if not api_key or not api_key.startswith("sk-ant-"):
             raise AIClientUnavailable(
-                "Anthropic API key is missing or malformed. Set MIZEMI_ANTHROPIC_API_KEY."
+                "Anthropic API key is missing or malformed. Set MIWHO_ANTHROPIC_API_KEY."
             )
         self._model = model
         self._timeout_seconds = timeout_seconds

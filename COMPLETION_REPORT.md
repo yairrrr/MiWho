@@ -1,10 +1,10 @@
-# MiZeMi recovery and completion report
+# MiWho recovery and completion report
 
 Verified locally on 2026-09-11. Repository-side implementation is complete. No account, external service or deployment was created; no commits were pushed.
 
 ## 1. Recovery status
 
-The recovery audit started at `6f70f6c` on `feature/complete-mizemi-product`. The index was empty. There were 15 modified tracked files and 17 untracked frontend files. Nothing was reset, discarded or checked out over existing work.
+The recovery audit started at `6f70f6c` on `feature/complete-miwho-product`. The index was empty. There were 15 modified tracked files and 17 untracked frontend files. Nothing was reset, discarded or checked out over existing work.
 
 The handoff was mostly accurate. Domain, application and realtime phases were committed. Contrary to the approximate interruption point, the backend `question.ended` text/options patch, `AnswerSubmissionSchema` docstring correction, and `ProfileForm.test.tsx` mock typing fix were **already on disk**. Frontend typechecking therefore passed immediately. Baseline tests: 591 backend passed; frontend 77 passed / 4 failed.
 
@@ -46,8 +46,8 @@ Commands run from repository root unless noted:
 
 | Command | Final result |
 |---|---|
-| `MIZEMI_TEST_POSTGRES_URL=postgresql://mizemi_test@127.0.0.1:55432/postgres .venv/bin/python -m pytest backend/tests -q` | **619 passed**, 1 test-library deprecation warning |
-| Same suite using `/private/tmp/mizemi-runtime-check/bin/python` (fresh Python 3.14.7 environment) | **619 passed**, 2 test-library deprecation warnings |
+| `MIWHO_TEST_POSTGRES_URL=postgresql://miwho_test@127.0.0.1:55432/postgres .venv/bin/python -m pytest backend/tests -q` | **619 passed**, 1 test-library deprecation warning |
+| Same suite using `/private/tmp/miwho-runtime-check/bin/python` (fresh Python 3.14.7 environment) | **619 passed**, 2 test-library deprecation warnings |
 | `.venv/bin/python -m pytest backend/tests -q` without PostgreSQL variable | **618 passed, 1 explicit PostgreSQL skip** |
 | `npm ci` (frontend) | Clean locked install succeeded; 0 npm audit findings |
 | `npm run type-check` (frontend) | Passed, including E2E/config TypeScript |
@@ -103,7 +103,7 @@ Blueprint syntax and required configuration were locally inspected; build/instal
 
 ## 11. Git report
 
-Branch: `feature/complete-mizemi-product`. Starting HEAD: `6f70f6c`.
+Branch: `feature/complete-miwho-product`. Starting HEAD: `6f70f6c`.
 
 Completion commits preceding this report:
 

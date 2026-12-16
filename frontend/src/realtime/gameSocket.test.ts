@@ -47,7 +47,7 @@ function setup() {
   const messages: unknown[] = []
   const socket = new GameSocket({
     url: 'ws://example.test/ws/rooms/K7PW3N?player_id=p1',
-    protocols: ['mizemi.player', 'token-1'],
+    protocols: ['miwho.player', 'token-1'],
     gameId: 'game-1',
     onMessage: (message) => messages.push(message),
     onStatus: (status) => statuses.push(status),
@@ -73,7 +73,7 @@ describe('GameSocket', () => {
     socket.connect()
     latest().open()
 
-    expect(latest().protocols).toEqual(['mizemi.player', 'token-1'])
+    expect(latest().protocols).toEqual(['miwho.player', 'token-1'])
     expect(statuses).toEqual(['connecting', 'open'])
   })
 

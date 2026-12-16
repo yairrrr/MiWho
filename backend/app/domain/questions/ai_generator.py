@@ -48,7 +48,7 @@ from app.infrastructure.ai_client import AIGenerationError, parse_json_payload
 if TYPE_CHECKING:  # pragma: no cover
     from app.infrastructure.ai_client import AnthropicClient
 
-logger = logging.getLogger("mizemi.ai.generator")
+logger = logging.getLogger("miwho.ai.generator")
 
 _SOURCE_RULE_ID = "ai_group_insight"
 _OPTION_ALPHABET = ("a", "b", "c", "d")
@@ -74,7 +74,7 @@ _OLDEST_BAND = "50+"
 
 
 SYSTEM_PROMPT = """\
-You design questions for MiZeMi, an in-person icebreaker game. The
+You design questions for MiWho, an in-person icebreaker game. The
 group just met. Your only job: help them discover WHO THEY ARE AS A
 GROUP — shared tastes, hidden overlaps, uniqueness, the room's shape.
 
@@ -137,7 +137,7 @@ Output: strict JSON only. No prose, no markdown fences.
 
 
 VERIFY_SYSTEM_PROMPT = """\
-Review each question of a MiZeMi icebreaker quiz. You see the players'
+Review each question of a MiWho icebreaker quiz. You see the players'
 data and each question with its claimed correct option. Judge:
 
 * "correct": the claimed answer follows from the players' data alone,
@@ -675,7 +675,7 @@ class AIQuestionGenerator:
         if len(sizes) == 1:
             outcomes: list[list[_AIQuestionRecord] | Exception] = [run(0)]
         else:
-            with ThreadPoolExecutor(max_workers=len(sizes), thread_name_prefix="mizemi-ai-batch") as pool:
+            with ThreadPoolExecutor(max_workers=len(sizes), thread_name_prefix="miwho-ai-batch") as pool:
                 futures = [pool.submit(run, i) for i in range(len(sizes))]
                 outcomes = []
                 for future in futures:

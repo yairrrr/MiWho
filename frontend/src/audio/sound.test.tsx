@@ -28,9 +28,9 @@ describe('sound engine', () => {
   test('remembers the mute choice on this device', () => {
     sound.setMuted(true)
     expect(sound.isMuted()).toBe(true)
-    expect(window.localStorage.getItem('mizemi.sound')).toBe('off')
+    expect(window.localStorage.getItem('miwho.sound')).toBe('off')
     sound.setMuted(false)
-    expect(window.localStorage.getItem('mizemi.sound')).toBe('on')
+    expect(window.localStorage.getItem('miwho.sound')).toBe('on')
   })
 
   test('the header toggle mutes and unmutes', async () => {

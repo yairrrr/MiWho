@@ -1,9 +1,9 @@
-# MiZeMi
+# MiWho
 
-## Visit MiZeMi
+## Visit MiWho
 
-- **Project / landing page:** [MiZeMi Project Page](https://yairrrr.github.io/MiZeMi/) — what the game is and how it works.
-- **Live application:** [Play MiZeMi](https://mizemi-frontend.onrender.com) — create a room or join your group on Render.
+- **Project / landing page:** [MiWho Project Page](https://yairrrr.github.io/MiWho/) — what the game is and how it works.
+- **Live application:** [Play MiWho](https://mizemi-frontend.onrender.com) — create a room or join your group on Render.
 
 The static project page lives in `docs/`. See [GitHub Pages setup](GITHUB_PAGES.md) for the manual publication steps. The multiplayer application continues to run on Render.
 
@@ -13,9 +13,9 @@ The offline knowledge engine understands films, songs, artists, foods, hobbies, 
 
 ## Source visibility and rights
 
-MiZeMi is a source-visible portfolio project. No general open-source software license is granted. Except for separately licensed material, copyright remains with the respective rights holders; public visibility does not grant general permission to reuse, modify or redistribute the software, including commercially. GitHub's [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) still permit viewing, forking and other uses through the platform, and applicable legal exceptions remain unaffected. Public access is not a technical restriction on copying. Request permission from the relevant rights holders for uses beyond those rights.
+MiWho is a source-visible portfolio project. No general open-source software license is granted. Except for separately licensed material, copyright remains with the respective rights holders; public visibility does not grant general permission to reuse, modify or redistribute the software, including commercially. GitHub's [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) still permit viewing, forking and other uses through the platform, and applicable legal exceptions remain unaffected. Public access is not a technical restriction on copying. Request permission from the relevant rights holders for uses beyond those rights.
 
-The reference datasets have separate permissions: Wikidata-derived data and the identified local reference adaptations use CC0; locality data contains information from GeoNames under CC BY 4.0, filtered, normalized and adapted by MiZeMi. Preserve the [data licenses and attribution](backend/app/data/knowledge/LICENSES.md) and [source manifest](backend/app/data/knowledge/manifest.json). This software notice does not restrict those data licenses or third-party dependency licenses. The MiZeMi logo and branding are separate from the reference-data dedication.
+The reference datasets have separate permissions: Wikidata-derived data and the identified local reference adaptations use CC0; locality data contains information from GeoNames under CC BY 4.0, filtered, normalized and adapted by MiWho. Preserve the [data licenses and attribution](backend/app/data/knowledge/LICENSES.md) and [source manifest](backend/app/data/knowledge/manifest.json). This software notice does not restrict those data licenses or third-party dependency licenses. The MiWho logo and branding are separate from the reference-data dedication.
 
 ## Run locally
 
@@ -60,13 +60,13 @@ Default: 20 requested questions, configurable from 1–50 when creating a room; 
 
 ## AI question mode (optional)
 
-When creating a room the host chooses **Classic** (default; offline knowledge engine) or **AI mode**. In AI mode, Claude writes the questions from the consented answers of the players who joined, so they are about *this* group. The toggle appears only if the server has AI enabled; otherwise MiZeMi behaves exactly as before.
+When creating a room the host chooses **Classic** (default; offline knowledge engine) or **AI mode**. In AI mode, Claude writes the questions from the consented answers of the players who joined, so they are about *this* group. The toggle appears only if the server has AI enabled; otherwise MiWho behaves exactly as before.
 
 Enable it locally by exporting the key in the terminal that starts the backend. Do not put it in a file you commit, in chat, or in any `VITE_` variable:
 
 ```sh
-export MIZEMI_AI_ENABLED=true
-export MIZEMI_ANTHROPIC_API_KEY=...   # your own key, typed only in your terminal
+export MIWHO_AI_ENABLED=true
+export MIWHO_ANTHROPIC_API_KEY=...   # your own key, typed only in your terminal
 cd backend && ../.venv/bin/python -m app
 ```
 
@@ -74,7 +74,7 @@ What to know:
 - Only fields a player allowed for question use are sent, without player ids and with exact age reduced to a range. The profile form and `/privacy` disclose this.
 - Each AI question passes deterministic privacy/quality filters, the shared validator and an independent verification call. This reduces wrong answers but, unlike the algorithmic engine, cannot prove them.
 - Generating 20 questions can take a few minutes. The server stays responsive and the host sees a progress message. Any AI failure falls back to Classic.
-- A per-hour game limit (`MIZEMI_AI_MAX_GAMES_PER_HOUR`) and a provider-side spend limit on a dedicated key are recommended. Full contract: [MASTER_SPEC.md §12.7](MASTER_SPEC.md).
+- A per-hour game limit (`MIWHO_AI_MAX_GAMES_PER_HOUR`) and a provider-side spend limit on a dedicated key are recommended. Full contract: [MASTER_SPEC.md §12.7](MASTER_SPEC.md).
 
 ## Verify
 
@@ -96,7 +96,7 @@ npm --prefix frontend audit --audit-level=low
 
 Playwright starts its own isolated backend and production frontend preview. It runs a 20-question English game and a 7-question Hebrew game with three mobile players, plus a 20-question Hebrew knowledge game with five mobile players. Scenarios cover a real timeout, scoring, semantic discoveries/explanations, privacy, no external requests, and reloads in multiple states. Ports 4173, 8765 and 8770 must be free. It also checks bilingual legal pages, keyboard-only game journeys, axe-core accessibility, 320px layouts, enlarged text and the local GitHub Pages presentation. The smoke test starts another disposable backend on port 8766 and uses 21 actual WebSockets.
 
-The PostgreSQL integration tests run when `MIZEMI_TEST_POSTGRES_URL` points to a disposable PostgreSQL database whose role can create schemas. They create and remove unique schemas for English and Hebrew games; do not point them at production. Without that variable, the two live PostgreSQL cases are explicitly skipped; SQL dialect tests still run.
+The PostgreSQL integration tests run when `MIWHO_TEST_POSTGRES_URL` points to a disposable PostgreSQL database whose role can create schemas. They create and remove unique schemas for English and Hebrew games; do not point them at production. Without that variable, the two live PostgreSQL cases are explicitly skipped; SQL dialect tests still run.
 
 ## Deployment
 
@@ -120,4 +120,4 @@ The game includes bilingual `/privacy`, `/terms` and `/accessibility` pages, a v
 
 The profile form checks `GET /api/v1/privacy-info` before allowing submission, so its retention/minimization statements match the backend. A matching backend release must precede offering the updated frontend. No deployment was performed as part of this implementation.
 
-**Contact:** the public operator identification is `yairrrr`. [MiZeMi GitHub Issues](https://github.com/yairrrr/MiZeMi/issues) is the owner-approved route for an initial non-sensitive privacy/access/correction/deletion or accessibility message. Do not publish personal data, game identifiers or credentials there. It requires a GitHub account and repository access; the repository was private when checked on 19 September 2026. Confidential details and identity verification need a separately agreed private channel, not public Issues. No email or other private contact detail is published. Before broader use, make initial contact accessible to intended users and establish safe private follow-up where required. There is no account-based deletion portal. The fixed question timer and assistive-technology evaluation still need attention. See [LEGAL_IMPLEMENTATION_REPORT.md](LEGAL_IMPLEMENTATION_REPORT.md) and [LEGAL_READINESS_REPORT.md](LEGAL_READINESS_REPORT.md). These pages do not certify legal or accessibility compliance.
+**Contact:** the public operator identification is `yairrrr`. [MiWho GitHub Issues](https://github.com/yairrrr/MiWho/issues) is the owner-approved route for an initial non-sensitive privacy/access/correction/deletion or accessibility message. Do not publish personal data, game identifiers or credentials there. It requires a GitHub account and repository access; the repository was private when checked on 19 September 2026. Confidential details and identity verification need a separately agreed private channel, not public Issues. No email or other private contact detail is published. Before broader use, make initial contact accessible to intended users and establish safe private follow-up where required. There is no account-based deletion portal. The fixed question timer and assistive-technology evaluation still need attention. See [LEGAL_IMPLEMENTATION_REPORT.md](LEGAL_IMPLEMENTATION_REPORT.md) and [LEGAL_READINESS_REPORT.md](LEGAL_READINESS_REPORT.md). These pages do not certify legal or accessibility compliance.

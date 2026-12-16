@@ -1,4 +1,4 @@
-# MiZeMi group intelligence — verification report
+# MiWho group intelligence — verification report
 
 Verified locally on **2026-09-14**, bundle **2026-09-14.1**. The production engine has **27 group-first rule families** over **33,831 offline reference entities**. It discovers patterns in consented participant choices. No runtime AI, reference-provider request, paid API, new dependency, deployment, push, Render change or Neon change was introduced.
 
@@ -57,7 +57,7 @@ Normalization uses Unicode NFKC, casefold, collapsed whitespace, selected punctu
 ## Sources, licenses and reproducibility
 
 - [Wikidata structured facts](https://www.wikidata.org/wiki/Wikidata:Licensing): CC0. Reviewed seeds date to 2026-09-11; the expansion was retrieved over 2026-09-13–14. Stored projections use IDs, names, genres, bounded subclass/instance/cuisine relationships and optional release/country/series/performer details. Popularity/sitelink counts and Israeli-origin selection identify useful reference coverage only; they never score preferences or infer a player’s identity.
-- [GeoNames country extract](https://download.geonames.org/export/dump/IL.zip), [format/license](https://download.geonames.org/export/dump/readme.txt): CC BY 4.0, refreshed 2026-09-13 from a 582,338-byte archive. **Contains information from GeoNames, available under CC BY 4.0; MiZeMi filtered, normalized and adapted the data.** Attribution ships in the app and [LICENSES.md](backend/app/data/knowledge/LICENSES.md).
+- [GeoNames country extract](https://download.geonames.org/export/dump/IL.zip), [format/license](https://download.geonames.org/export/dump/readme.txt): CC BY 4.0, refreshed 2026-09-13 from a 582,338-byte archive. **Contains information from GeoNames, available under CC BY 4.0; MiWho filtered, normalized and adapted the data.** Attribution ships in the app and [LICENSES.md](backend/app/data/knowledge/LICENSES.md).
 - The [official Population Authority locality package](https://data.gov.il/he/datasets/population_authority/citiesandsettelments) exposed an unspecified `other-open` license via its keyless metadata API. Its bulk CSV was not imported. [MusicBrainz](https://musicbrainz.org/doc/About/Data_License) core and supplementary/tag licenses differ; its tags were not imported. No IMDb/TMDB bulk data, copyrighted prose, lyrics, images, raw API responses, paid service or key was used.
 
 The [manifest](backend/app/data/knowledge/manifest.json) records dates, licenses, transformations, per-file hashes/row counts and cache/curation hashes. Reviewed seeds retain revisions; new WDQS projections use revision 0 with dated snapshot provenance rather than invented revisions. Source checksums establish integrity, not universal factual correctness.
@@ -130,7 +130,7 @@ The 30-player benchmark includes all eight game-relevant inputs, including artis
 
 | Exact command / check | Result |
 |---|---|
-| `MIZEMI_TEST_POSTGRES_URL=postgresql+psycopg://mizemi_test@127.0.0.1:55432/mizemi_group .venv/bin/python -m pytest backend/tests -q` | **1,071 passed**, no skips; one pre-existing Starlette/httpx deprecation warning. Includes knowledge, all historical/new engines, scoring, auth, deadlines, reconnect, persistence and PostgreSQL. |
+| `MIWHO_TEST_POSTGRES_URL=postgresql+psycopg://miwho_test@127.0.0.1:55432/miwho_group .venv/bin/python -m pytest backend/tests -q` | **1,071 passed**, no skips; one pre-existing Starlette/httpx deprecation warning. Includes knowledge, all historical/new engines, scoring, auth, deadlines, reconnect, persistence and PostgreSQL. |
 | `npm run type-check` (frontend) | Passed. |
 | `npm test` (frontend) | **299 passed**, 12 files. |
 | `npm run build` (frontend) | Passed; production Vite bundle built. |

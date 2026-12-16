@@ -16,15 +16,15 @@ def lifecycle_app(request, tmp_path):
     from sqlalchemy.schema import CreateSchema, DropSchema
     from app.infrastructure.database import create_database_engine, create_session_factory
 
-    if request.param == 'postgres' and not os.environ.get('MIZEMI_TEST_POSTGRES_URL'):
-        pytest.skip('Set MIZEMI_TEST_POSTGRES_URL for a disposable PostgreSQL database')
+    if request.param == 'postgres' and not os.environ.get('MIWHO_TEST_POSTGRES_URL'):
+        pytest.skip('Set MIWHO_TEST_POSTGRES_URL for a disposable PostgreSQL database')
     url = f'sqlite:///{tmp_path / "lifecycle.db"}' if request.param == 'sqlite-file' else 'sqlite://'
     app = create_app(Settings(database_url=url, _env_file=None))
     parent, schema = None, None
     try:
         if request.param == 'postgres':
-            parent = create_database_engine(os.environ['MIZEMI_TEST_POSTGRES_URL'])
-            schema = f'mizemi_lifecycle_{uuid4().hex}'
+            parent = create_database_engine(os.environ['MIWHO_TEST_POSTGRES_URL'])
+            schema = f'miwho_lifecycle_{uuid4().hex}'
             with parent.begin() as connection:
                 connection.execute(CreateSchema(schema))
             scoped = parent.execution_options(schema_translate_map={None: schema})
@@ -76,7 +76,7 @@ def test_shutdown_joins_live_retention_and_queued_persistence(lifecycle_app, mon
     def observed_dispose(*args, **kwargs):
         assert retained.is_set(), 'engine disposed while retention still owned a connection'
         assert order == ['committed', 'committed'], 'queued persistence was not joined'
-        assert not any(t.name.startswith('mizemi-persist') for t in threading.enumerate())
+        assert not any(t.name.startswith('miwho-persist') for t in threading.enumerate())
         with database.session_factory() as session:
             assert SqlAlchemyGameRepository(session).get(game.game_id).state == 'FINISHED'
         order.append('disposed')

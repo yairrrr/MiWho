@@ -62,7 +62,7 @@ for (const language of ['en', 'he'] as Language[]) {
       const contact = page.locator('.contact-details')
       for (const operator of OPERATORS) await expect(contact).toContainText(operator)
       const contactLink = contact.getByRole('link')
-      await expect(contactLink).toHaveAttribute('href', 'https://github.com/yairrrr/MiZeMi/issues')
+      await expect(contactLink).toHaveAttribute('href', 'https://github.com/yairrrr/MiWho/issues')
       await expect(contactLink).toHaveAttribute('rel', 'noopener noreferrer')
       await expect(contact).toContainText(language === 'he' ? 'אל תכללו את פרטי הבקשה.' : 'Do not include the request details.')
       await expect(contact).toContainText(language === 'he' ? 'עמוד זה אינו מספק ערוץ פרטי.' : 'This page does not provide a private channel.')
@@ -122,7 +122,7 @@ for (const language of ['en', 'he'] as Language[]) {
         await player.keyboard.press('Tab')
         await reflow(player)
         for (const operator of OPERATORS) await expect(player.locator('.collection-notice .contact-details')).toContainText(operator)
-        await expect(player.locator('.collection-notice .contact-details a')).toHaveAttribute('href', 'https://github.com/yairrrr/MiZeMi/issues')
+        await expect(player.locator('.collection-notice .contact-details a')).toHaveAttribute('href', 'https://github.com/yairrrr/MiWho/issues')
         if (i === 0) {
           await audit(player)
           const popupPromise = player.waitForEvent('popup')
@@ -130,7 +130,7 @@ for (const language of ['en', 'he'] as Language[]) {
           const popup = await popupPromise
           await expect(popup.getByRole('heading', { level: 1 })).toBeVisible()
           expect(await popup.evaluate(() => window.opener)).toBeNull()
-          expect(await popup.evaluate(() => sessionStorage.getItem('mizemi.session'))).toBeNull()
+          expect(await popup.evaluate(() => sessionStorage.getItem('miwho.session'))).toBeNull()
           await popup.close()
           await expect(player.locator('#profile-city')).toHaveValue('Haifa')
           await player.screenshot({ path: info.outputPath(`${language}-profile-mobile.png`), fullPage: true })
@@ -161,7 +161,7 @@ for (const language of ['en', 'he'] as Language[]) {
       await audit(players[0])
       await players[0].screenshot({ path: info.outputPath(`${language}-final-mobile.png`), fullPage: true })
       await activate(players[0], players[0].getByRole('button', { name: t('Play again'), exact: true }))
-      expect(await players[0].evaluate(() => sessionStorage.getItem('mizemi.session'))).toBeNull()
+      expect(await players[0].evaluate(() => sessionStorage.getItem('miwho.session'))).toBeNull()
     } finally { await Promise.all(contexts.map(c => c.close())) }
   })
 }

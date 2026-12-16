@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import logo from '../assets/mizemi-logo.png'
+import logo from '../assets/miwho-logo.png'
 import { useI18n } from '../i18n/I18n'
 import { ContactDetails } from './ContactDetails'
 import { legalCopy, type LegalPageName } from './content'
@@ -19,13 +19,13 @@ export function LegalPage({ page }: { page: LegalPageName }) {
   const copy = legalCopy[language][page]
   const { info, status, retry } = usePrivacyInfo()
   useEffect(() => {
-    document.title = `${copy.title} · MiZeMi`
-    return () => { document.title = 'MiZeMi' }
+    document.title = `${copy.title} · MiWho`
+    return () => { document.title = 'MiWho' }
   }, [copy.title])
   return <article className="legal-page">
     <header className="legal-hero">
-      <a className="legal-home" href="/" aria-label={t('MiZeMi home')}>
-        <img src={logo} alt="MiZeMi" width={1254} height={1254} />
+      <a className="legal-home" href="/" aria-label={t('MiWho home')}>
+        <img src={logo} alt="MiWho" width={1254} height={1254} />
       </a>
       <p className="eyebrow">{t('About your experience')}</p>
       <h1>{copy.title}</h1>
@@ -49,10 +49,10 @@ export function LegalPage({ page }: { page: LegalPageName }) {
           <li><a href="https://neon.com/privacy-policy">Neon · {t('Privacy')}</a></li>
           <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub · {t('Privacy')}</a></li>
         </ul>}
-        {section.id === 'ip' && <p><a href="https://github.com/yairrrr/MiZeMi/blob/main/backend/app/data/knowledge/LICENSES.md">{t('Reference data licenses and attribution')}</a>{' · '}<a href="/THIRD_PARTY_NOTICES.txt">{t('Third-party software notices')}</a></p>}
+        {section.id === 'ip' && <p><a href="https://github.com/yairrrr/MiWho/blob/main/backend/app/data/knowledge/LICENSES.md">{t('Reference data licenses and attribution')}</a>{' · '}<a href="/THIRD_PARTY_NOTICES.txt">{t('Third-party software notices')}</a></p>}
         {(section.id === 'requests' || section.id === 'contact' || section.id === 'report') && <ContactDetails />}
       </section>)}
     </div>
-    <a className="legal-back" href="/">{t('Back to MiZeMi')}</a>
+    <a className="legal-back" href="/">{t('Back to MiWho')}</a>
   </article>
 }

@@ -26,8 +26,8 @@ for (const language of ['en', 'he'] as const) {
       render(<App />)
       const contact = document.querySelector('.contact-details')!
       for (const operator of OPERATORS) expect(contact).toHaveTextContent(operator)
-      const link = screen.getByRole('link', { name: language === 'en' ? /MiZeMi GitHub Issues/ : /הפניות של MiZeMi/ })
-      expect(link).toHaveAttribute('href', 'https://github.com/yairrrr/MiZeMi/issues')
+      const link = screen.getByRole('link', { name: language === 'en' ? /MiWho GitHub Issues/ : /הפניות של MiWho/ })
+      expect(link).toHaveAttribute('href', 'https://github.com/yairrrr/MiWho/issues')
       expect(link).toHaveAttribute('target', '_blank')
       expect(link).toHaveAttribute('rel', 'noopener noreferrer')
       expect(contact).toHaveTextContent(language === 'en' ? 'Do not include the request details.' : 'אל תכללו את פרטי הבקשה.')
@@ -45,6 +45,6 @@ for (const language of ['en', 'he'] as const) {
     expect(document.querySelector('.contact-details')).toHaveTextContent(language === 'en'
       ? 'Personal details and identity verification require a separately agreed private channel'
       : 'מסירת פרטים אישיים ואימות זהות דורשים ערוץ פרטי שתואם בנפרד')
-    expect(screen.getByRole('link', { name: /MiZeMi/ })).toHaveAttribute('href', 'https://github.com/yairrrr/MiZeMi/issues')
+    expect(screen.getByRole('link', { name: /MiWho/ })).toHaveAttribute('href', 'https://github.com/yairrrr/MiWho/issues')
   })
 }

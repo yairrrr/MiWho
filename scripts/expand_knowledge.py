@@ -17,7 +17,7 @@ import urllib.request
 import zipfile
 
 ENDPOINT='https://query.wikidata.org/sparql'
-UA='MiZeMiReferenceBuild/2.0 (offline classroom game; https://github.com/yairrrr/MiZeMi)'
+UA='MiWhoReferenceBuild/2.0 (offline classroom game; https://github.com/yairrrr/MiWho)'
 PREFIX='''PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX wikibase: <http://wikiba.se/ontology#>

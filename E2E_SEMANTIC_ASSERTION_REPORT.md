@@ -8,7 +8,7 @@ The original checkout is `codex/github-pages-landing` at `8fbd0dd0fb242b05820199
 
 **Both “המסור” and “לזמן את הרוע” are `favorite_movie` values. Neither is an artist or song in this fixture.** The optional artist and song fields were traced separately.
 
-The initial replacement was already merged into main through PR #50, commit `31aefaa58bb44557a67d1eaa72347e4a158e8aba`. It was preserved rather than duplicated. PR #51's merge retained it. Current-main [Verify classroom game run 34937974561](https://github.com/yairrrr/MiZeMi/actions/runs/34937974561) passed backend/PostgreSQL, lifecycle, frontend, Browser game, concurrency and security/dependency stages. The older branch's [push run 34937939941](https://github.com/yairrrr/MiZeMi/actions/runs/34937939941) failed at the obsolete line 212.
+The initial replacement was already merged into main through PR #50, commit `31aefaa58bb44557a67d1eaa72347e4a158e8aba`. It was preserved rather than duplicated. PR #51's merge retained it. Current-main [Verify classroom game run 34937974561](https://github.com/yairrrr/MiWho/actions/runs/34937974561) passed backend/PostgreSQL, lifecycle, frontend, Browser game, concurrency and security/dependency stages. The older branch's [push run 34937939941](https://github.com/yairrrr/MiWho/actions/runs/34937939941) failed at the obsolete line 212.
 
 A detached checkout of `8fbd0dd` reproduced that exact failure locally **before edits**: `npm run test:e2e -- --grep knowledge-he` completed the 20-round game, then failed at line 212 (`Expected: true; Received: false`); scenario duration 9.2s. No files from the original checkout's uncommitted changes were copied.
 
@@ -271,7 +271,7 @@ Thus the test cannot pass merely because explanations or Hebrew text exist. Thes
 
 ## 7. Regression results
 
-All commands below were executed in `/private/tmp/mizemi-e2e-semantic-assertion`, except the initial reproduction in the isolated older checkout. Node 26.0.0, Python 3.14.7, Chromium through Playwright 1.63.0.
+All commands below were executed in `/private/tmp/miwho-e2e-semantic-assertion`, except the initial reproduction in the isolated older checkout. Node 26.0.0, Python 3.14.7, Chromium through Playwright 1.63.0.
 
 | Check | Command / method | Result |
 | --- | --- | --- |
@@ -310,7 +310,7 @@ Already merged fix retained: `frontend/e2e/classroom.spec.ts`, the shared fixtur
 
 ## 10. Git status and safety
 
-Dedicated branch/worktree: `codex/e2e-semantic-assertion` at `/private/tmp/mizemi-e2e-semantic-assertion`. Only the three listed files are changed; exact paths are staged. After committing this report, the dedicated worktree is clean.
+Dedicated branch/worktree: `codex/e2e-semantic-assertion` at `/private/tmp/miwho-e2e-semantic-assertion`. Only the three listed files are changed; exact paths are staged. After committing this report, the dedicated worktree is clean.
 
 The original checkout remains `codex/github-pages-landing` at `8fbd0dd`, with only its pre-existing `frontend/package-lock.json` modification. Its SHA-256 remains `5ce92a07171ded0100886b0ef3ffaacc27f51eefa6f55cea9850c8fa9e82411f`. It was not restored, edited, staged or committed. That older checkout still has the obsolete assertions; the dedicated branch includes main's merged fix and the additional verification above.
 

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { LegalFooter } from '../legal/LegalFooter'
 import { LegalPage, legalPageFromPath } from '../legal/LegalPage'
 import { KnowledgeCredits } from './KnowledgeCredits'
-import logo from '../assets/mizemi-logo.png'
+import logo from '../assets/miwho-logo.png'
 import { I18nProvider, LanguageSelector, useI18n } from '../i18n/I18n'
 import { SoundToggle } from '../audio/SoundToggle'
 import { BoltIcon, ShieldIcon, UsersIcon } from './Icons'
@@ -55,7 +55,7 @@ function AppContent() {
   if (session?.role === 'host') {
     return (
       <AppShell inGame>
-        <h1 className="sr-only">MiZeMi · {t('Host screen')}</h1>
+        <h1 className="sr-only">MiWho · {t('Host screen')}</h1>
         <HostGame session={session} onLeave={leave} />
         <KnowledgeCredits />
       </AppShell>
@@ -64,7 +64,7 @@ function AppContent() {
   if (session?.role === 'player') {
     return (
       <AppShell inGame>
-        <h1 className="sr-only">MiZeMi · {t('Player screen')}</h1>
+        <h1 className="sr-only">MiWho · {t('Player screen')}</h1>
         <PlayerGame session={session} onLeave={leave} />
         <KnowledgeCredits />
       </AppShell>
@@ -74,7 +74,7 @@ function AppContent() {
   return (
     <AppShell>
       <header className="welcome-copy">
-        <h1 id="app-title" className="brand-heading"><img className="brand-logo" src={logo} width={1254} height={1254} alt="MiZeMi" /></h1>
+        <h1 id="app-title" className="brand-heading"><img className="brand-logo" src={logo} width={1254} height={1254} alt="MiWho" /></h1>
         <p>{t('Turn the stories you share into a game everyone will remember.')}</p>
       </header>
 

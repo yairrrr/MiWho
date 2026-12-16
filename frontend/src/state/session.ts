@@ -2,6 +2,8 @@
 // sessionStorage is per tab, so several players can test from one browser,
 // and a page refresh reconnects to the same room instead of losing the seat.
 
+import { adoptLegacyKey } from './legacyStorage'
+
 export type HostSession = {
   role: 'host'
   room_code: string
@@ -20,7 +22,7 @@ export type PlayerSession = {
 
 export type Session = HostSession | PlayerSession
 
-const STORAGE_KEY = 'mizemi.session'
+const STORAGE_KEY = 'miwho.session'
 
 function storage(): Storage | null {
   try {
@@ -57,7 +59,9 @@ function isSession(value: unknown): value is Session {
 
 export function loadSession(): Session | null {
   try {
-    const raw = storage()?.getItem(STORAGE_KEY)
+    const store = storage()
+    if (store) adoptLegacyKey(store, 'mizemi.session', STORAGE_KEY)
+    const raw = store?.getItem(STORAGE_KEY)
     if (!raw) {
       return null
     }

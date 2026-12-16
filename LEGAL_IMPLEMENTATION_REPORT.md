@@ -1,8 +1,8 @@
-# MiZeMi legal, privacy and accessibility implementation
+# MiWho legal, privacy and accessibility implementation
 
 Date: **18 September 2026**. This records implemented behavior and engineering verification, not a legal opinion, certification or guarantee of compliance. **Implemented locally; not deployed.** No push, merge, repository-visibility change, Render settings change or direct Neon operation was performed.
 
-Branch: `codex/legal-readiness-implementation`, worktree `/private/tmp/mizemi-legal-implementation`.
+Branch: `codex/legal-readiness-implementation`, worktree `/private/tmp/miwho-legal-implementation`.
 Base: `eca8bdca8ec2444e0ed38a7a05d04093290a82cc` (fetched `origin/main`).
 Implementation commits:
 
@@ -44,8 +44,8 @@ The code does not offer retrospective profile/flag editing. That limitation is d
 | Finished game expiry | Existing default **7 days from last save**; delete at most 100 expired FINISHED game trees per transaction |
 | Maintenance | Startup and every 300 seconds while running; service sleep/failure/backlog can delay deletion. Graceful shutdown joins maintenance and persistence workers before disposal |
 | Disconnected rooms | Existing 120-minute idle default, checked during maintenance, only with no sockets. Connected result rooms can retain generated content until closure/restart |
-| Browser session | `sessionStorage['mizemi.session']` retains seat identifiers, display name and private credential; Leave/Play again/Back to start clears it. Browser session restoration can extend its lifetime |
-| Language | `localStorage['mizemi.language']` until changed/cleared |
+| Browser session | `sessionStorage['miwho.session']` retains seat identifiers, display name and private credential; Leave/Play again/Back to start clears it. Browser session restoration can extend its lifetime |
+| Language | `localStorage['miwho.language']` until changed/cleared |
 | Provider logs/backups | Retention not verified; the policy does not promise live-row deletion instantly erases all backups |
 
 No retention period was invented or shortened silently. No database migration drops a table. Legacy profile decoding remains for compatibility/cleanup only. ORM joins/filters and bounded deletes use SQLAlchemy expressions; rollback tests verify no half-deletion. New PostgreSQL tests also verify legacy cleanup leaves the retention timestamp unchanged.
@@ -54,7 +54,7 @@ The knowledge E2E oracle previously reconstructed its input from saved profiles.
 
 ## 5. Privacy request mechanism — updated 19 September 2026
 
-The owner approved public operator identification **yairrrr, gavrielalafi-boop, urielmizrahi91-svg, elick-chitrit** and the MiZeMi GitHub Issues page for **initial non-sensitive contact**. The earlier missing-identity/contact placeholder has been replaced in both languages and the collection notice. No email, phone, home address, invented private inbox or private Git-author address is published. Exact wording and checks are in §16.
+The owner approved public operator identification **yairrrr, gavrielalafi-boop, urielmizrahi91-svg, elick-chitrit** and the MiWho GitHub Issues page for **initial non-sensitive contact**. The earlier missing-identity/contact placeholder has been replaced in both languages and the collection notice. No email, phone, home address, invented private inbox or private Git-author address is published. Exact wording and checks are in §16.
 
 The text does not ask users to post personal request details, identifiers, credentials, identity documents or identifying screenshots. It explicitly requires a separately agreed private channel before exchanging confidential information or verifying identity. It does not claim that channel already exists. No unauthenticated deletion endpoint or unsafe identity lookup was added.
 
@@ -82,7 +82,7 @@ The first accessibility checks identified a language-control landmark gap and en
 
 ## 8. Accessibility statement
 
-The bilingual statement describes measures actually implemented and tests actually performed. It explicitly records the unresolved fixed timer, lack of per-player extension/pause/untimed mode, contact access/private-follow-up limits, and lack of VoiceOver/NVDA/TalkBack spoken-output or independent conformance assessment. It does not claim that synchronized gameplay automatically qualifies for a timing exception, or that MiZeMi is fully compliant/certified.
+The bilingual statement describes measures actually implemented and tests actually performed. It explicitly records the unresolved fixed timer, lack of per-player extension/pause/untimed mode, contact access/private-follow-up limits, and lack of VoiceOver/NVDA/TalkBack spoken-output or independent conformance assessment. It does not claim that synchronized gameplay automatically qualifies for a timing exception, or that MiWho is fully compliant/certified.
 
 ## 9. GitHub Pages changes
 
@@ -106,13 +106,13 @@ Every build now writes `dist/THIRD_PARTY_NOTICES.txt` from the installed React, 
 
 ## 13. Exact verification
 
-Environment: local macOS, Python **3.14.7**, Node **26**, Chromium/Playwright **1.63.0**, disposable local PostgreSQL on port 55439 with a UTF-8 database and unique test schemas. No production database was used. PostgreSQL table/transaction tests were enabled through `MIZEMI_TEST_POSTGRES_URL`.
+Environment: local macOS, Python **3.14.7**, Node **26**, Chromium/Playwright **1.63.0**, disposable local PostgreSQL on port 55439 with a UTF-8 database and unique test schemas. No production database was used. PostgreSQL table/transaction tests were enabled through `MIWHO_TEST_POSTGRES_URL`.
 
 Baseline before edits: frontend **350 tests / 13 files**, type-check and build passed. The initial sandboxed backend baseline was **1269 passed, 3 skipped, 1 failed** because a loopback socket bind was denied. With local-network permission and disposable PostgreSQL, the unchanged baseline was **1273 passed, 2 deprecation warnings**. This environment failure was not hidden or classified as an application defect.
 
 | Check | Command/method | Final result |
 |---|---|---|
-| Full backend, including PostgreSQL | `MIZEMI_TEST_POSTGRES_URL=<local disposable DB> .venv/bin/python -m pytest backend/tests -q` | **1279 passed**, 2 deprecation warnings, 29.35s; no skip or native crash |
+| Full backend, including PostgreSQL | `MIWHO_TEST_POSTGRES_URL=<local disposable DB> .venv/bin/python -m pytest backend/tests -q` | **1279 passed**, 2 deprecation warnings, 29.35s; no skip or native crash |
 | Privacy/minimization, PostgreSQL, retention/lifecycle, security, semantic-oracle tests | Same DB env; pytest `test_privacy_minimization.py test_postgres.py test_database_lifecycle.py test_final_security_audit.py test_classroom_knowledge_oracle.py -q` at their integration/unit paths | **88 passed**, 2 warnings, 10.36s |
 | Frontend complete tests | `npm --prefix frontend test` | **392 passed / 15 files**; includes timer warning and privacy-info failure/retry/config checks |
 | Frontend types | `npm --prefix frontend run type-check` | PASS |
@@ -152,7 +152,7 @@ Changed files are confined to backend minimization/API/tests, frontend legal UI/
 
 **Owner actions before broader real-user use:**
 
-1. Operator identification is now `yairrrr, gavrielalafi-boop, urielmizrahi91-svg, elick-chitrit`, and initial contact is MiZeMi GitHub Issues. Ensure intended users can access Issues and establish suitable private follow-up for requests requiring personal details or verification. The repository is currently private. No private email/phone/address is to be published. Confirm the intended audience separately.
+1. Operator identification is now `yairrrr, gavrielalafi-boop, urielmizrahi91-svg, elick-chitrit`, and initial contact is MiWho GitHub Issues. Ensure intended users can access Issues and establish suitable private follow-up for requests requiring personal details or verification. The repository is currently private. No private email/phone/address is to be published. Confirm the intended audience separately.
 2. Resolve provider contract/security/backup/location/transfer arrangements and proportionate incident/request procedures. Verify the actual environment's retention settings. Review what legal basis and consent evidence are appropriate; finished records intentionally do not retain the raw consent form.
 3. Obtain the needed Israeli privacy/accessibility/minor-use professional assessment, especially operator-specific applicability/exemptions and the fixed 20-second timer. No universal registration/notification duty or arbitrary age threshold is introduced here.
 4. Test with real assistive technology and people who need accommodations; decide whether timed play needs an accessible alternative before offering it to that audience.
@@ -171,13 +171,13 @@ Implementation references, consulted **18 September 2026**:
 
 ## 16. Owner-approved legal contact finalization — 19 September 2026
 
-Scope: operator/contact copy, its tests and directly related documentation only. Operator: **yairrrr**. Initial-contact URL: **https://github.com/yairrrr/MiZeMi/issues**. All three legal pages use one shared contact component; the collection notice uses its shorter warning. Contact links open separately with `noopener noreferrer`, no prefilled player data/query parameters and no private-contact scheme. Text date updated to 19 September; no backend privacy-capability or processing change.
+Scope: operator/contact copy, its tests and directly related documentation only. Operator: **yairrrr**. Initial-contact URL: **https://github.com/yairrrr/MiWho/issues**. All three legal pages use one shared contact component; the collection notice uses its shorter warning. Contact links open separately with `noopener noreferrer`, no prefilled player data/query parameters and no private-contact scheme. Text date updated to 19 September; no backend privacy-capability or processing change.
 
 ### Exact public wording — English
 
 Project operator: yairrrr, gavrielalafi-boop, urielmizrahi91-svg, elick-chitrit
 
-For privacy questions, access, correction/deletion or accessibility requests, start with a non-sensitive message on [MiZeMi GitHub Issues](https://github.com/yairrrr/MiZeMi/issues).
+For privacy questions, access, correction/deletion or accessibility requests, start with a non-sensitive message on [MiWho GitHub Issues](https://github.com/yairrrr/MiWho/issues).
 
 Treat Issues as public: your GitHub username, message and attachments may be visible to others. Do not post personal or sensitive information, profile answers, room/player identifiers, credentials, identity documents or identifying screenshots.
 
@@ -196,7 +196,7 @@ Use Issues only for an initial non-sensitive message. Do not post personal infor
 
 מפעיל הפרויקט: yairrrr, gavrielalafi-boop, urielmizrahi91-svg, elick-chitrit
 
-לשאלות פרטיות, לבקשות גישה למידע, תיקון או מחיקה, או לפניות בנושא נגישות, התחילו בהודעה שאינה מכילה מידע רגיש בעמוד [הפניות של MiZeMi ב־GitHub](https://github.com/yairrrr/MiZeMi/issues).
+לשאלות פרטיות, לבקשות גישה למידע, תיקון או מחיקה, או לפניות בנושא נגישות, התחילו בהודעה שאינה מכילה מידע רגיש בעמוד [הפניות של MiWho ב־GitHub](https://github.com/yairrrr/MiWho/issues).
 
 התייחסו לפניות כאל פרסום ציבורי: שם המשתמש שלכם, ההודעה והקבצים המצורפים עשויים להיות גלויים לאחרים. אל תפרסמו מידע אישי או רגיש, תשובות מהפרופיל, מזהי חדר או משתתף, אישורי כניסה, מסמכי זיהוי או צילומי מסך מזהים.
 
@@ -221,7 +221,7 @@ The link also includes the existing screen-reader description “(opens in a new
 | Legal/accessibility browser checks | `npm run test:e2e -- legal-accessibility.spec.ts` in frontend | **5 passed**, 16.6s; axe, EN/HE, keyboard contact-link access, both game journeys, 320px/reflow, reduced motion and Pages |
 | Production build | Public Render HTTPS/WSS URL environment, `npm run build` | PASS |
 | Diff whitespace | `git diff --check` | PASS |
-| Existing repository contact access | Read-only `gh api repos/yairrrr/MiZeMi`, restricted to visibility/has_issues/html_url | `private`, Issues enabled; **not universally available** |
+| Existing repository contact access | Read-only `gh api repos/yairrrr/MiWho`, restricted to visibility/has_issues/html_url | `private`, Issues enabled; **not universally available** |
 | Actual public Issue submission / private request handling | Not performed | No message sent, no channel fabricated |
 | Deployment / push / repository visibility | Not performed | Unchanged |
 

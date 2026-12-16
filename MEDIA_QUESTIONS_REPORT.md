@@ -76,7 +76,7 @@ The four published fixtures produce eight complete 20-question games across Hebr
 | Command | Result |
 |---|---|
 | `.venv/bin/python -m pytest backend/tests/unit/test_media_questions.py -q` | 49 media regressions passed; all are also included in the final full-suite run. |
-| `.venv/bin/python -m pytest backend/tests -q` | **1,186 passed, 2 skipped**, 18.77 s. The skips require an explicitly configured disposable `MIZEMI_TEST_POSTGRES_URL`; one existing Starlette/httpx deprecation warning remains. |
+| `.venv/bin/python -m pytest backend/tests -q` | **1,186 passed, 2 skipped**, 18.77 s. The skips require an explicitly configured disposable `MIWHO_TEST_POSTGRES_URL`; one existing Starlette/httpx deprecation warning remains. |
 | `.venv/bin/python scripts/diagnose_media_questions.py --label media-improved --benchmark --output scripts/knowledge/media-question-audit.json` | Eight complete final quizzes; 20 fresh 30-player generations: **18.770 ms median, 22.656 ms maximum** for 20 questions, after the reference bundle is loaded. |
 | `.venv/bin/python scripts/check_secrets.py` | No high-confidence secret findings or real local env files. |
 | `git diff --check` | Passed. |
@@ -90,13 +90,13 @@ No frontend tests or deployment checks were rerun for this backend-only revision
 The current fixture definitions can run against an exported earlier backend without changing the working checkout:
 
 ```sh
-mkdir -p /tmp/mizemi-media-before
-git archive 4de891d backend | tar -x -C /tmp/mizemi-media-before
+mkdir -p /tmp/miwho-media-before
+git archive 4de891d backend | tar -x -C /tmp/miwho-media-before
 .venv/bin/python scripts/diagnose_media_questions.py \
-  --backend /tmp/mizemi-media-before/backend --label 4de891d \
-  --output /tmp/mizemi-media-before.json
+  --backend /tmp/miwho-media-before/backend --label 4de891d \
+  --output /tmp/miwho-media-before.json
 .venv/bin/python scripts/diagnose_media_questions.py \
-  --label media-improved --benchmark --output /tmp/mizemi-media-after.json
+  --label media-improved --benchmark --output /tmp/miwho-media-after.json
 ```
 
 The benchmark is a local development-machine measurement, not a deployed-host claim. Question content and selection are deterministic for a fixed engine, dataset and seed; timings naturally vary.

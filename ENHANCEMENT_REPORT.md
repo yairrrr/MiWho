@@ -1,4 +1,4 @@
-# MiZeMi enhancement verification
+# MiWho enhancement verification
 
 Verified locally on 2026-09-11. This report covers the bilingual/configuration/Question Engine/logo enhancement. The earlier completion mission is recorded separately in [COMPLETION_REPORT.md](COMPLETION_REPORT.md).
 
@@ -8,7 +8,7 @@ The current revision is documented in [KNOWLEDGE_BASE_REPORT.md](KNOWLEDGE_BASE_
 
 ## 1. Branch and recovery
 
-Continued on `feature/complete-mizemi-product` from `5bbb7f79bfe3435c68fbcc08f572a25599c1f957`. The code on disk was already a complete playable application, beyond the older interrupted-frontend handoff. The latest supplied enhancement request therefore governed this work; the project was not rebuilt.
+Continued on `feature/complete-miwho-product` from `5bbb7f79bfe3435c68fbcc08f572a25599c1f957`. The code on disk was already a complete playable application, beyond the older interrupted-frontend handoff. The latest supplied enhancement request therefore governed this work; the project was not rebuilt.
 
 Before editing, inspected status, branch, recent commits, full specification, domain rules, API/realtime contracts, persistence, host/player flows, package files, deployment files and the supplied logo. Baseline: **618 backend tests passed, one optional PostgreSQL test skipped; 85 frontend tests passed; frontend type-check passed**. The existing reconnect result payload already included public question text/options, so that completed fix was retained.
 
@@ -17,7 +17,7 @@ Initial local files were the unrelated `frontend/package-lock.json` diff (12 rem
 ## 2. Language implementation
 
 - A small typed translation dictionary and React context replace English UI literals. No localization package or translation service was added. Home, forms, validation, consent, lobby, readiness, gameplay, errors, connection states, results, statistics, leaderboards and finals are translated.
-- The always-visible selector stores `en` or `he` under `localStorage["mizemi.language"]`. Refresh restores it; browser storage events synchronize the preference between tabs. Unavailable storage still permits use; unsupported stored values fall back to English.
+- The always-visible selector stores `en` or `he` under `localStorage["miwho.language"]`. Refresh restores it; browser storage events synchronize the preference between tabs. Unavailable storage still permits use; unsupported stored values fall back to English.
 - The provider sets document `lang` and `dir`: English/LTR, Hebrew/RTL. Logical alignment, mirrored navigation arrow, isolated room codes/names/options, readable percentages and isolated signed points handle mixed text. Empty display-name placeholders follow UI direction; typed names use automatic direction.
 - UI language and game language are independent. The host chooses the immutable game language during creation; it initially follows the host's UI choice. Every player receives exactly the same server question and options. Switching UI chrome never changes the shared question, options, IDs, answer or score.
 - Backend rules contain fixed English and Hebrew templates and field labels. Template selection is an allowlist; values are interpolated once as data. Question/result payloads carry their language and difficulty, including replay after reconnect.
@@ -29,7 +29,7 @@ Default **20**, allowed range **1–50 inclusive**, strict integer. API rejects 
 
 The authoritative location is immutable domain `Game.config = {question_count, language}`. Create response and every room snapshot include it. Generation reads it directly. Host credentials remain separate; session storage does not duplicate configuration that could drift from the server. Reconnect restores configuration through the snapshot.
 
-Body-less creation and missing fields retain defaults. The existing deployment setting `MIZEMI_QUESTIONS_PER_GAME` may explicitly override the body-less default; its code, example and Render default are now 20. There is no hidden fallback to 10.
+Body-less creation and missing fields retain defaults. The existing deployment setting `MIWHO_QUESTIONS_PER_GAME` may explicitly override the body-less default; its code, example and Render default are now 20. There is no hidden fallback to 10.
 
 Before start, `total_questions` is requested count; after generation, it is actual count. Requested count remains in `config`. The host sees an explicit notice if consent/quality permits fewer questions. An empty candidate pool leaves the game unstarted with a friendly error. Questions are never fabricated to meet a quota.
 
@@ -87,7 +87,7 @@ Comparison uses Unicode NFC, whitespace collapsing and case folding. It preserve
 
 ## 6. Logo
 
-Source: `logo/image.png`, the supplied **1254 × 1254 RGBA PNG**. Identical copy: `frontend/src/assets/mizemi-logo.png`. The prominent home-page h1 now contains the image with accessible alt `MiZeMi`; document metadata and useful brand references remain. The existing subtitle is localized beneath it.
+Source: `logo/image.png`, the supplied **1254 × 1254 RGBA PNG**. Identical copy: `frontend/src/assets/miwho-logo.png`. The prominent home-page h1 now contains the image with accessible alt `MiWho`; document metadata and useful brand references remain. The existing subtitle is localized beneath it.
 
 Vite imports the asset and emits a hashed production path; it does not rely on an absolute filesystem location. The PNG remains unmodified and uncompressed, about 1.43 MB, preserving the supplied quality and its embedded artwork. Desktop/mobile sizes are 272/192 CSS pixels, with proportional height and deliberate spacing. Home screenshots in both languages/sizes and the real production E2E confirmed the logo loads with its original dimensions.
 
@@ -97,7 +97,7 @@ Commands run from repository root unless specified. No external production datab
 
 | Command | Final result |
 |---|---|
-| `MIZEMI_TEST_POSTGRES_URL=postgresql://mizemi_test@127.0.0.1:55432/postgres .venv/bin/python -m pytest backend/tests -q` | **839 passed**, no skips, 5.02 s. Disposable local PostgreSQL 17.11, including both game languages. |
+| `MIWHO_TEST_POSTGRES_URL=postgresql://miwho_test@127.0.0.1:55432/postgres .venv/bin/python -m pytest backend/tests -q` | **839 passed**, no skips, 5.02 s. Disposable local PostgreSQL 17.11, including both game languages. |
 | `.venv/bin/python -m pytest backend/tests -q` | **837 passed, 2 optional PostgreSQL cases skipped**, 4.93 s, with no database environment variable. |
 | `.venv/bin/python -m pytest backend/tests/unit/test_question_engine_v2.py -q -s` | **189 passed**, 0.41 s; all 29 rule families, both languages, truth fixtures, determinism, ambiguity, ties, insufficient data, consent, difficulty and bounds. |
 | `npm --prefix frontend run type-check` | Passed. |
@@ -111,7 +111,7 @@ Commands run from repository root unless specified. No external production datab
 | `.venv/bin/python -m pip check` | **No broken requirements found**. |
 | `git diff --check` | Passed. |
 
-Backend emitted one existing Starlette warning about future `httpx2` adoption; no test failure. Without `MIZEMI_TEST_POSTGRES_URL`, the two live PostgreSQL cases intentionally skip. Advisory audits inspect package metadata, not uploaded repository source. No package version changed. Node 26's experimental built-in web storage is disabled only inside Vitest workers so jsdom's browser storage is used correctly.
+Backend emitted one existing Starlette warning about future `httpx2` adoption; no test failure. Without `MIWHO_TEST_POSTGRES_URL`, the two live PostgreSQL cases intentionally skip. Advisory audits inspect package metadata, not uploaded repository source. No package version changed. Node 26's experimental built-in web storage is disabled only inside Vitest workers so jsdom's browser storage is used correctly.
 
 ## 8. Visual QA
 
@@ -164,7 +164,7 @@ Key implementation paths:
 - Engine: `backend/app/domain/questions/{language,index,advanced_rules,selector,validator,generator}.py`, with the three original rules retained in `rules.py`.
 - Persistence: SQLAlchemy database models and game repository, plus settings/default examples.
 - Frontend: `frontend/src/i18n/`, app/shared game parts, host/player entry and game views, profile form, API/type mirrors, countdown helper and responsive styles.
-- Logo: original `logo/image.png` and identical `frontend/src/assets/mizemi-logo.png`.
+- Logo: original `logo/image.png` and identical `frontend/src/assets/miwho-logo.png`.
 - Verification: per-rule/config/PostgreSQL backend tests, i18n/component tests, and bilingual multiplayer Playwright scenarios. No large testing or localization dependency was introduced.
 - Documentation: `MASTER_SPEC.md`, this report, README, deployment guide and Render/default examples.
 

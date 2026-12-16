@@ -50,8 +50,8 @@ test('unsupported stored locale falls back safely', () => {
 
 test('home logo is accessible and count defaults to five', () => {
   render(<App />)
-  expect(screen.getByRole('img',{name:'MiZeMi'})).toHaveAttribute('src',expect.stringContaining('mizemi-logo.png'))
-  expect(screen.getByRole('heading',{level:1,name:'MiZeMi'})).toBeVisible()
+  expect(screen.getByRole('img',{name:'MiWho'})).toHaveAttribute('src',expect.stringContaining('miwho-logo.png'))
+  expect(screen.getByRole('heading',{level:1,name:'MiWho'})).toBeVisible()
   expect(screen.getByLabelText('Number of questions')).toHaveValue(5)
 })
 

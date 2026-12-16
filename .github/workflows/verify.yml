@@ -11,7 +11,7 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
-          POSTGRES_DB: mizemi_test
+          POSTGRES_DB: miwho_test
         ports:
           - 5432:5432
         options: >-
@@ -43,13 +43,13 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Backend including PostgreSQL
         env:
-          MIZEMI_TEST_POSTGRES_URL: postgresql://postgres@localhost:5432/mizemi_test
+          MIWHO_TEST_POSTGRES_URL: postgresql://postgres@localhost:5432/miwho_test
           PYTHONFAULTHANDLER: '1'
           PYTHONUNBUFFERED: '1'
         run: .venv/bin/python -m pytest backend/tests -q
       - name: Repeat database shutdown regression
         env:
-          MIZEMI_TEST_POSTGRES_URL: postgresql://postgres@localhost:5432/mizemi_test
+          MIWHO_TEST_POSTGRES_URL: postgresql://postgres@localhost:5432/miwho_test
         run: |
           for attempt in 1 2 3 4 5; do
             .venv/bin/python -X faulthandler -m pytest backend/tests/integration/test_database_lifecycle.py -q || exit $?
