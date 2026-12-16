@@ -3,7 +3,7 @@
 The presentation site in `docs/` is plain HTML, CSS and the **unchanged original** `frontend/src/assets/miwho-logo.png`. It has no JavaScript, build command, dependencies, backend, analytics, cookies or environment configuration. Its example round is an illustration, not a playable room. All play links open the real Render application in the same tab.
 
 - **Project / landing page:** https://yairrrr.github.io/MiWho/
-- **Live multiplayer application:** https://mizemi-frontend.onrender.com
+- **Live multiplayer application:** https://miwho.onrender.com
 
 The existing Render frontend, backend and Neon database remain separate. Only `docs/` is published by Pages. Styles and image references are relative, so they resolve under `/MiWho/` as well as other preview prefixes. The canonical/social metadata uses the public project URL. The only image is the existing 1.4 MB logo; it is reused as the favicon and does not require a second image download. There are no third-party font or script requests.
 
@@ -16,7 +16,7 @@ Nothing has been pushed, merged, deployed or enabled by this change.
 3. Under **Build and deployment → Source**, select **Deploy from a branch**.
 4. Select branch **main** and folder **/docs**, then click **Save**.
 5. Wait for the Pages publication to finish. The Pages settings screen will show the site link; publication progress also appears under **Actions**.
-6. Open **https://yairrrr.github.io/MiWho/**. Check the logo and the play button, which should take you to **https://mizemi-frontend.onrender.com**.
+6. Open **https://yairrrr.github.io/MiWho/**. Check the logo and the play button, which should take you to **https://miwho.onrender.com**.
 
 No custom GitHub Actions workflow is needed because there is nothing to compile. `.nojekyll` tells Pages to serve the static files. No custom domain, repository visibility change, Render change or Neon change is required. See [GitHub’s publishing-source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
@@ -76,6 +76,6 @@ Repository checks:
 
 ## Legal/accessibility follow-up — 18 September 2026
 
-The landing footer now points intentionally to `https://mizemi-frontend.onrender.com/privacy?lang=en`, `/terms?lang=en` and `/accessibility?lang=en`, plus Hebrew privacy. There is one authoritative bilingual copy in the game application. Its routes must be deployed in a separately authorized release before these new links are advertised. Local tests verify exact destinations; no deployment/visibility change has been made.
+The landing footer now points intentionally to `https://miwho.onrender.com/privacy?lang=en`, `/terms?lang=en` and `/accessibility?lang=en`, plus Hebrew privacy. There is one authoritative bilingual copy in the game application. Its routes must be deployed in a separately authorized release before these new links are advertised. Local tests verify exact destinations; no deployment/visibility change has been made.
 
 Landmark semantics, keyboard focus, numeric sample-result meaning, and text enlargement/reflow at 320px were checked and improved. The earlier E2E limitation above is historical; the current complete-suite result is recorded in `LEGAL_IMPLEMENTATION_REPORT.md`. No logo or dataset license was changed.

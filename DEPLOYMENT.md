@@ -34,7 +34,7 @@ Environment:
 
 Deploy first with `MIWHO_AI_ENABLED=false` (the blueprint default): the game is unchanged and the toggle is hidden. To enable it later, in the Render dashboard for the backend only, add the secret `MIWHO_ANTHROPIC_API_KEY` and set `MIWHO_AI_ENABLED=true`, then restart the service and confirm `https://<backend>/api/v1/features` returns `{"ai_mode_available":true}`. Use a dedicated key with a spend limit set in the Anthropic console, never paste it in chat, a commit, an issue or a `VITE_` variable, and rotate it if it is ever exposed. Roll out the backend before the frontend. The privacy page names Anthropic, so release the matching frontend with it.
 
-Existing `MIWHO_ENV`, `MIWHO_DATABASE_URL`, `MIWHO_HOST`, `MIWHO_PORT`, and `MIWHO_CORS_ORIGINS` remain supported and take precedence over aliases. Avoid setting both forms. Every variable is also still read under its pre-rename `MIZEMI_` prefix, so a service configured before the rename keeps running; a `MIWHO_` variable wins when both are set. Rename the variables in the Render dashboard when convenient. Production startup rejects SQLite, non-TLS database URLs, wildcard origins and non-HTTPS origins. Uvicorn handles WebSockets on the same port, with pings every 20 seconds and a 64 KiB transport frame cap. Tokens use WebSocket subprotocol headers and are never put in URLs. Access logs are disabled by the production entrypoint.
+Existing `MIWHO_ENV`, `MIWHO_DATABASE_URL`, `MIWHO_HOST`, `MIWHO_PORT`, and `MIWHO_CORS_ORIGINS` remain supported and take precedence over aliases. Avoid setting both forms. Production startup rejects SQLite, non-TLS database URLs, wildcard origins and non-HTTPS origins. Uvicorn handles WebSockets on the same port, with pings every 20 seconds and a 64 KiB transport frame cap. Tokens use WebSocket subprotocol headers and are never put in URLs. Access logs are disabled by the production entrypoint.
 
 ## Frontend static site
 
@@ -52,7 +52,7 @@ Public build-time values:
 - `VITE_API_BASE_URL=https://YOUR-BACKEND.onrender.com`
 - `VITE_WS_BASE_URL=wss://YOUR-BACKEND.onrender.com`
 
-Use origins only; the app appends `/api/v1` and `/ws/...`. Rebuild after changing these values. `VITE_MIZEMI_*` equivalents remain supported; the new names take precedence. Never include host/player tokens or DB credentials in Vite variables. The blueprint supplies static security headers; its CSP permits HTTPS/WSS connections because the backend hostname is chosen during setup. You may narrow `connect-src` to that hostname after setup.
+Use origins only; the app appends `/api/v1` and `/ws/...`. Rebuild after changing these values. Never include host/player tokens or DB credentials in Vite variables. The blueprint supplies static security headers; its CSP permits HTTPS/WSS connections because the backend hostname is chosen during setup. You may narrow `connect-src` to that hostname after setup.
 
 ## Schema and retention
 

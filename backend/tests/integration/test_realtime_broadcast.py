@@ -44,17 +44,6 @@ class TestConnectionRegistration:
             handles = app.state.room_connections.handles_for(room.room_code)
             assert [h.role for h in handles] == ["host"]
 
-    def test_pre_rename_protocol_name_is_still_accepted(self) -> None:
-        client = TestClient(create_app())
-        room = create_room(client)
-
-        with client.websocket_connect(
-            f"/ws/rooms/{room.room_code}/host",
-            subprotocols=["mizemi.host", room.host_token],
-        ) as ws:
-            assert ws.accepted_subprotocol == "mizemi.host"
-            receive_until(ws, "room.updated")
-
     def test_rejected_connection_is_never_registered(self) -> None:
         app = create_app()
         client = TestClient(app)

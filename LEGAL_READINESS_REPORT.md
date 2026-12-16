@@ -37,7 +37,7 @@ The bases for these classifications and their qualifications are in the numbered
 - Audited committed source: **`eca8bdca8ec2444e0ed38a7a05d04093290a82cc`**, current fetched `origin/main`, merge of PR #52.
 - Isolated inspection branch/worktree: `codex/legal-readiness`, `/private/tmp/miwho-legal-readiness`.
 - Original checkout: `/Users/yairbendavid/PycharmProjects/MiWho`, branch `codex/github-pages-landing`, original HEAD `8fbd0dd`. Its unrelated `frontend/package-lock.json` change was preserved and not used as the dependency baseline.
-- React/Vite static frontend: <https://mizemi-frontend.onrender.com/>. FastAPI/WebSocket backend: <https://mizemi.onrender.com/>. PostgreSQL hosted on Neon according to the supplied architecture; no Neon console/database or Render account settings were accessed.
+- React/Vite static frontend: <https://miwho.onrender.com/>. FastAPI/WebSocket backend: <https://miwho-api.onrender.com/>. PostgreSQL hosted on Neon according to the supplied architecture; no Neon console/database or Render account settings were accessed.
 - GitHub Pages landing page: <https://yairrrr.github.io/MiWho/>. Static HTML/CSS with local logo, no client script or collection form.
 - Repository deployment blueprint specifies a single free backend instance, Python 3.14.7, static frontend and seven-day database retention. The exact deployed revision and private environment overrides are **not verified**.
 - Assumption for legal triage: privately operated, small, no advertising/data brokerage, no revenue or school/public-body ownership demonstrated. These are not confirmed facts. Educational-institution operation would materially change several conclusions.

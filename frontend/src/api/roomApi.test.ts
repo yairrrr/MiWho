@@ -45,7 +45,7 @@ describe('room REST API', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     vi.stubGlobal('fetch', fetchMock)
-    vi.stubEnv('VITE_MIZEMI_API_BASE_URL', 'https://api.example.test/')
+    vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.test/')
   })
 
   afterEach(() => {
@@ -72,7 +72,7 @@ describe('room REST API', () => {
   })
 
   test('createRoom uses the relative same-origin URL when the API base URL is not defined', async () => {
-    vi.stubEnv('VITE_MIZEMI_API_BASE_URL', undefined)
+    vi.stubEnv('VITE_API_BASE_URL', undefined)
     fetchMock.mockResolvedValue(jsonResponse(createRoomResponse, 201))
 
     await createRoom()

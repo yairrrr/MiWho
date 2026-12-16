@@ -10,7 +10,6 @@ from app.infrastructure.settings import Environment, Settings, get_settings
 def _real_environment_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
     """Undo the suite-wide in-memory database override for these tests."""
     monkeypatch.delenv("MIWHO_DATABASE_URL", raising=False)
-    monkeypatch.delenv("MIZEMI_DATABASE_URL", raising=False)
     monkeypatch.delenv("DATABASE_URL", raising=False)
 
 
@@ -55,28 +54,6 @@ class TestEnvironmentLoading:
         assert settings.database_url == "sqlite:///./other.db"
         assert settings.host == "0.0.0.0"
         assert settings.port == 9001
-
-    def test_pre_rename_prefix_is_still_read(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("MIZEMI_ENV", "production")
-        monkeypatch.setenv("MIZEMI_DATABASE_URL", "sqlite:///./legacy.db")
-        monkeypatch.setenv("MIZEMI_RETENTION_DAYS", "3")
-
-        settings = _settings()
-
-        assert settings.env is Environment.PRODUCTION
-        assert settings.database_url == "sqlite:///./legacy.db"
-        assert settings.retention_days == 3
-
-    def test_new_prefix_wins_over_the_pre_rename_one(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("MIZEMI_PORT", "9001")
-        monkeypatch.setenv("MIWHO_PORT", "9002")
-        monkeypatch.setenv("MIZEMI_RETENTION_DAYS", "3")
-        monkeypatch.setenv("MIWHO_RETENTION_DAYS", "5")
-
-        settings = _settings()
-
-        assert settings.port == 9002
-        assert settings.retention_days == 5
 
     def test_port_is_coerced_to_int(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv("MIWHO_PORT", "8123")

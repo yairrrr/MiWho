@@ -116,7 +116,7 @@ Baseline before edits: frontend **350 tests / 13 files**, type-check and build p
 | Privacy/minimization, PostgreSQL, retention/lifecycle, security, semantic-oracle tests | Same DB env; pytest `test_privacy_minimization.py test_postgres.py test_database_lifecycle.py test_final_security_audit.py test_classroom_knowledge_oracle.py -q` at their integration/unit paths | **88 passed**, 2 warnings, 10.36s |
 | Frontend complete tests | `npm --prefix frontend test` | **392 passed / 15 files**; includes timer warning and privacy-info failure/retry/config checks |
 | Frontend types | `npm --prefix frontend run type-check` | PASS |
-| Production build | In frontend: `VITE_API_BASE_URL=https://mizemi.onrender.com VITE_WS_BASE_URL=wss://mizemi.onrender.com npm run build` | PASS; 46 modules; license artifact emitted |
+| Production build | In frontend: `VITE_API_BASE_URL=https://miwho-api.onrender.com VITE_WS_BASE_URL=wss://miwho-api.onrender.com npm run build` | PASS; 46 modules; license artifact emitted |
 | Focused knowledge E2E | `npm --prefix frontend run test:e2e -- classroom.spec.ts -g knowledge-he` | **1 passed**, 15.3s after oracle update |
 | Full Playwright | `npm --prefix frontend run test:e2e` | **8 passed**, 51.9s |
 | Keyboard/legal/accessibility | Five `legal-accessibility.spec.ts` scenarios within full suite | PASS; EN/HE legal routes, profile error focus, ready/question/results/leaderboard/finish, popup draft/session isolation, axe WCAG A/AA + best-practice tags, mobile/reflow/reduced motion |

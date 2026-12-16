@@ -2,8 +2,6 @@
 // download or license. Everything is best effort — a browser without Web
 // Audio, or one that has not been unlocked by a tap yet, simply stays silent.
 
-import { adoptLegacyKey } from '../state/legacyStorage'
-
 const STORAGE_KEY = 'miwho.sound'
 
 type AudioContextConstructor = typeof AudioContext
@@ -15,7 +13,6 @@ const listeners = new Set<() => void>()
 
 function readMuted(): boolean {
   try {
-    adoptLegacyKey(window.localStorage, 'mizemi.sound', STORAGE_KEY)
     return window.localStorage.getItem(STORAGE_KEY) === 'off'
   } catch {
     return false

@@ -170,7 +170,7 @@ test('GitHub Pages has accessible controls and authoritative cross-origin legal 
   await page.goto('http://127.0.0.1:8770/')
   await audit(page)
   for (const path of ['privacy', 'terms', 'accessibility']) {
-    const link = page.locator(`footer a[href="https://mizemi-frontend.onrender.com/${path}?lang=en"]`)
+    const link = page.locator(`footer a[href="https://miwho.onrender.com/${path}?lang=en"]`)
     await tabTo(page, link)
     expect(await link.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('solid')
   }

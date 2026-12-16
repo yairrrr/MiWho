@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { ErrorResponse } from '../types'
-import { adoptLegacyKey } from '../state/legacyStorage'
 import { translate, type Language, type Translate } from './messages'
 
 export const LANGUAGE_STORAGE_KEY = 'miwho.language'
@@ -10,7 +9,6 @@ export function loadLanguage(): Language {
   const requested = new URLSearchParams(window.location.search).get('lang')
   if (requested === 'en' || requested === 'he') return requested
   try {
-    adoptLegacyKey(window.localStorage, 'mizemi.language', LANGUAGE_STORAGE_KEY)
     const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
     if (stored === 'en' || stored === 'he') return stored
   } catch { /* fall through to the device language */ }

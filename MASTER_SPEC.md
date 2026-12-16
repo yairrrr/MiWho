@@ -413,7 +413,7 @@ Frozen typed Pydantic settings loaded once, optional backend `.env`, real env fi
 
 Production requires PostgreSQL with `sslmode=require` or stronger and explicit HTTPS frontend origins with no path/trailing slash. `python -m app` respects HOST/PORT and starts one worker. Pool pre-ping/recycle reconnect after Neon idle suspension. PostgreSQL URLs normalize to `postgresql+psycopg`.
 
-Frontend: `VITE_API_BASE_URL` and `VITE_WS_BASE_URL`, public origins only. Existing `VITE_MIZEMI_*` aliases remain supported; new names win. Without explicit WS URL, derive it from API URL or page origin. Empty API URL uses same-origin Vite proxy locally. All Vite values are public build-time values: never credentials. The Anthropic key is a backend-only secret: never a Vite variable, never committed, never logged or stored. See both `.env.example` files and `render.yaml`.
+Frontend: `VITE_API_BASE_URL` and `VITE_WS_BASE_URL`, public origins only. Without explicit WS URL, derive it from API URL or page origin. Empty API URL uses same-origin Vite proxy locally. All Vite values are public build-time values: never credentials. The Anthropic key is a backend-only secret: never a Vite variable, never committed, never logged or stored. See both `.env.example` files and `render.yaml`.
 
 ## 17. Error Response Format
 
