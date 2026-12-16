@@ -32,10 +32,10 @@
 
 1. למזג את הענף ל־`main`.
 2. ב־Render: Manual Deploy לשירות ה־backend, ואחריו לאתר הסטטי (ה־auto deploy כבוי בכוונה).
-3. לבדוק ש־`https://mizemi.onrender.com/api/v1/health` מחזיר `ok`, ולשחק משחק אחד באתר.
+3. לבדוק ש־`https://miwho-api.onrender.com/api/v1/health` מחזיר `ok`, ולשחק משחק אחד באתר.
 
 כתובות הפרודקשן שהאפליקציה נבנית מולן נמצאות בסקריפט `build:ios` ב־`frontend/package.json`.
-לקחתי אותן מהאתר החי: שרת `mizemi.onrender.com`, אתר `mizemi-frontend.onrender.com`.
+לקחתי אותן מהאתר החי: שרת `miwho-api.onrender.com`, אתר `miwho.onrender.com`.
 אם אחת מהן משתנה, מעדכנים שם ובונים מחדש.
 
 ### 2. מזהה האפליקציה וחתימה
@@ -109,7 +109,7 @@ App Store Connect ← Upload. אחרי כמה דקות ה־build מופיע ב־
 
 **כתובות:**
 
-- Privacy Policy URL: `https://mizemi-frontend.onrender.com/privacy?lang=he`
+- Privacy Policy URL: `https://miwho.onrender.com/privacy?lang=he`
 - Support URL: `https://github.com/yairrrr/MiWho/issues` (או עמוד/מייל תמיכה אחר שתבחר; Apple דורשת
   דרך ליצור קשר שעובדת)
 - Marketing URL (רשות): `https://yairrrr.github.io/MiWho/`
@@ -149,7 +149,7 @@ MiWho is a live group quiz. No account or login is needed.
 
 To test alone:
 1. Open the app and tap "Create Room" (Hebrew UI: "יצירת חדר").
-2. On a computer, open https://mizemi-frontend.onrender.com in three browser tabs
+2. On a computer, open https://miwho.onrender.com in three browser tabs
    (or scan the QR code with other phones). In each tab enter the room code shown
    in the app and a display name, then answer the short questionnaire.
 3. Back in the app, tap "Start game" and advance through the questions.

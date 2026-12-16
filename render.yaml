@@ -1,7 +1,7 @@
 # Deployment blueprint only; no services or accounts are created by this file.
 services:
   - type: web
-    name: mizemi-backend
+    name: miwho-api
     runtime: python
     plan: free
     rootDir: backend
@@ -35,7 +35,7 @@ services:
       - key: MIWHO_AI_MAX_GAMES_PER_HOUR
         value: "20"
   - type: web
-    name: mizemi-frontend
+    name: miwho
     runtime: static
     rootDir: frontend
     buildCommand: npm ci && npm run build

@@ -19,7 +19,6 @@ from app.realtime.transport import (
     FORBIDDEN_ORIGIN_CLOSE_CODE,
     PLAYER_PROTOCOL,
     UNRESOLVED_CLOSE_CODE,
-    offered_protocol,
     origin_allowed,
     receive_loop,
     requested_token,
@@ -51,7 +50,7 @@ async def player_websocket(websocket: WebSocket, room_code: str, player_id: str)
 
     handle = None
     try:
-        await websocket.accept(subprotocol=offered_protocol(websocket, PLAYER_PROTOCOL))
+        await websocket.accept(subprotocol=PLAYER_PROTOCOL)
         handle = ConnectionHandle(websocket, role="player", player_id=player_id)
         hub.connect(room, handle)
         await receive_loop(websocket, hub, room, handle)

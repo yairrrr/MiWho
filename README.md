@@ -3,7 +3,7 @@
 ## Visit MiWho
 
 - **Project / landing page:** [MiWho Project Page](https://yairrrr.github.io/MiWho/) — what the game is and how it works.
-- **Live application:** [Play MiWho](https://mizemi-frontend.onrender.com) — create a room or join your group on Render.
+- **Live application:** [Play MiWho](https://miwho.onrender.com) — create a room or join your group on Render.
 
 The static project page lives in `docs/`. See [GitHub Pages setup](GITHUB_PAGES.md) for the manual publication steps. The multiplayer application continues to run on Render.
 

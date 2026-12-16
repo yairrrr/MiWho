@@ -107,7 +107,7 @@ Both production sites returned HTTPS 200; HTTP requests redirected with 301 to H
 
 ## 12. CORS
 
-For `https://mizemi-frontend.onrender.com`, health GET and POST preflight returned the exact Access-Control-Allow-Origin. Malicious and localhost GET requests returned the public health response without ACAO; their preflights returned 400. Missing-Origin health returned 200 without ACAO. `allow_credentials=False`; no cookie authentication. CORS is a browser response-reading policy, not authorization or a prohibition on nonbrowser access to intentionally public endpoints.
+For `https://miwho.onrender.com`, health GET and POST preflight returned the exact Access-Control-Allow-Origin. Malicious and localhost GET requests returned the public health response without ACAO; their preflights returned 400. Missing-Origin health returned 200 without ACAO. `allow_credentials=False`; no cookie authentication. CORS is a browser response-reading policy, not authorization or a prohibition on nonbrowser access to intentionally public endpoints.
 
 ## 13. WebSocket Origin
 
