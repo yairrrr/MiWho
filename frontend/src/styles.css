@@ -844,7 +844,6 @@ h1, h2, h3, .brand-heading, .eyebrow, .card-kicker, .question-count, .question-t
 .ray-6 { animation-delay: .8s, 1.75s; }
 .ray-7 { animation-delay: .85s, 1.9s; }
 .ai-loader-wordmark { font-family: var(--font-display); font-size: calc(var(--size) * .145); font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--text); animation: ai-loader-rise .6s ease-out .3s both; }
-.ai-loader-tagline { margin-block-start: 3%; font-size: calc(var(--size) * .024); font-weight: 700; letter-spacing: .14em; color: var(--muted); white-space: nowrap; animation: ai-loader-rise .6s ease-out .4s both; }
 .ai-loader-percent { margin-block-start: 5%; font-size: calc(var(--size) * .07); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; color: var(--text); animation: ai-loader-rise .6s ease-out .55s both; }
 .ai-loader-percent small { font-size: .6em; margin-inline-start: .08em; color: var(--green-bright); }
 .ai-loader-copy { position: relative; z-index: 1; max-width: 34rem; text-align: center; animation: ai-loader-rise .6s ease-out .65s both; }
