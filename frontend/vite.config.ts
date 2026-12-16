@@ -19,6 +19,6 @@ export default defineConfig({
     // Node 26's native localStorage must not shadow jsdom's browser storage.
     execArgv: ['--no-experimental-webstorage'],
     setupFiles: './src/setupTests.ts',
-    exclude: ['e2e/**', 'node_modules/**', 'dist/**'],
+    exclude: ['e2e/**', 'store-shots/**', 'node_modules/**', 'dist/**'],
   },
 })
