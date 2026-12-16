@@ -543,7 +543,7 @@ input::placeholder { color: #9dbbaa; opacity: 1; }
 }
 .winner-banner p { margin: 0; font-weight: 700; }
 .winner-banner strong { font-size: clamp(1.8rem, 6vw, 3rem); }
-.winner-trophy { width: 4rem; }
+.winner-trophy { width: 6rem; filter: drop-shadow(0 .4rem .6rem rgb(0 60 20 / 35%)); }
 
 .group-summary { display: grid; gap: .5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 1.25rem; color: var(--text); background: var(--field); text-align: start; }
 .group-summary h3 { margin: 0; font-size: 1.25rem; }
